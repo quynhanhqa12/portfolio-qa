@@ -1,1 +1,15 @@
-{"_note": "Tự động tạo từ các file trong thư mục projects/. Không cần sửa tay.", "projects": ["tendoo-ai", "tendoo-icons", "tendoo-tet-2026", "vinpearl-safari-mascot", "tendoo-mid-autumn", "tendoo-national-day", "tendoo-mall-banners", "tendoo-mall-illustrations", "digital-social-design", "print-creative-ads"]}
+{
+  "_note": "Tự động tạo từ các file trong thư mục projects/. Không cần sửa tay.",
+  "projects": [
+    "tendoo-ai",
+    "tendoo-icons",
+    "tendoo-tet-2026",
+    "vinpearl-safari-mascot",
+    "tendoo-mid-autumn",
+    "tendoo-national-day",
+    "tendoo-mall-banners",
+    "tendoo-mall-illustrations",
+    "digital-social-design",
+    "print-creative-ads"
+  ]
+}
