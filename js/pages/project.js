@@ -153,7 +153,7 @@ function renderMoreWork(others) {
   const track = el(
     'div',
     { className: 'cardrow__track more-work__row', tabindex: '0', 'aria-label': 'Các dự án khác, cuộn ngang' },
-    others.map((p, i) => renderCard(p, i))
+    others.map((p, i) => renderCard(p, i, 'landscape')) // Quỳnh Anh: all the same size, landscape
   );
   const wrap = el('div', { className: 'cardrow more-work__rowwrap' }, track);
   const arrows = renderArrows(track, wrap);

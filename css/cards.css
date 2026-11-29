@@ -155,6 +155,11 @@
   height: calc(var(--card-w) * 260 / 400);
 }
 
+/* "More work": every thumbnail the same 3:2 landscape (Quỳnh Anh's reference, thisisrice.com) */
+.card__image--landscape {
+  height: calc(var(--card-w) * 2 / 3);
+}
+
 .card__name {
   margin-bottom: 4px;
   font-size: 20px; /* Quỳnh Anh's note: project name 20 */

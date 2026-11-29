@@ -4,13 +4,14 @@ import { el, imageBox, swapText } from './shell.js';
 import { cardShape, formatMeta } from '../core/model.js';
 import { projectUrl } from '../core/url.js';
 
-// Quỳnh Anh's note: no category name above the thumbnails
-export function renderCard(project, index) {
+// Quỳnh Anh's note: no category name above the thumbnails.
+// shape: Works alternates square / wide (cardShape); "More work" uses 'landscape' (all equal, 3:2).
+export function renderCard(project, index, shape = cardShape(index)) {
   return el(
     'a',
     { className: 'card swap-host', href: projectUrl(project.id) },
     imageBox(project.cover, project.project || '', {
-      className: `card__image card__image--${cardShape(index)}`,
+      className: `card__image card__image--${shape}`,
     }),
     // hover: the name turns italic (and orange), year / company bold, both cross-faded
     el('h3', { className: 'card__name' }, swapText(project.project || '', 'italic', 'swap--line')),

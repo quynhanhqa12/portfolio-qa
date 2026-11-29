@@ -229,6 +229,18 @@
   margin-top: 40px;
 }
 
+/* as the reference: four equal cards fill the content width (1520), 40px apart; the next one
+   peeks in under the fade at the right edge and the row scrolls on */
+.more-work__row {
+  --gap: calc(40 * var(--w));
+  --card-w: calc((1520 * var(--w) - 3 * var(--gap)) / 4);
+}
+
+/* the narrower cards: 18px names (the menu size) so the longest still fit on one line */
+.more-work__row .card__name {
+  font-size: var(--fs-menu);
+}
+
 /* ---------- not found / load error ---------- */
 .project-missing {
   display: flex;
