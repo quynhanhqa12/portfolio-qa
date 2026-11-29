@@ -208,68 +208,25 @@
   background: var(--color-placeholder);
 }
 
-/* ---------- next project (end of every project page) ----------
-   Not in the Figma frames: built from the page's own pieces. "Next project" in the meta style
-   (Regular 20), the name in the title style (Bold 30, orange, uppercase), the round arrow of the
-   About page, right-aligned to x=1720 under a thin line in the support grey (ECE7E0). */
-.project-next {
-  padding-bottom: 120px;
+/* ---------- More work (end of every project page) ----------
+   Quỳnh Anh's request: the other projects as the Works cards (css/cards.css), from the next one
+   on. Title in the site's title style ("M" script + "ORE WORK"), at the left margin like the
+   Works title; the row runs from the margin to the right edge as on Works. */
+.more-work {
+  padding: 40px 0 120px;
 }
 
-.project-next__link {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 32px;
-  padding-top: 60px;
-  border-top: 1px solid var(--color-placeholder);
-  text-align: right;
+.more-work__title {
+  --ti-overlap: -0.05; /* "ore work" tucks in under the M's last stroke */
+  margin-left: 4px;
 }
 
-.project-next__text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  min-width: 0;
+.more-work__title .title-initial__cap {
+  line-height: 1.175; /* Rouge Script "normal", as the Works title */
 }
 
-.project-next__label {
-  font-size: var(--fs-h4);
-  font-weight: var(--fw-regular);
-  line-height: var(--lh);
-}
-
-.project-next__name {
-  max-width: 100%;
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh);
-  color: var(--color-accent);
-  text-transform: uppercase;
-}
-
-.project-next__name > .swap {
-  justify-items: end; /* a long name wraps, right-aligned (phones) */
-}
-
-.project-next__arrow {
-  display: inline-flex;
-  flex: none;
-  rotate: -90deg; /* the down arrow points right */
-  transition: translate var(--t-hover) var(--ease-soft), color var(--t-hover) var(--ease-soft);
-}
-
-.project-next__link:hover .project-next__arrow,
-.project-next__link:focus-visible .project-next__arrow {
-  translate: 10px 0;
-  color: var(--color-accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-next__arrow {
-    transition: none;
-  }
+.more-work__rowwrap {
+  margin-top: 40px;
 }
 
 /* ---------- not found / load error ---------- */
@@ -388,13 +345,16 @@
     gap: 16px;
   }
 
-  .project-next {
-    padding-bottom: 64px;
+  .more-work {
+    padding: 16px 0 64px;
   }
 
-  .project-next__link {
-    gap: 20px;
-    padding-top: 32px;
+  .more-work__rowwrap {
+    margin-top: 24px;
+  }
+
+  .more-work__row {
+    --card-w: calc((100vw - var(--gutter) - 2 * var(--gap)) / 2.4); /* as Works on tablets */
   }
 }
 
@@ -418,16 +378,13 @@
     text-align: left;
   }
 
+  .more-work__row {
+    --gap: 16px;
+    --card-w: calc((100vw - var(--gutter) - var(--gap)) / 1.4); /* a peek of the next card */
+  }
+
   .pflow__images--row {
     grid-auto-flow: row; /* pictures side by side stack on phones */
-  }
-
-  .project-next__label {
-    font-size: 16px;
-  }
-
-  .project-next__name {
-    font-size: 20px;
   }
 
   .project-missing {

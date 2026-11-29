@@ -52,10 +52,11 @@ export async function loadProjects(fetchFn = (...args) => globalThis.fetch(...ar
   return { projects, warnings };
 }
 
-/** The project shown after `id` (the first one after the last), or null. */
-export function nextProject(projects, id) {
+/** "More work" at the end of a project: every other project, starting with the one after `id`
+ *  and wrapping round to the start of the list. */
+export function projectsAfter(projects, id) {
   const list = Array.isArray(projects) ? projects : [];
   const i = list.findIndex((p) => p.id === id);
-  if (i < 0 || list.length < 2) return null;
-  return list[(i + 1) % list.length];
+  if (i < 0) return [];
+  return [...list.slice(i + 1), ...list.slice(0, i)];
 }

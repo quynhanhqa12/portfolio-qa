@@ -137,12 +137,12 @@ Phần đầu của mỗi file (thông tin chung):
 }
 ```
 
-- **`name`**: tên trên thẻ ở trang Works và ở nút "Next project" (thẻ chỉ đủ chỗ cho khoảng 28 ký tự; tên dài hơn bị cắt bằng dấu "…").
+- **`name`**: tên trên thẻ dự án (ở trang Works và trong danh sách **More work** cuối mỗi trang dự án; thẻ chỉ đủ chỗ cho khoảng 28 ký tự; tên dài hơn bị cắt bằng dấu "…").
 - **`title`**: tên lớn màu cam ở đầu trang dự án (in hoa tự động). `\n` là xuống dòng. Không có `title` thì dùng `name`.
 - **`year`** và **`company`**: dòng "2025 . Vingroup". `year` là số, **không** có ngoặc kép. Có thể bỏ (dự án dạng bộ sưu tập).
 - **`categories`**: các mảng của dự án (mã trong danh sách `categories` của `data.json`). Một dự án có thể thuộc nhiều mảng. Mã sai bị bỏ qua kèm cảnh báo; không còn mã nào đúng thì cả dự án bị bỏ qua.
 - **`cover`**: ảnh bìa trên thẻ ở trang Works (ảnh được cắt giữa để lấp đầy ô vuông hoặc ô rộng).
-- **`order`**: số thứ tự. Số nhỏ đứng trước; dự án không có `order` đứng sau cùng, xếp theo tên file. Thứ tự này dùng cho nút **"Next project"** cuối mỗi trang (dự án cuối cùng dẫn về dự án đầu tiên) và cho trang Works khi lọc theo một mảng. Khi xem **All**, trang Works xếp ngẫu nhiên mỗi lần vào (tránh hai dự án cùng mảng chính đứng cạnh nhau; mảng chính là mã đầu tiên trong `categories`).
+- **`order`**: số thứ tự. Số nhỏ đứng trước; dự án không có `order` đứng sau cùng, xếp theo tên file. Thứ tự này dùng cho danh sách **More work** cuối mỗi trang dự án (hiện các dự án đứng sau theo thứ tự này, hết danh sách thì quay lại từ dự án đầu tiên) và cho trang Works khi lọc theo một mảng. Khi xem **All**, trang Works xếp ngẫu nhiên mỗi lần vào (tránh hai dự án cùng mảng chính đứng cạnh nhau; mảng chính là mã đầu tiên trong `categories`).
 
 ### Nội dung trang dự án: hai cách
 

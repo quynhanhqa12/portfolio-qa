@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sortProjectIds, projectFromFile, loadProjects, nextProject } from '../js/core/projects.js';
+import { sortProjectIds, projectFromFile, loadProjects, projectsAfter } from '../js/core/projects.js';
 
 test('sortProjectIds: by "order" first, then by file name; files without order go last', () => {
   const ids = sortProjectIds([
@@ -58,10 +58,11 @@ test('loadProjects without a list gives no projects and a warning', async () => 
   assert.equal(warnings.length, 1);
 });
 
-test('nextProject follows the list and wraps around', () => {
-  const list = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
-  assert.equal(nextProject(list, 'a').id, 'b');
-  assert.equal(nextProject(list, 'c').id, 'a');
-  assert.equal(nextProject([{ id: 'a' }], 'a'), null, 'no other project');
-  assert.equal(nextProject(list, 'zzz'), null);
+test('projectsAfter lists the other projects from the next one on, wrapping to the start', () => {
+  const list = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];
+  assert.deepEqual(projectsAfter(list, 'b').map((p) => p.id), ['c', 'd', 'a']);
+  assert.deepEqual(projectsAfter(list, 'd').map((p) => p.id), ['a', 'b', 'c']);
+  assert.deepEqual(projectsAfter(list, 'a').map((p) => p.id), ['b', 'c', 'd']);
+  assert.deepEqual(projectsAfter([{ id: 'a' }], 'a'), [], 'no other project');
+  assert.deepEqual(projectsAfter(list, 'zzz'), []);
 });

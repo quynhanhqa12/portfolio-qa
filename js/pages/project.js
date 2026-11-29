@@ -1,12 +1,12 @@
-import { bootPage, el, swapText } from '../ui/shell.js';
+import { bootPage, el } from '../ui/shell.js';
+import { renderCard, renderArrows } from '../ui/cards.js';
 import { findProject, getCategory, formatMeta, resolveImage, parseEmphasis } from '../core/model.js';
 import { blockKind, groupBands } from '../core/layout.js';
-import { nextProject } from '../core/projects.js';
-import { getParam, projectUrl } from '../core/url.js';
+import { projectsAfter } from '../core/projects.js';
+import { getParam } from '../core/url.js';
 
 const NOT_FOUND_TEXT = 'Không tìm thấy dự án.';
 const BACK_TEXT = '← Quay lại Works';
-const NEXT_LABEL = 'Next project';
 
 // A project file (projects/<id>.json) describes its page in one of two ways:
 //  - "blocks": the page exactly as designed in Figma (every picture and text at its Figma
@@ -14,13 +14,6 @@ const NEXT_LABEL = 'Next project';
 //  - "content": a simple list read top to bottom ({ "text" }, { "image" }, { "images": [...] }),
 //    laid out with the same template. This is the easy way to add a project by hand.
 const HEADER_H = 139;
-
-// Figma "Group 1410104442": 50px circle with an arrow (turned to point right in CSS).
-const ARROW_CIRCLE =
-  '<svg width="51.5" height="51.5" viewBox="0 0 51.5 51.5" fill="none" aria-hidden="true" focusable="false">' +
-  '<circle cx="25.75" cy="25.75" r="25" stroke="currentColor" stroke-width="1.5"/>' +
-  '<path d="M26.5 12.4785C26.5 12.0643 26.1642 11.7285 25.75 11.7285C25.3358 11.7285 25 12.0643 25 12.4785L25.75 12.4785L26.5 12.4785ZM25.75 12.4785L25 12.4785L25 39.1792L25.75 39.1792L26.5 39.1792L26.5 12.4785L25.75 12.4785ZM25.2197 39.7095C25.5126 40.0024 25.9874 40.0024 26.2803 39.7095L31.0533 34.9366C31.3462 34.6437 31.3462 34.1688 31.0533 33.8759C30.7604 33.583 30.2855 33.583 29.9926 33.8759L25.75 38.1185L21.5074 33.8759C21.2145 33.583 20.7396 33.583 20.4467 33.8759C20.1538 34.1688 20.1538 34.6437 20.4467 34.9366L25.2197 39.7095Z" fill="currentColor"/>' +
-  '</svg>';
 
 function renderMessage(root, site, text) {
   document.title = `${text} | ${site.name || 'Portfolio'}`;
@@ -152,25 +145,36 @@ function renderHead(project, categories) {
   );
 }
 
-/** Quỳnh Anh's request: at the end of each project, a button to the next one (data order,
- *  the last leads back to the first). Hover: the name turns italic, the arrow slides right. */
-function renderNext(next) {
-  if (!next) return null;
-  return el(
-    'nav',
-    { className: 'project-next page', 'aria-label': NEXT_LABEL },
-    el(
-      'a',
-      { className: 'project-next__link swap-host', href: projectUrl(next.id) },
-      el(
-        'span',
-        { className: 'project-next__text' },
-        el('span', { className: 'project-next__label' }, NEXT_LABEL),
-        el('span', { className: 'project-next__name' }, swapText(next.project, 'italic'))
-      ),
-      el('span', { className: 'project-next__arrow', html: ARROW_CIRCLE })
-    )
+/** Quỳnh Anh's request: under each project a "More work" list, the same cards as on Works, with
+ *  the projects that come next (list order, wrapping round to the start). A sideways row with the
+ *  Works arrows; the mouse wheel keeps scrolling the page here (it scrolls up and down). */
+function renderMoreWork(others) {
+  if (!others.length) return null;
+  const track = el(
+    'div',
+    { className: 'cardrow__track more-work__row', tabindex: '0', 'aria-label': 'Các dự án khác, cuộn ngang' },
+    others.map((p, i) => renderCard(p, i))
   );
+  const wrap = el('div', { className: 'cardrow more-work__rowwrap' }, track);
+  const arrows = renderArrows(track, wrap);
+  wrap.append(arrows.node);
+  const section = el(
+    'section',
+    { className: 'more-work', 'aria-labelledby': 'more-work-title' },
+    el(
+      'div',
+      { className: 'page' },
+      el(
+        'h2',
+        { className: 'title-initial more-work__title', id: 'more-work-title', 'aria-label': 'More work' },
+        el('span', { className: 'title-initial__cap', 'aria-hidden': 'true' }, 'M'),
+        el('span', { className: 'title-initial__rest', 'aria-hidden': 'true' }, 'ore work')
+      )
+    ),
+    wrap
+  );
+  requestAnimationFrame(arrows.update); // measure once it is on the page
+  return section;
 }
 
 function render(data, root) {
@@ -204,7 +208,7 @@ function render(data, root) {
           (Array.isArray(project.content) ? project.content : []).map((item) => renderContentItem(item, project.project, counter))
         )
       );
-  root.replaceChildren(article, renderNext(nextProject(projects, project.id)) || '');
+  root.replaceChildren(article, renderMoreWork(projectsAfter(projects, project.id)) || '');
 }
 
 bootPage('project', render, { projects: true });

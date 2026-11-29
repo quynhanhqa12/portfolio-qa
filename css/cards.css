@@ -1,0 +1,214 @@
+/* Project cards in a sideways row: Works page (Figma 4007:2390) and the "More work" list at the
+   end of each project page. Markup from js/ui/cards.js:
+   .cardrow > .cardrow__track > a.card (+ .row-nav arrows). Cards keep Figma's proportions
+   (400 wide; image 400x400 or 400x260); --card-w can be set by the page. */
+/* prev / next on either side of the row, level with the middle of the pictures (--nav-top from
+   works.js): prev centred in the left margin, next over the fade at the right edge. 48px, on the
+   page colour so they stay clear over pictures; above the fade. */
+.row-nav {
+  display: contents;
+}
+
+.row-nav__btn {
+  position: absolute;
+  top: var(--nav-top, 200px);
+  z-index: 3;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+  translate: -50% -50%;
+  transition: color var(--t-hover) var(--ease-soft), opacity var(--t-hover) var(--ease-soft), visibility 0s; /* reappears at once, then fades in */
+}
+
+.row-nav__btn--prev {
+  left: calc(var(--gutter) / -2); /* middle of the left margin */
+}
+
+.row-nav__btn--next {
+  left: calc(100% - max(36px, 70 * var(--w))); /* 70px from the right edge, over the fade */
+}
+
+.row-nav__btn svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.row-nav__btn--next svg {
+  transform: rotate(-90deg); /* Figma: the down arrow turned to point right */
+}
+
+.row-nav__btn--prev svg {
+  transform: rotate(90deg);
+}
+
+.row-nav__btn:hover:not(:disabled),
+.row-nav__btn:focus-visible {
+  color: var(--color-accent);
+}
+
+/* Quỳnh Anh's note: at the start of the row there is no left arrow, at the end no right arrow
+   (they fade out, then stop catching clicks) */
+.row-nav__btn:disabled {
+  opacity: 0;
+  visibility: hidden;
+  cursor: default;
+  transition:
+    opacity var(--t-hover) var(--ease-soft),
+    visibility 0s linear var(--t-hover);
+}
+
+/* ---------- one row of cards, scrolled sideways ---------- */
+.cardrow {
+  position: relative;
+  --w: calc(min(calc(100 * var(--vw)), var(--page-max)) / 1920); /* one Figma px along the width */
+  display: flex;
+  margin-left: var(--gutter); /* the row is clipped at the margin line */
+}
+
+/* soft fade over the card at the right edge: solid page colour at the edge, 60% at its left,
+   blurred 2px so it has no hard border (Figma 4007:2436) */
+.cardrow::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  /* Quỳnh Anh's note: the fade was too sharp. A wider ramp that ends fully transparent,
+     with several stops so the cards melt into the page colour instead of being cut */
+  width: max(72px, calc(240 * var(--w)));
+  background: linear-gradient(
+    to left,
+    var(--color-bg) 0%,
+    var(--color-bg) 18%,
+    color-mix(in srgb, var(--color-bg) 85%, transparent) 38%,
+    color-mix(in srgb, var(--color-bg) 55%, transparent) 62%,
+    color-mix(in srgb, var(--color-bg) 22%, transparent) 84%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transition: opacity var(--t-hover) var(--ease-soft);
+}
+
+.cardrow.is-end::after {
+  opacity: 0;
+}
+
+.cardrow__track {
+  --gap: max(16px, calc(32 * var(--w)));
+  --card-text: 65px; /* 16 gap, name 25 + 4 + meta 20 */
+  --card-w: calc(400 * var(--w)); /* Figma: cards 400 wide */
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  gap: var(--gap);
+  min-width: 0;
+  padding-right: var(--gutter); /* the last card can scroll clear of the right-edge fade */
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none; /* Quỳnh Anh's note: no scroll line under the cards */
+}
+
+.cardrow__track::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--card-w);
+  scroll-snap-align: start;
+}
+
+/* name and meta keep their size on hover */
+.card__meta {
+  font-size: 16px;
+  font-weight: var(--fw-light);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__image {
+  width: 100%;
+  margin-bottom: 16px;
+  border-radius: var(--radius-card);
+}
+
+.card__image--square {
+  height: var(--card-w);
+}
+
+.card__image--wide {
+  height: calc(var(--card-w) * 260 / 400);
+}
+
+.card__name {
+  margin-bottom: 4px;
+  font-size: 20px; /* Quỳnh Anh's note: project name 20 */
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--t-hover) var(--ease-soft);
+}
+
+/* Quỳnh Anh's note: year/company turn bold, the project name bold italic orange.
+   Bold / italic cross-fade through .swap (base.css); the colour eases here. */
+.card:hover .card__name,
+.card:focus-visible .card__name {
+  color: var(--color-accent);
+}
+
+.card__image > img {
+  transition: transform 0.6s var(--ease-soft);
+}
+
+.card:hover .card__image > img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__image > img {
+    transition: none;
+  }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  /* the 20px margin is too narrow: smaller arrows just inside the row's edges */
+  .row-nav__btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .row-nav__btn--prev {
+    left: 20px;
+  }
+
+  .row-nav__btn--next {
+    left: calc(100% - 20px);
+  }
+
+  .card__meta {
+    font-size: 14px;
+  }
+
+  .card__name {
+    font-size: 16px;
+  }
+}
