@@ -1,0 +1,150 @@
+{
+ "figma": "5196:9035",
+ "height": 4002,
+ "title": "TENDOO APP ICON\n& Splash screen",
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "img": "images/projects/tendoo-national-day/01.webp",
+   "x": 180,
+   "y": 408,
+   "w": 1550,
+   "h": 626
+  },
+  {
+   "text": "I designed a custom app icon and splash screen exclusively for Vietnam’s National Day. To capture the nation's joyful spirit, the artwork seamlessly blends Tendoo's signature red with the patriotic red of the Vietnamese flag.",
+   "x": 660,
+   "y": 1050,
+   "w": 608,
+   "h": 68,
+   "size": 16
+  },
+  {
+   "text": "To capture the nation's joyful spirit, the artwork seamlessly blends Tendoo's signature red with the patriotic red of the Vietnamese flag.\n\nBy incorporating meaningful motifs like peace doves and vibrant fireworks in the sky, a smooth startup animation welcomes users into a truly celebratory and emotionally engaging experience",
+   "x": 316,
+   "y": 2888,
+   "w": 1287,
+   "h": 125,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-national-day/02.webp",
+   "x": 162.5,
+   "y": 1340.6,
+   "w": 371.1,
+   "h": 720.9
+  },
+  {
+   "text": "Default Version",
+   "x": 276.6,
+   "y": 2054.8,
+   "w": 143,
+   "h": 24,
+   "size": 19.1,
+   "align": "center"
+  },
+  {
+   "img": "images/projects/tendoo-national-day/03.webp",
+   "x": 578.2,
+   "y": 1369,
+   "w": 300.2,
+   "h": 650
+  },
+  {
+   "text": "Special Version\n2/9 (Vietnam's National Day)",
+   "x": 591.8,
+   "y": 2054.8,
+   "w": 273,
+   "h": 48,
+   "size": 19.1,
+   "align": "center"
+  },
+  {
+   "img": "images/projects/tendoo-national-day/04.webp",
+   "x": 1092.4,
+   "y": 1604.8,
+   "w": 250,
+   "h": 250
+  },
+  {
+   "text": "Default Version",
+   "x": 1092.4,
+   "y": 2078.8,
+   "w": 250,
+   "h": 24,
+   "size": 19.1,
+   "align": "center"
+  },
+  {
+   "img": "images/projects/tendoo-national-day/05.webp",
+   "x": 1473.9,
+   "y": 1604.8,
+   "w": 250,
+   "h": 250
+  },
+  {
+   "text": "Special Version\n2/9 (Vietnam's National Day)",
+   "x": 1462.4,
+   "y": 2054.8,
+   "w": 273,
+   "h": 48,
+   "size": 19.1,
+   "align": "center"
+  },
+  {
+   "img": "images/projects/tendoo-national-day/06.webp",
+   "x": 200,
+   "y": 2243.3,
+   "w": 953.2,
+   "h": 578.3
+  },
+  {
+   "text": "Default Version",
+   "x": 395.5,
+   "y": 2355.6,
+   "w": 120.3,
+   "h": 38.5,
+   "size": 16,
+   "align": "center",
+   "color": "#fffbf5"
+  },
+  {
+   "img": "images/projects/tendoo-national-day/07.webp",
+   "x": 217.7,
+   "y": 2392.1,
+   "w": 475.7,
+   "h": 374.5
+  },
+  {
+   "text": "Special Version\n2/9 (Vietnam's National Day)",
+   "x": 781.6,
+   "y": 2355.6,
+   "w": 230,
+   "h": 40,
+   "size": 16,
+   "align": "center",
+   "color": "#fffbf5"
+  },
+  {
+   "img": "images/projects/tendoo-national-day/08.webp",
+   "x": 661.3,
+   "y": 2395.6,
+   "w": 470.7,
+   "h": 367.9
+  },
+  {
+   "img": "images/projects/tendoo-national-day/09.webp",
+   "x": 1173.3,
+   "y": 2243.3,
+   "w": 546.7,
+   "h": 578.3
+  },
+  {
+   "img": "images/projects/tendoo-national-day/10.webp",
+   "x": 200,
+   "y": 3032.1,
+   "w": 1520,
+   "h": 609
+  }
+ ]
+}

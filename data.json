@@ -70,439 +70,140 @@
   },
   "categories": [
     {
-      "id": "brand-identity",
-      "name": "Brand Identity"
-    },
-    {
       "id": "digital-illustration",
       "name": "Digital Illustration"
+    },
+    {
+      "id": "visual-design",
+      "name": "Visual Design"
+    },
+    {
+      "id": "brand-identity",
+      "name": "Brand Identity"
     },
     {
       "id": "digital-social-design",
       "name": "Digital & Social Design"
     },
     {
-      "id": "photography",
-      "name": "Photography"
+      "id": "print-creative-ads",
+      "name": "Print & Creative Ads"
     }
   ],
   "projects": [
     {
-      "id": "habitify-brand-identity",
-      "project": "Habitify",
-      "category": "brand-identity",
-      "year": 2019,
-      "company": "Unstatic Co.",
-      "tags": [
-        "Brand Identity",
-        "Logo Design"
+      "id": "tendoo-ai",
+      "project": "Tendoo AI",
+      "categories": [
+        "digital-illustration",
+        "visual-design"
       ],
-      "cover": "images/habitify-brand-identity/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Habitify. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Habitify. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/habitify-brand-identity/intro-1.jpg",
-        "images/habitify-brand-identity/intro-2.jpg",
-        "images/habitify-brand-identity/intro-3.jpg",
-        "images/habitify-brand-identity/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Habitify. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/habitify-brand-identity/section-1-1.jpg",
-            "images/habitify-brand-identity/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Habitify. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/habitify-brand-identity/section-2-1.jpg",
-            "images/habitify-brand-identity/section-2-2.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nami-innovation-brand-identity",
-      "project": "Nami Innovation",
-      "category": "brand-identity",
-      "year": 2024,
-      "company": "Nami Foundation",
-      "tags": [
-        "Brand Identity",
-        "Logo Design"
-      ],
-      "cover": "images/nami-innovation-brand-identity/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Nami Innovation. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Nami Innovation. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/nami-innovation-brand-identity/intro-1.jpg",
-        "images/nami-innovation-brand-identity/intro-2.jpg",
-        "images/nami-innovation-brand-identity/intro-3.jpg",
-        "images/nami-innovation-brand-identity/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Nami Innovation. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/nami-innovation-brand-identity/section-1-1.jpg",
-            "images/nami-innovation-brand-identity/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Nami Innovation. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/nami-innovation-brand-identity/section-2-1.jpg",
-            "images/nami-innovation-brand-identity/section-2-2.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tendoo-brand-identity",
-      "project": "Tendoo",
-      "category": "brand-identity",
       "year": 2025,
       "company": "Viettel Telecom",
-      "tags": [
-        "Brand Identity",
-        "Logo Design"
-      ],
-      "cover": "images/tendoo-brand-identity/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Tendoo. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Tendoo. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/tendoo-brand-identity/intro-1.jpg",
-        "images/tendoo-brand-identity/intro-2.jpg",
-        "images/tendoo-brand-identity/intro-3.jpg",
-        "images/tendoo-brand-identity/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Tendoo. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/tendoo-brand-identity/section-1-1.jpg",
-            "images/tendoo-brand-identity/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Tendoo. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/tendoo-brand-identity/section-2-1.jpg",
-            "images/tendoo-brand-identity/section-2-2.jpg"
-          ]
-        }
-      ]
+      "cover": "images/projects/tendoo-ai/cover.webp",
+      "layout": "projects/tendoo-ai.json"
     },
     {
-      "id": "good-moods-digital-illustration",
-      "project": "Good Moods",
-      "category": "digital-illustration",
-      "year": 2024,
-      "company": "Good Moods",
-      "tags": [
-        "Digital Illustration",
-        "Visual Design"
+      "id": "tendoo-icons",
+      "project": "Tendoo Icons & Empty States",
+      "categories": [
+        "digital-illustration",
+        "visual-design"
       ],
-      "cover": "images/good-moods-digital-illustration/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Good Moods. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Good Moods. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/good-moods-digital-illustration/intro-1.jpg",
-        "images/good-moods-digital-illustration/intro-2.jpg",
-        "images/good-moods-digital-illustration/intro-3.jpg",
-        "images/good-moods-digital-illustration/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Good Moods. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/good-moods-digital-illustration/section-1-1.jpg",
-            "images/good-moods-digital-illustration/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Good Moods. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/good-moods-digital-illustration/section-2-1.jpg",
-            "images/good-moods-digital-illustration/section-2-2.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nami-innovation-digital-illustration",
-      "project": "Nami Innovation",
-      "category": "digital-illustration",
-      "year": 2024,
-      "company": "Nami Foundation",
-      "tags": [
-        "Digital Illustration",
-        "Visual Design"
-      ],
-      "cover": "images/nami-innovation-digital-illustration/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Nami Innovation. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Nami Innovation. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/nami-innovation-digital-illustration/intro-1.jpg",
-        "images/nami-innovation-digital-illustration/intro-2.jpg",
-        "images/nami-innovation-digital-illustration/intro-3.jpg",
-        "images/nami-innovation-digital-illustration/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Nami Innovation. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/nami-innovation-digital-illustration/section-1-1.jpg",
-            "images/nami-innovation-digital-illustration/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Nami Innovation. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/nami-innovation-digital-illustration/section-2-1.jpg",
-            "images/nami-innovation-digital-illustration/section-2-2.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tendoo-digital-illustration",
-      "project": "Tendoo",
-      "category": "digital-illustration",
       "year": 2025,
       "company": "Viettel Telecom",
-      "tags": [
-        "Digital Illustration",
-        "Visual Design"
-      ],
-      "cover": "images/tendoo-digital-illustration/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Tendoo. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Tendoo. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/tendoo-digital-illustration/intro-1.jpg",
-        "images/tendoo-digital-illustration/intro-2.jpg",
-        "images/tendoo-digital-illustration/intro-3.jpg",
-        "images/tendoo-digital-illustration/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Tendoo. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/tendoo-digital-illustration/section-1-1.jpg",
-            "images/tendoo-digital-illustration/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Tendoo. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/tendoo-digital-illustration/section-2-1.jpg",
-            "images/tendoo-digital-illustration/section-2-2.jpg"
-          ]
-        }
-      ]
+      "cover": "images/projects/tendoo-icons/cover.webp",
+      "layout": "projects/tendoo-icons.json"
     },
     {
-      "id": "sci-labs-digital-illustration",
-      "project": "Sci Labs",
-      "category": "digital-illustration",
-      "year": 2024,
-      "company": "Nami Innovation",
-      "tags": [
-        "Digital Illustration",
-        "Visual Design"
+      "id": "tendoo-tet-2026",
+      "project": "Tendoo Tet Holiday 2026",
+      "categories": [
+        "digital-illustration",
+        "visual-design"
       ],
-      "cover": "images/sci-labs-digital-illustration/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Sci Labs. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Sci Labs. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/sci-labs-digital-illustration/intro-1.jpg",
-        "images/sci-labs-digital-illustration/intro-2.jpg",
-        "images/sci-labs-digital-illustration/intro-3.jpg",
-        "images/sci-labs-digital-illustration/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Sci Labs. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/sci-labs-digital-illustration/section-1-1.jpg",
-            "images/sci-labs-digital-illustration/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Sci Labs. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/sci-labs-digital-illustration/section-2-1.jpg",
-            "images/sci-labs-digital-illustration/section-2-2.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "habitify-digital-social-design",
-      "project": "Habitify",
-      "category": "digital-social-design",
-      "year": 2019,
-      "company": "Unstatic Co.",
-      "tags": [
-        "Digital Design",
-        "Social Design"
-      ],
-      "cover": "images/habitify-digital-social-design/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Habitify. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Habitify. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/habitify-digital-social-design/intro-1.jpg",
-        "images/habitify-digital-social-design/intro-2.jpg",
-        "images/habitify-digital-social-design/intro-3.jpg",
-        "images/habitify-digital-social-design/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Habitify. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/habitify-digital-social-design/section-1-1.jpg",
-            "images/habitify-digital-social-design/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Habitify. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/habitify-digital-social-design/section-2-1.jpg",
-            "images/habitify-digital-social-design/section-2-2.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "nami-innovation-digital-social-design",
-      "project": "Nami Innovation",
-      "category": "digital-social-design",
-      "year": 2024,
-      "company": "Nami Foundation",
-      "tags": [
-        "Digital Design",
-        "Social Design"
-      ],
-      "cover": "images/nami-innovation-digital-social-design/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Nami Innovation. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Nami Innovation. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/nami-innovation-digital-social-design/intro-1.jpg",
-        "images/nami-innovation-digital-social-design/intro-2.jpg",
-        "images/nami-innovation-digital-social-design/intro-3.jpg",
-        "images/nami-innovation-digital-social-design/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Nami Innovation. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/nami-innovation-digital-social-design/section-1-1.jpg",
-            "images/nami-innovation-digital-social-design/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Nami Innovation. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/nami-innovation-digital-social-design/section-2-1.jpg",
-            "images/nami-innovation-digital-social-design/section-2-2.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tendoo-digital-social-design",
-      "project": "Tendoo",
-      "category": "digital-social-design",
       "year": 2025,
       "company": "Viettel Telecom",
-      "tags": [
-        "Digital Design",
-        "Social Design"
-      ],
-      "cover": "images/tendoo-digital-social-design/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Tendoo. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Tendoo. Describe the approach, the deliverables and the result."
-      ],
-      "introImages": [
-        "images/tendoo-digital-social-design/intro-1.jpg",
-        "images/tendoo-digital-social-design/intro-2.jpg",
-        "images/tendoo-digital-social-design/intro-3.jpg",
-        "images/tendoo-digital-social-design/intro-4.jpg"
-      ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Tendoo. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/tendoo-digital-social-design/section-1-1.jpg",
-            "images/tendoo-digital-social-design/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Tendoo. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/tendoo-digital-social-design/section-2-1.jpg",
-            "images/tendoo-digital-social-design/section-2-2.jpg"
-          ]
-        }
-      ]
+      "cover": "images/projects/tendoo-tet-2026/cover.webp",
+      "layout": "projects/tendoo-tet-2026.json"
     },
     {
-      "id": "habitify-photography",
-      "project": "Habitify",
-      "category": "photography",
-      "year": 2019,
-      "company": "Unstatic Co.",
-      "tags": [
-        "Photography"
+      "id": "vinpearl-safari-mascot",
+      "project": "Vinpearl Safari Mascot Design",
+      "categories": [
+        "digital-illustration",
+        "visual-design",
+        "brand-identity"
       ],
-      "cover": "images/habitify-photography/cover.jpg",
-      "intro": [
-        "Placeholder introduction for Habitify. Replace this paragraph with a short summary of the brief and the goals of the project.",
-        "Placeholder second paragraph for Habitify. Describe the approach, the deliverables and the result."
+      "year": 2025,
+      "company": "Vingroup",
+      "cover": "images/projects/vinpearl-safari-mascot/cover.webp",
+      "layout": "projects/vinpearl-safari-mascot.json"
+    },
+    {
+      "id": "tendoo-mid-autumn",
+      "project": "Tendoo Mid-Autumn Splash",
+      "categories": [
+        "digital-illustration",
+        "visual-design"
       ],
-      "introImages": [
-        "images/habitify-photography/intro-1.jpg",
-        "images/habitify-photography/intro-2.jpg",
-        "images/habitify-photography/intro-3.jpg",
-        "images/habitify-photography/intro-4.jpg"
+      "year": 2026,
+      "company": "Viettel Telecom",
+      "cover": "images/projects/tendoo-mid-autumn/cover.webp",
+      "layout": "projects/tendoo-mid-autumn.json"
+    },
+    {
+      "id": "tendoo-national-day",
+      "project": "Tendoo National Day Splash",
+      "categories": [
+        "digital-illustration",
+        "visual-design"
       ],
-      "sections": [
-        {
-          "text": "Placeholder text for section 1 of Habitify. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/habitify-photography/section-1-1.jpg",
-            "images/habitify-photography/section-1-2.jpg"
-          ]
-        },
-        {
-          "text": "Placeholder text for section 2 of Habitify. Explain this part of the process in a few sentences.",
-          "images": [
-            "images/habitify-photography/section-2-1.jpg",
-            "images/habitify-photography/section-2-2.jpg"
-          ]
-        }
-      ]
+      "year": 2026,
+      "company": "Viettel Telecom",
+      "cover": "images/projects/tendoo-national-day/cover.webp",
+      "layout": "projects/tendoo-national-day.json"
+    },
+    {
+      "id": "tendoo-mall-banners",
+      "project": "Tendoo Mall Banners & Popups",
+      "categories": [
+        "digital-social-design"
+      ],
+      "year": 2026,
+      "company": "Viettel Telecom",
+      "cover": "images/projects/tendoo-mall-banners/cover.webp",
+      "layout": "projects/tendoo-mall-banners.json"
+    },
+    {
+      "id": "tendoo-mall-illustrations",
+      "project": "Tendoo Mall Illustrations",
+      "categories": [
+        "digital-illustration",
+        "visual-design"
+      ],
+      "year": 2026,
+      "company": "Viettel Telecom",
+      "cover": "images/projects/tendoo-mall-illustrations/cover.webp",
+      "layout": "projects/tendoo-mall-illustrations.json"
+    },
+    {
+      "id": "digital-social-design",
+      "project": "Digital & Social Design",
+      "categories": [
+        "digital-social-design"
+      ],
+      "cover": "images/projects/digital-social-design/cover.webp",
+      "layout": "projects/digital-social-design.json"
+    },
+    {
+      "id": "print-creative-ads",
+      "project": "Print & Creative Ads",
+      "categories": [
+        "print-creative-ads"
+      ],
+      "cover": "images/projects/print-creative-ads/cover.webp",
+      "layout": "projects/print-creative-ads.json"
     }
   ]
 }

@@ -1,0 +1,109 @@
+{
+ "figma": "5184:10094",
+ "height": 4002,
+ "title": "TENDOO APP ICON\n& Splash screen",
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "img": "images/projects/tendoo-mid-autumn/01.webp",
+   "x": 194,
+   "y": 408,
+   "w": 1526,
+   "h": 611.3
+  },
+  {
+   "text": "For the Mid-Autumn Festival, Tendoo needed a custom app icon and splash screen. The objective was to bring a joyful holiday spirit to the app while naturally reinforcing brand recognition in a way that feels friendly and deeply memorable to users",
+   "x": 660,
+   "y": 1050,
+   "w": 608,
+   "h": 84,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-mid-autumn/02.webp",
+   "x": 164.5,
+   "y": 1351.6,
+   "w": 371.1,
+   "h": 720.9
+  },
+  {
+   "text": "Default Version",
+   "x": 278.6,
+   "y": 2065.8,
+   "w": 143,
+   "h": 24,
+   "size": 19.1,
+   "align": "center"
+  },
+  {
+   "img": "images/projects/tendoo-mid-autumn/03.webp",
+   "x": 580.2,
+   "y": 1380,
+   "w": 298.3,
+   "h": 646
+  },
+  {
+   "text": "Special Version\nMid-Autumn Festival",
+   "x": 631.9,
+   "y": 2061.8,
+   "w": 195,
+   "h": 48,
+   "size": 19.1,
+   "align": "center"
+  },
+  {
+   "img": "images/projects/tendoo-mid-autumn/04.webp",
+   "x": 1092.5,
+   "y": 1611.8,
+   "w": 250,
+   "h": 250
+  },
+  {
+   "text": "Default Version",
+   "x": 1092.5,
+   "y": 2085.8,
+   "w": 250,
+   "h": 24,
+   "size": 19.1,
+   "align": "center"
+  },
+  {
+   "img": "images/projects/tendoo-mid-autumn/05.webp",
+   "x": 1462.5,
+   "y": 1611.8,
+   "w": 250,
+   "h": 250
+  },
+  {
+   "text": "Special Version\nMid-Autumn Festival",
+   "x": 1465,
+   "y": 2061.8,
+   "w": 245,
+   "h": 48,
+   "size": 19.1,
+   "align": "center"
+  },
+  {
+   "img": "images/projects/tendoo-mid-autumn/06.webp",
+   "x": 200,
+   "y": 2229.8,
+   "w": 1524,
+   "h": 562
+  },
+  {
+   "text": "I designed a cozy, festive scene blending Tendoo's signature red with warm holiday tones like vibrant orange and yellow. To integrate the brand seamlessly, I embossed the Tendoo logotype onto a traditional mooncake and placed the symbol logo on a glowing star lantern. Featuring the Tendoo Fox mascot celebrating in front of local storefronts, this artwork subtly builds brand memory, making the user's experience both festive and highly engaging.",
+   "x": 318.5,
+   "y": 2911.8,
+   "w": 1287,
+   "h": 59,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-mid-autumn/07.webp",
+   "x": 200,
+   "y": 3090.8,
+   "w": 1524,
+   "h": 577
+  }
+ ]
+}

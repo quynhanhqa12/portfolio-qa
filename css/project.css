@@ -1,116 +1,158 @@
-/* Project detail (Figma 2796:61649, 1920 wide; Figma y minus the 139px header gives the offsets here).
-   Title y=313, tags y=471 (right edge 1720), name+meta y=543 (x=200, 440 wide), intro paragraphs y=724 / 868 (417 wide),
-   intro grid x=780 y=543 (2x2, 450 squares, 40 gap), section text y=1525 then 748 squares x=200 / x=972 (24 gap), next text y=2397. */
+/* Project detail (Figma project pages, e.g. 4737:4099 "tendoo illustration": 1920 wide, page
+   colour FFFBF5). Content of each page lives in projects/<id>.json, in Figma pixels; the header
+   takes the top 139px, so everything below sits at its Figma y minus 139.
+
+   Computer (js/fit.js zooms the 1920 design to the window): every block keeps its exact Figma
+   position. "Works" title x=846 y=239 · project title x=200 y=408 (Be Vietnam Pro Bold 30,
+   orange, uppercase), year . client 12px below it (Regular 20) · categories right-aligned to
+   x=1720 from y=408, 37px apart (Regular 20, orange).
+
+   Blocks come in bands (js/core/layout.js): a band's pictures, boxes and captions share one
+   picture area whose children are placed in % of it, so the same markup also scales down on
+   phones and tablets, where each band shows its picture area at full width and its paragraphs
+   below it. Numbers arrive as unitless custom properties (design px). */
+.page-project {
+  --color-bg: #fffbf5; /* Figma project frames (the header follows) */
+  background: var(--color-bg);
+}
+
 .project {
-  padding-bottom: 120px;
+  position: relative;
+  width: 1920px;
+  height: calc(var(--ph) * 1px);
+  margin-inline: auto;
 }
 
-/* ---------- title + tags ---------- */
+/* ---------- "Works" title (same as the Works page) ---------- */
+.project__works {
+  position: absolute;
+  left: 846px;
+  top: 100px; /* y=239 */
+  z-index: 2;
+}
+
+.project__works .title-initial {
+  --ti-overlap: -0.111; /* "orks" starts 71.9px after the W box */
+}
+
+.project__works .title-initial__cap {
+  line-height: 1.175; /* Rouge Script "normal": the W box is 127px tall */
+}
+
+/* ---------- title, year . client, categories ---------- */
 .project__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 40px;
-  margin-top: 174px; /* title y=313, header ends 139 */
-}
-
-.project__works-link {
-  display: block;
-}
-
-/* same "Works" title as the Works page: "orks" tucks under the W's swash */
-.project__works-link .title-initial {
-  --ti-overlap: -0.111;
-}
-
-.project__works-link .title-initial__cap {
-  line-height: 1.175; /* Rouge Script "normal": 188px at 160px */
-}
-
-.project__tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px 24px;
-  margin-top: 158px; /* tags y=471, title y=313 */
-  color: var(--color-accent);
-  font-size: var(--fs-h4);
-  font-weight: var(--fw-light);
-}
-
-/* ---------- name + intro | image grid ---------- */
-.project__top {
-  display: grid;
-  grid-template-columns: 440fr 940fr; /* 440 text column + 940 image grid at 1920 */
-  column-gap: 9.2105%; /* 140 / 1520 */
-  align-items: start;
-  margin-top: 42px; /* name y=543, title ends 501 */
-}
-
-.project__info {
-  min-width: 0;
+  position: absolute;
+  top: 269px; /* y=408 */
+  left: 200px;
+  right: 200px;
+  z-index: 2;
 }
 
 .project__name {
+  width: calc(var(--tw) * 1px);
+  max-width: 100%;
   font-size: var(--fs-h3);
   font-weight: var(--fw-bold);
+  line-height: var(--lh);
   color: var(--color-accent);
   text-transform: uppercase;
-  overflow-wrap: anywhere;
+  white-space: pre-line; /* Figma line breaks */
 }
 
 .project__meta {
   margin-top: 12px;
   font-size: var(--fs-h4);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh);
 }
 
-.project__intro {
+.project__cats {
+  position: absolute;
+  top: 0;
+  right: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  width: min(417px, 100%);
-  margin-top: 106px; /* first paragraph y=724, meta ends 618 */
-  font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  text-align: justify;
+  align-items: flex-end;
+  gap: 12px; /* rows 37px apart */
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh);
+  color: var(--color-accent);
+  white-space: nowrap;
 }
 
-.project__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, calc(2.0833 * var(--vw)), 40px); /* 40 at 1920 */
-}
-
-.project__image {
+/* ---------- bands ---------- */
+.pband {
+  position: absolute;
+  top: calc(var(--top) * 1px);
+  left: 0;
   width: 100%;
-  aspect-ratio: 1 / 1; /* squares at every width; no radius in Figma */
+  height: calc(var(--h) * 1px);
 }
 
-/* ---------- sections ---------- */
-.project__section {
-  margin-top: 42px; /* text y=1525, grid ends 1483; next text y=2397, squares end 2355 */
+.pband__scroll {
+  display: contents; /* only phones and tablets use it (below) */
 }
 
-.project__text {
-  max-width: 1520px;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-light);
+.pband__art {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  width: calc(var(--aw) * 1px);
+  aspect-ratio: var(--aw) / var(--ah);
+}
+
+.pblock {
+  position: absolute;
+  left: calc(var(--l) / var(--aw) * 100%);
+  top: calc(var(--t) / var(--ah) * 100%);
+  width: calc(var(--w) / var(--aw) * 100%);
+  height: calc(var(--h) / var(--ah) * 100%);
+  margin: 0;
+}
+
+.pblock--img {
+  display: block;
+  max-width: none;
+}
+
+.pblock--img.is-missing {
+  visibility: hidden;
+}
+
+/* captions under the pictures: centred, also when the text is wider than its box */
+.pblock--label {
+  display: flex;
+  justify-content: center;
+  line-height: var(--lh);
+}
+
+.pblock--label > span {
+  white-space: pre;
+  text-align: center;
+}
+
+.pband__text {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  width: calc(var(--w) * 1px);
+  margin: 0;
+  font-weight: var(--fw-regular);
+  line-height: var(--lh);
+  white-space: pre-line;
+}
+
+.pband__text--justify {
   text-align: justify;
 }
 
-.project__pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, calc(1.25 * var(--vw)), 24px); /* 24 at 1920 */
-  margin-top: 42px; /* images y=1607, text ends ~1565 */
+.pblock__mono {
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1em;
 }
 
-.project__pair:first-child {
-  margin-top: 0;
-}
-
-/* ---------- not found ---------- */
+/* ---------- not found / load error ---------- */
 .project-missing {
   display: flex;
   flex-direction: column;
@@ -132,69 +174,100 @@
   text-underline-offset: 4px;
 }
 
-/* ---------- stacked name/intro above the image grid below 1024 ---------- */
-@media (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse), (max-width: 1023px) and (pointer: none) {
-  .project__top {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-
-  .project__intro {
-    width: 100%;
-  }
-}
-
-/* ---------- tablet ---------- */
+/* ---------- phones and tablets: one column, each picture area at full width ---------- */
 @media (max-width: 1279px) and (hover: none), (max-width: 1279px) and (pointer: coarse), (max-width: 1279px) and (pointer: none) {
   .project {
-    padding-bottom: 80px;
-  }
-
-  .project__head {
-    margin-top: 48px;
-  }
-
-  .project__tags {
-    margin-top: 0;
-    padding-top: 12px;
-    gap: 6px 16px;
-  }
-
-  .project__top {
-    margin-top: 32px;
-  }
-
-  .project__intro {
-    margin-top: 40px;
-    text-align: left; /* narrow column: justify leaves rivers */
-  }
-
-  .project__section {
-    margin-top: 32px;
-  }
-
-  .project__pair {
-    margin-top: 24px;
-  }
-}
-
-/* ---------- single column below 768 ---------- */
-@media (max-width: 767px) and (hover: none), (max-width: 767px) and (pointer: coarse), (max-width: 767px) and (pointer: none) {
-  .project__head {
+    display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 32px;
+    width: auto;
+    height: auto;
+    padding: 32px var(--gutter) 80px;
   }
 
-  .project__tags {
-    justify-content: flex-start;
-    padding-top: 0;
+  .project__works {
+    position: static;
+    align-self: center;
   }
 
+  .project__head {
+    position: static;
+  }
+
+  .project__name {
+    width: auto;
+  }
+
+  .project__cats {
+    position: static;
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: 4px 20px;
+    margin-top: 16px;
+    white-space: normal;
+  }
+
+  .pband {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: auto;
+  }
+
+  .pband__art {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    container-type: inline-size;
+  }
+
+  /* captions shrink with their pictures; a captioned row never gets smaller than half its
+     design size (captions ~9.5px) and scrolls sideways instead, within the page margins */
+  .pband__scroll {
+    display: block;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .pband__scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pband__scroll > .pband__art {
+    width: max(100%, calc(var(--aw) * 0.5px));
+  }
+
+  .pblock--label {
+    font-size: calc(var(--fs) / var(--aw) * 100cqw) !important;
+  }
+
+  .pband__text {
+    position: static;
+    width: auto;
+  }
 }
 
-@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
-  .project__intro,
-  .project__text {
+@media (max-width: 767px) and (hover: none), (max-width: 767px) and (pointer: coarse), (max-width: 767px) and (pointer: none) {
+  .project {
+    gap: 24px;
+  }
+
+  .project__name {
+    font-size: 24px;
+  }
+
+  .project__meta,
+  .project__cats {
+    font-size: 16px;
+  }
+
+  .pband__text {
+    white-space: normal; /* Figma's line breaks are for the wide layout */
     text-align: left;
   }
 

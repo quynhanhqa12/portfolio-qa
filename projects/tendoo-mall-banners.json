@@ -1,0 +1,59 @@
+{
+ "figma": "5225:29622",
+ "height": 4002,
+ "title": "Tendoo Mall Banners & Campaign Popups",
+ "titleWidth": 809,
+ "blocks": [
+  {
+   "img": "images/projects/tendoo-mall-banners/01.webp",
+   "x": 200,
+   "y": 525,
+   "w": 1520,
+   "h": 524.8
+  },
+  {
+   "text": "Tendoo Mall needed a cohesive set of visual assets—including homepage hero banners and promotional campaign popups—to highlight key sections like Best-Sellers and International Trends. The goal was to create eye-catching sales visuals that boost engagement and drive conversions while maintaining strong brand consistency.",
+   "x": 316.5,
+   "y": 1149.8,
+   "w": 1287,
+   "h": 59,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-mall-banners/02.webp",
+   "x": 200,
+   "y": 1308.8,
+   "w": 1520,
+   "h": 527.1
+  },
+  {
+   "img": "images/projects/tendoo-mall-banners/03.webp",
+   "x": 200,
+   "y": 1935.8,
+   "w": 1520,
+   "h": 278.8
+  },
+  {
+   "runs": [
+    "Anchored in Viettel and Tendoo's signature red (",
+    {
+     "text": "#EE0033",
+     "mono": true
+    },
+    "), I developed engaging custom illustrations tailored to each product highlight and promotional offer. By blending this bold brand color with dynamic layouts, both the hero banners and campaign popups instantly capture attention and communicate deals clearly. The result is an energetic, trustworthy visual system that makes browsing and shopping on Tendoo Mall feel effortless and exciting."
+   ],
+   "x": 316.5,
+   "y": 2314.7,
+   "w": 1287,
+   "h": 61,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-mall-banners/04.webp",
+   "x": 200,
+   "y": 2475.7,
+   "w": 1520,
+   "h": 729
+  }
+ ]
+}

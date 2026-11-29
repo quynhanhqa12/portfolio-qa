@@ -1,0 +1,45 @@
+{
+ "figma": "5225:35875",
+ "height": 3312,
+ "title": "Tendoo Mall Illustrations",
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "img": "images/projects/tendoo-mall-illustrations/01.webp",
+   "x": 186,
+   "y": 408,
+   "w": 1544,
+   "h": 616
+  },
+  {
+   "text": "Tendoo Mall, an e-commerce platform within the Tendoo super app, needed custom illustrations for its three main sections: Beverages, Healthcare & Pharmaceuticals, and Food & Consumer Goods. The goal was to visually distinguish each category and create a more vibrant, eye-catching browsing experience for users.",
+   "x": 660,
+   "y": 1050,
+   "w": 608,
+   "h": 68,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-mall-illustrations/02.webp",
+   "x": 186,
+   "y": 1376,
+   "w": 1551.3,
+   "h": 212
+  },
+  {
+   "text": "I designed friendly, easily recognizable visuals for each category—featuring refreshing drinks, a medical kit, and a delicious bowl of noodles—to make navigation instant and intuitive. While developed from Tendoo's core brand palette, the colors were expanded into soft yet prominent gradients (warm yellow, pastel pink, and fresh cyan). This lively, approachable color system perfectly fits an e-commerce vibe, keeping the interface clean while naturally drawing user attention.",
+   "x": 316.5,
+   "y": 1687,
+   "w": 1287,
+   "h": 59,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-mall-illustrations/03.webp",
+   "x": 200,
+   "y": 1866,
+   "w": 1520,
+   "h": 1173
+  }
+ ]
+}

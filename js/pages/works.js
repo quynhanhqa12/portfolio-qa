@@ -1,5 +1,5 @@
 import { bootPage, el, imageBox, swapText } from '../ui/shell.js';
-import { filterProjects, normalizeCategory, cardShape, formatMeta, mixCategories } from '../core/model.js';
+import { filterProjects, normalizeCategory, cardShape, formatMeta, mixCategories, projectCategories } from '../core/model.js';
 import { getParam, worksUrl, projectUrl } from '../core/url.js';
 
 const EMPTY_TEXT = 'Chưa có dự án nào trong mảng này.';
@@ -192,7 +192,7 @@ function render(data, root) {
 
   function renderGrid() {
     // filterProjects falls back to everything for a category without projects; show the empty text instead.
-    const empty = current && !projects.some((p) => p.category === current);
+    const empty = current && !projects.some((p) => projectCategories(p).includes(current));
     const list = empty ? [] : current ? filterProjects(projects, current) : mixed;
     if (!list.length) {
       grid.replaceChildren(el('p', { className: 'works__empty', role: 'status' }, EMPTY_TEXT));

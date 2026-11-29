@@ -1,0 +1,120 @@
+{
+ "figma": "5191:16950",
+ "height": 6302,
+ "title": "Digital & Social Design",
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "box": "#f5f5f5",
+   "x": 200,
+   "y": 573,
+   "w": 1520,
+   "h": 764.2
+  },
+  {
+   "img": "images/projects/digital-social-design/01.webp",
+   "x": 284.9,
+   "y": 652.5,
+   "w": 1354.4,
+   "h": 575.3
+  },
+  {
+   "box": "#f5f5f5",
+   "x": 200,
+   "y": 1427.2,
+   "w": 1520,
+   "h": 903.6
+  },
+  {
+   "img": "images/projects/digital-social-design/02.webp",
+   "x": 294.6,
+   "y": 1542.9,
+   "w": 454.3,
+   "h": 684.8
+  },
+  {
+   "img": "images/projects/digital-social-design/03.webp",
+   "x": 940.5,
+   "y": 1503.9,
+   "w": 680,
+   "h": 761.1
+  },
+  {
+   "box": "#f5f5f5",
+   "x": 200,
+   "y": 2420.8,
+   "w": 1520,
+   "h": 731.3
+  },
+  {
+   "img": "images/projects/digital-social-design/04.webp",
+   "x": 261,
+   "y": 2487.4,
+   "w": 489.9,
+   "h": 607.6
+  },
+  {
+   "img": "images/projects/digital-social-design/05.webp",
+   "x": 1176,
+   "y": 2785.8,
+   "w": 544,
+   "h": 366.3
+  },
+  {
+   "img": "images/projects/digital-social-design/06.webp",
+   "x": 784.8,
+   "y": 2465.3,
+   "w": 636,
+   "h": 387.9
+  },
+  {
+   "box": "#fffcf8",
+   "x": 30,
+   "y": 3242.1,
+   "w": 1860,
+   "h": 1105.7
+  },
+  {
+   "img": "images/projects/digital-social-design/07.webp",
+   "x": 328.6,
+   "y": 3409.5,
+   "w": 1261.7,
+   "h": 771.6
+  },
+  {
+   "img": "images/projects/digital-social-design/08.webp",
+   "x": 200,
+   "y": 4437.7,
+   "w": 1520,
+   "h": 753.2
+  },
+  {
+   "img": "images/projects/digital-social-design/09.webp",
+   "x": 1104,
+   "y": 4718.9,
+   "w": 552.3,
+   "h": 414.6
+  },
+  {
+   "img": "images/projects/digital-social-design/10.webp",
+   "x": 238.8,
+   "y": 4500.2,
+   "w": 897.1,
+   "h": 503.4
+  },
+  {
+   "box": "#b7aaaa",
+   "x": 200,
+   "y": 5281,
+   "w": 1520,
+   "h": 706
+  },
+  {
+   "img": "images/projects/digital-social-design/11.webp",
+   "x": 260.3,
+   "y": 5402.2,
+   "w": 1399.3,
+   "h": 475.3
+  }
+ ]
+}

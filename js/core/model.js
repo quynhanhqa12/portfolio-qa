@@ -1,8 +1,16 @@
 // Pure data model helpers (no DOM). Used by every page and unit-tested with node --test.
 
+/** The categories a project belongs to: "categories": [...] in data.json (a project can sit in
+ *  several, as on the Figma project pages), or the older single "category". */
+export function projectCategories(project) {
+  if (!project || typeof project !== 'object') return [];
+  if (Array.isArray(project.categories) && project.categories.length) return project.categories.slice();
+  return typeof project.category === 'string' && project.category ? [project.category] : [];
+}
+
 export function filterProjects(projects, categoryId) {
   if (!categoryId || categoryId === 'all') return projects.slice();
-  const matches = projects.filter((p) => p.category === categoryId);
+  const matches = projects.filter((p) => projectCategories(p).includes(categoryId));
   return matches.length ? matches : projects.slice();
 }
 
@@ -69,10 +77,13 @@ export function validateData(data) {
       warnings.push(`Có một dự án thiếu "id" (vị trí ${i + 1}) nên đã bị bỏ qua.`);
       return;
     }
-    if (!categoryIds.has(project.category)) {
+    const listed = projectCategories(project);
+    const known = listed.filter((id) => categoryIds.has(id));
+    if (!known.length) {
+      const named = listed.find((id) => typeof id === 'string' && id.trim());
       warnings.push(
-        typeof project.category === 'string' && project.category.trim()
-          ? `Dự án "${project.id}" có mảng "${project.category}" không tồn tại; đã bỏ qua.`
+        named
+          ? `Dự án "${project.id}" có mảng "${named}" không tồn tại; đã bỏ qua.`
           : `Dự án "${project.id}" thiếu "category" (mảng); đã bỏ qua.`
       );
       return;
@@ -81,8 +92,12 @@ export function validateData(data) {
       warnings.push(`Dự án "${project.id}" bị trùng id; chỉ giữ dự án đầu tiên.`);
       return;
     }
+    listed
+      .filter((id) => !categoryIds.has(id))
+      .forEach((id) => warnings.push(`Dự án "${project.id}" có mảng "${id}" không tồn tại; đã bỏ mảng đó.`));
     seen.add(project.id);
-    projects.push(project);
+    // the first known category is the main one (Works mixes the "All" view by it)
+    projects.push({ ...project, category: known[0], categories: known });
   });
 
   return {

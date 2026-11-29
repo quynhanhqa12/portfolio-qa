@@ -1,0 +1,45 @@
+{
+ "figma": "4737:4099",
+ "height": 3108,
+ "title": "TENDOO",
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "img": "images/projects/tendoo-icons/01.webp",
+   "x": 190.9,
+   "y": 397.5,
+   "w": 1539,
+   "h": 636
+  },
+  {
+   "text": "Tendoo required a cohesive set of 2D outlined icons and empty state illustrations. The main challenge was to maintain a modern, minimalist aesthetic that could adapt seamlessly across the app's five different background colors while reflecting both Tendoo and Viettel's brand identities.",
+   "x": 660,
+   "y": 1050,
+   "w": 608,
+   "h": 79,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-icons/02.webp",
+   "x": 200,
+   "y": 1329,
+   "w": 1520,
+   "h": 820
+  },
+  {
+   "text": "I utilized a clean, minimal 2D outlined style, establishing the foundation with Viettel's signature grayscale palette (black,white, and gray). To add visual focus and functionality, I applied Tendoo's vibrant red as a primary accent, which smartly doubles as the indicator for \"Error\" and \"Empty\" states. Additionally, I introduced a distinct green to clearly communicate \"Success\" states. This logical yet aesthetic use of color ensures the graphics remain highly visible, functional, and engaging across any interface background.",
+   "x": 283.5,
+   "y": 2269,
+   "w": 1353,
+   "h": 80,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-icons/03.webp",
+   "x": 364.7,
+   "y": 2469,
+   "w": 1190.7,
+   "h": 510.1
+  }
+ ]
+}

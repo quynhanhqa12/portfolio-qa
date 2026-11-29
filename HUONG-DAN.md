@@ -98,97 +98,67 @@ Các mục lớn trong `data.json` và chúng điều khiển gì:
 
 ```json
 "categories": [
-  { "id": "brand-identity", "name": "Brand Identity" },
   { "id": "digital-illustration", "name": "Digital Illustration" },
+  { "id": "visual-design", "name": "Visual Design" },
+  { "id": "brand-identity", "name": "Brand Identity" },
   { "id": "digital-social-design", "name": "Digital & Social Design" },
-  { "id": "photography", "name": "Photography" }
+  { "id": "print-creative-ads", "name": "Print & Creative Ads" }
 ]
 ```
 
-- `name` là chữ hiện ở nút lọc và nhãn trên mỗi thẻ dự án. Bạn có thể sửa thoải mái.
-- `id` là "mã" để dự án gắn vào nhóm. **Đừng đổi `id`** nếu chưa chắc, vì nếu đổi thì phải đổi `"category"` của mọi dự án thuộc nhóm đó cho khớp.
+- `name` là chữ hiện ở nút lọc trên trang Works và trong danh sách mảng ở góc phải trang dự án. Bạn có thể sửa thoải mái.
+- `id` là "mã" để dự án gắn vào nhóm. **Đừng đổi `id`** nếu chưa chắc, vì nếu đổi thì phải đổi `"categories"` của mọi dự án thuộc nhóm đó cho khớp.
 - Thứ tự các nút lọc trên trang Works giống thứ tự trong danh sách này (nút **All** luôn đứng đầu).
 - Nhóm chưa có dự án nào thì khi bấm sẽ hiện dòng "Chưa có dự án nào trong mảng này."
-- Nên giữ nguyên 4 nhóm này. Nếu muốn thêm nhóm mới hãy nhờ người làm web hỗ trợ lần đầu.
 
-### Một dự án (`projects`)
-
-Đây là dự án đầu tiên, đã rút gọn:
+### Một dự án trong danh sách (`projects` trong `data.json`)
 
 ```json
 {
-  "id": "habitify-brand-identity",
-  "project": "Habitify",
-  "category": "brand-identity",
-  "year": 2019,
-  "company": "Unstatic Co.",
-  "tags": ["Brand Identity", "Logo Design"],
-  "cover": "images/habitify-brand-identity/cover.jpg",
-  "intro": [
-    "Đoạn giới thiệu thứ nhất của dự án.",
-    "Đoạn giới thiệu thứ hai."
-  ],
-  "introImages": [
-    "images/habitify-brand-identity/intro-1.jpg",
-    "images/habitify-brand-identity/intro-2.jpg",
-    "images/habitify-brand-identity/intro-3.jpg",
-    "images/habitify-brand-identity/intro-4.jpg"
-  ],
-  "sections": [
-    {
-      "text": "Chữ mô tả phần 1.",
-      "images": [
-        "images/habitify-brand-identity/section-1-1.jpg",
-        "images/habitify-brand-identity/section-1-2.jpg"
-      ]
-    }
-  ]
+  "id": "vinpearl-safari-mascot",
+  "project": "Vinpearl Safari Mascot Design",
+  "categories": ["digital-illustration", "visual-design", "brand-identity"],
+  "year": 2025,
+  "company": "Vingroup",
+  "cover": "images/projects/vinpearl-safari-mascot/cover.webp",
+  "layout": "projects/vinpearl-safari-mascot.json"
 }
 ```
 
 Từng mục nghĩa là gì:
 
-- **`id`**: mã riêng của dự án, dùng để tạo đường dẫn (`project.html?id=habitify-brand-identity`). Chỉ dùng **chữ thường không dấu, số và dấu gạch ngang**, không có khoảng trắng. **Mỗi dự án phải có `id` khác nhau.** Nếu hai dự án trùng `id`, website chỉ giữ dự án đứng trước và hiện thông báo cảnh báo ở đầu trang.
-- **`project`**: tên dự án hiện trên thẻ và ở đầu trang dự án.
-- **`category`**: **phải đúng một trong 4 mã** `brand-identity`, `digital-illustration`, `digital-social-design`, `photography`. Gõ sai thì dự án bị bỏ qua và website hiện thông báo cảnh báo.
-- **`year`** và **`company`**: hiện thành dòng "2019 . Unstatic Co." dưới tên dự án. `year` là số, **không** có ngoặc kép.
-- **`tags`**: các nhãn nhỏ ở đầu trang dự án (hiện dạng ". Brand Identity"). Thêm bao nhiêu nhãn cũng được, mỗi nhãn một chuỗi trong ngoặc kép, cách nhau bằng dấu phẩy.
-- **`cover`**: ảnh bìa hiện trên thẻ ở trang Works.
-- **`intro`**: các đoạn giới thiệu ở đầu trang dự án. **Mỗi đoạn là một chuỗi riêng**, cách nhau dấu phẩy (khác với `about.bio`, ở đây không cần `\n\n`).
-- **`introImages`**: lưới ảnh cạnh phần giới thiệu (thiết kế hiện tại hợp với 4 ảnh).
-- **`sections`**: các phần tiếp theo của trang dự án, từ trên xuống dưới. Mỗi phần có `text` (đoạn chữ) và `images` (thường là 2 ảnh đặt cạnh nhau). Muốn thêm phần mới: sao chép cả khối `{ "text": ..., "images": [...] }`.
-  - **Tùy chọn `"fit": "contain"`**: mặc định ảnh được cắt để lấp đầy khung. Nếu ảnh của bạn bị cắt mất phần quan trọng (ví dụ logo sát mép), thêm `"fit": "contain"` vào phần đó để hiện **nguyên ảnh, không cắt** (khung có thể còn viền trống). Ví dụ:
+- **`id`**: mã riêng của dự án, dùng để tạo đường dẫn (`project.html?id=vinpearl-safari-mascot`). Chỉ dùng **chữ thường không dấu, số và dấu gạch ngang**. **Mỗi dự án phải có `id` khác nhau.**
+- **`project`**: tên hiện trên thẻ ở trang Works (thẻ chỉ đủ chỗ cho khoảng 28 ký tự; tên dài hơn bị cắt bằng dấu "…").
+- **`categories`**: các mảng của dự án, mỗi mã một chuỗi trong ngoặc kép. Một dự án có thể thuộc nhiều mảng; khi lọc theo mảng nào trên trang Works, dự án hiện ở mọi mảng nó thuộc về. Mã phải có trong danh sách `categories` ở trên, gõ sai thì mã đó bị bỏ qua (và nếu không còn mã nào đúng thì cả dự án bị bỏ qua) kèm thông báo cảnh báo.
+- **`year`** và **`company`**: hiện thành dòng "2025 . Vingroup" dưới tên trên thẻ và trên trang dự án. `year` là số, **không** có ngoặc kép. Dự án dạng bộ sưu tập (ví dụ Digital & Social Design) có thể bỏ hai mục này.
+- **`cover`**: ảnh bìa trên thẻ ở trang Works (ô vuông hoặc ô rộng, ảnh được cắt giữa để lấp đầy ô).
+- **`layout`**: file nội dung trang chi tiết của dự án (xem phần dưới).
 
-    ```json
-    {
-      "text": "Logo variations.",
-      "fit": "contain",
-      "images": [
-        "images/habitify-brand-identity/section-1-1.jpg",
-        "images/habitify-brand-identity/section-1-2.jpg"
-      ]
-    }
-    ```
+### Trang chi tiết dự án (`projects/<id>.json`)
 
-    Chữ `fit` đặt ngang hàng với `text` và `images`, và áp dụng cho các ảnh của riêng phần đó.
+Mỗi trang chi tiết được dựng **đúng theo trang dự án trong Figma**: mỗi ảnh, mỗi đoạn chữ nằm đúng vị trí và kích thước như thiết kế. Các số `x`, `y`, `w`, `h` là toạ độ trong khung Figma rộng 1920px, **không nên sửa tay**. Những chỗ có thể sửa an toàn:
 
-### Thêm, xóa, đổi thứ tự dự án
+- **`title`**: tên lớn màu cam ở đầu trang dự án (in hoa tự động). Ký hiệu `\n` là xuống dòng.
+- **`"text": "..."`** trong từng khối: nội dung các đoạn chữ. Sửa câu chữ thoải mái, nhưng nếu viết dài hơn nhiều thì đoạn chữ có thể chạm vào ảnh bên dưới.
+- Đoạn có chữ đậm dùng `"runs"`: danh sách các mẩu chữ, mẩu `{ "text": "...", "bold": true }` là chữ đậm.
 
-- **Thêm dự án:** trong `"projects": [ ... ]`, sao chép **nguyên một khối** từ dấu `{` đầu của một dự án đến dấu `}` cuối của nó, dán ngay sau dấu `}` của dự án trước và **thêm dấu phẩy ở giữa hai khối**. Sau đó sửa: `id` (phải mới, chưa ai dùng), `project`, `category`, `year`, `company`, `tags`, các đường dẫn ảnh, `intro`, `sections`.
-- **Xóa dự án:** xóa cả khối `{ ... }` của nó, nhớ giữ cho dấu phẩy đúng (mục 8).
-- **Đổi thứ tự:** **thứ tự dự án trên trang Works đúng bằng thứ tự trong danh sách `projects`**. Dự án đứng trước thì hiện trước. Các thẻ xen kẽ ô vuông và ô rộng theo vị trí, nên đổi thứ tự cũng đổi cách bố trí. Muốn dời dự án, cắt cả khối và dán sang vị trí mới (nhớ dấu phẩy).
+Muốn thay một ảnh trên trang chi tiết: tải ảnh mới lên **đè đúng tên file cũ** (ví dụ `images/projects/tendoo-ai/02.webp`), giữ **đúng tỉ lệ khung hình** của ảnh cũ để không bị méo. Muốn đổi bố cục hay thêm dự án mới có trang chi tiết riêng, hãy làm trên Figma rồi nhờ người làm web dựng lại trang từ Figma.
+
+### Xóa, đổi thứ tự dự án
+
+- **Xóa dự án:** xóa cả khối `{ ... }` của nó trong `data.json`, nhớ giữ cho dấu phẩy đúng (mục 8).
+- **Thứ tự trên trang Works:** khi xem **All**, các dự án được xếp ngẫu nhiên mỗi lần vào trang (tránh hai dự án cùng mảng chính đứng cạnh nhau; mảng chính là mã đầu tiên trong `categories`). Khi lọc theo một mảng, thứ tự đúng bằng thứ tự trong danh sách `projects`.
 
 ---
 
 ## 5. Cách thêm/đổi ảnh
 
-1. Mỗi dự án có một thư mục ảnh riêng: `images/<id của dự án>/`, ví dụ `images/habitify-brand-identity/`. Ảnh chung (chân dung trang chủ, ảnh About) nằm thẳng trong `images/`.
-2. Tải ảnh lên đúng thư mục (trên github.com: mở thư mục `images` > **Add file** > **Upload files**). Với dự án mới, hãy kéo thả **cả thư mục ảnh** từ máy tính vào (thư mục phải đặt tên đúng bằng `id` của dự án); GitHub sẽ giữ nguyên cấu trúc thư mục. Nếu thư mục của dự án đã có sẵn thì chỉ cần mở thư mục đó rồi tải ảnh lên.
-3. Trong `data.json`, ghi đường dẫn đúng **y hệt tên file đã tải lên**:
-   `"cover": "images/habitify-brand-identity/cover.jpg"`
-4. **Tên file phân biệt chữ hoa/chữ thường** (`Cover.jpg` khác `cover.jpg`) trên GitHub Pages. Nên đặt tên **chữ thường, không dấu, không khoảng trắng**, dùng dấu gạch ngang. Ghi sai tên thì chỗ đó chỉ hiện ô xám.
-5. **Định dạng nên dùng:** `jpg`, `png` hoặc `webp`. **Kích thước hợp lý:** rộng khoảng 2000px, mỗi ảnh nhẹ hơn khoảng 1 MB để trang tải nhanh (có thể nén bằng các công cụ như Squoosh trước khi tải lên).
-6. Hiện chưa có ảnh dự án thật: chỗ nào chưa có ảnh sẽ hiện ô màu xám. Đó là bình thường, không phải lỗi.
+1. Ảnh của các dự án nằm trong `images/projects/<id của dự án>/`: `cover.webp` là ảnh bìa trên trang Works, `01.webp`, `02.webp`, ... là các ảnh của trang chi tiết theo thứ tự từ trên xuống. Ảnh chung (chân dung trang chủ, ảnh About) nằm thẳng trong `images/`.
+2. Tải ảnh lên đúng thư mục (trên github.com: mở thư mục đó > **Add file** > **Upload files**). Tải file **trùng tên** thì file cũ được thay.
+3. Đường dẫn trong `data.json` phải ghi **y hệt tên file đã tải lên**, ví dụ:
+   `"cover": "images/projects/tendoo-ai/cover.webp"`
+4. **Tên file phân biệt chữ hoa/chữ thường** (`Cover.webp` khác `cover.webp`) trên GitHub Pages. Nên đặt tên **chữ thường, không dấu, không khoảng trắng**, dùng dấu gạch ngang.
+5. **Định dạng nên dùng:** `webp`, `jpg` hoặc `png`. Ảnh trang chi tiết đang được xuất từ Figma ở **gấp đôi kích thước thiết kế** (ví dụ khối rộng 1520px thì ảnh rộng 3040px) để nét trên màn hình Retina; ảnh bìa rộng 1200px là đủ. Nên nén ảnh (ví dụ bằng Squoosh) trước khi tải lên.
 
 ---
 
@@ -224,8 +194,8 @@ Nếu `data.json` bị sai, website sẽ hiện thông báo tiếng Việt như:
 **1. Có dấu phẩy sau mục cuối cùng.** Mục cuối của một danh sách hoặc một khối thì **không** có dấu phẩy.
 
 ```json
-Sai:  "tags": ["Brand Identity", "Logo Design",]
-Đúng: "tags": ["Brand Identity", "Logo Design"]
+Sai:  "categories": ["digital-illustration", "visual-design",]
+Đúng: "categories": ["digital-illustration", "visual-design"]
 ```
 
 **2. Thiếu dấu phẩy giữa hai mục.** Giữa hai mục liền nhau (hai dòng, hai khối `{ }`) phải có dấu phẩy.
@@ -262,7 +232,7 @@ Nếu sửa xong mà website không lên và bạn không tìm ra lỗi: bấm *
 ## 9. Một vài thông báo khác có thể gặp
 
 - **"Không tìm thấy dự án."**: đường dẫn dự án sai hoặc `id` dự án đã bị đổi/xóa.
-- **Khung cảnh báo đầu trang** (nền màu be, viền dưới màu cam) ("Dữ liệu trong data.json có vấn đề nhỏ..."): website vẫn chạy nhưng đã bỏ qua một số dự án có `category` không tồn tại hoặc `id` bị trùng. Đọc dòng cảnh báo để biết dự án nào, rồi sửa lại.
+- **Khung cảnh báo đầu trang** (nền màu be, viền dưới màu cam) ("Dữ liệu trong data.json có vấn đề nhỏ..."): website vẫn chạy nhưng đã bỏ qua một số dự án (hoặc một số mảng của dự án) có mã trong `categories` không tồn tại hoặc `id` bị trùng. Đọc dòng cảnh báo để biết dự án nào, rồi sửa lại.
 - **Ảnh không hiện, chỉ thấy ô xám:** kiểm tra tên file và đường dẫn trong `data.json` (đúng chữ hoa/thường, đúng thư mục, đúng đuôi `.jpg`/`.png`).
 
 ---
