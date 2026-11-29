@@ -1,0 +1,17 @@
+{
+  "_huong_dan": "Mẫu dự án. Sao chép file này, đổi tên thành <id-du-an>.json (chữ thường, không dấu, gạch ngang; ví dụ ten-du-an-moi.json), điền thông tin rồi tải lên thư mục projects/. Dự án tự hiện trên trang Works sau khoảng 1-2 phút. Có thể xoá dòng _huong_dan này. Xem HUONG-DAN.md mục 4.",
+  "name": "Tên dự án trên thẻ",
+  "title": "Tên dự án\ntrên trang chi tiết",
+  "year": 2026,
+  "company": "Tên công ty",
+  "categories": ["digital-illustration", "visual-design"],
+  "cover": "images/projects/ten-du-an-moi/cover.webp",
+  "order": 11,
+  "content": [
+    { "image": "images/projects/ten-du-an-moi/01.webp" },
+    { "text": "Đoạn giới thiệu dự án. Viết **chữ đậm** bằng hai dấu sao mỗi bên." },
+    { "images": ["images/projects/ten-du-an-moi/02.webp", "images/projects/ten-du-an-moi/03.webp"] },
+    { "text": "Đoạn mô tả tiếp theo." },
+    { "image": "images/projects/ten-du-an-moi/04.webp" }
+  ]
+}

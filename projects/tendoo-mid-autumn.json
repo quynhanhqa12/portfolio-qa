@@ -1,7 +1,16 @@
 {
+ "name": "Tendoo Mid-Autumn Splash",
+ "title": "TENDOO APP ICON\n& Splash screen",
+ "year": 2026,
+ "company": "Viettel Telecom",
+ "categories": [
+  "digital-illustration",
+  "visual-design"
+ ],
+ "cover": "images/projects/tendoo-mid-autumn/cover.webp",
+ "order": 5,
  "figma": "5184:10094",
  "height": 4002,
- "title": "TENDOO APP ICON\n& Splash screen",
  "titleWidth": 440.5,
  "blocks": [
   {

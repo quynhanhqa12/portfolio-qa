@@ -1,15 +1,26 @@
-import { bootPage, el } from '../ui/shell.js';
-import { findProject, getCategory, formatMeta, resolveImage } from '../core/model.js';
+import { bootPage, el, swapText } from '../ui/shell.js';
+import { findProject, getCategory, formatMeta, resolveImage, parseEmphasis } from '../core/model.js';
 import { blockKind, groupBands } from '../core/layout.js';
-import { getParam } from '../core/url.js';
+import { nextProject } from '../core/projects.js';
+import { getParam, projectUrl } from '../core/url.js';
 
 const NOT_FOUND_TEXT = 'Không tìm thấy dự án.';
-const LOAD_ERROR_TEXT = 'Không tải được nội dung dự án. Kiểm tra kết nối mạng rồi tải lại trang.';
 const BACK_TEXT = '← Quay lại Works';
+const NEXT_LABEL = 'Next project';
 
-// Figma project pages (e.g. 4737:4099): 1920 wide; the header takes the top 139px, everything
-// below is placed at its Figma position minus that.
+// A project file (projects/<id>.json) describes its page in one of two ways:
+//  - "blocks": the page exactly as designed in Figma (every picture and text at its Figma
+//    position, 1920-wide frame; the header takes the top 139px);
+//  - "content": a simple list read top to bottom ({ "text" }, { "image" }, { "images": [...] }),
+//    laid out with the same template. This is the easy way to add a project by hand.
 const HEADER_H = 139;
+
+// Figma "Group 1410104442": 50px circle with an arrow (turned to point right in CSS).
+const ARROW_CIRCLE =
+  '<svg width="51.5" height="51.5" viewBox="0 0 51.5 51.5" fill="none" aria-hidden="true" focusable="false">' +
+  '<circle cx="25.75" cy="25.75" r="25" stroke="currentColor" stroke-width="1.5"/>' +
+  '<path d="M26.5 12.4785C26.5 12.0643 26.1642 11.7285 25.75 11.7285C25.3358 11.7285 25 12.0643 25 12.4785L25.75 12.4785L26.5 12.4785ZM25.75 12.4785L25 12.4785L25 39.1792L25.75 39.1792L26.5 39.1792L26.5 12.4785L25.75 12.4785ZM25.2197 39.7095C25.5126 40.0024 25.9874 40.0024 26.2803 39.7095L31.0533 34.9366C31.3462 34.6437 31.3462 34.1688 31.0533 33.8759C30.7604 33.583 30.2855 33.583 29.9926 33.8759L25.75 38.1185L21.5074 33.8759C21.2145 33.583 20.7396 33.583 20.4467 33.8759C20.1538 34.1688 20.1538 34.6437 20.4467 34.9366L25.2197 39.7095Z" fill="currentColor"/>' +
+  '</svg>';
 
 function renderMessage(root, site, text) {
   document.title = `${text} | ${site.name || 'Portfolio'}`;
@@ -40,18 +51,22 @@ function renderWorksTitle() {
 /** Design-pixel numbers handed to CSS as custom properties (css/project.css does the maths). */
 function vars(map) {
   return Object.entries(map)
+    .filter(([, value]) => typeof value === 'number' && Number.isFinite(value))
     .map(([key, value]) => `--${key}:${Math.round(value * 10) / 10}`)
     .join(';');
 }
 
+/** Plain text with **bold** (as in about.bio), or the "runs" list of the Figma pages. */
 function textContent(block) {
-  if (!Array.isArray(block.runs)) return block.text || '';
-  return block.runs.map((run) => {
-    if (typeof run === 'string') return run;
-    if (run.mono) return el('code', { className: 'pblock__mono' }, run.text);
-    if (run.bold) return el('strong', null, run.text);
-    return run.text || '';
-  });
+  if (Array.isArray(block.runs)) {
+    return block.runs.map((run) => {
+      if (typeof run === 'string') return run;
+      if (run.mono) return el('code', { className: 'pblock__mono' }, run.text);
+      if (run.bold) return el('strong', null, run.text);
+      return run.text || '';
+    });
+  }
+  return parseEmphasis(block.text || '').map((run) => (run.bold ? el('strong', null, run.text) : run.text));
 }
 
 function textStyle(block) {
@@ -61,16 +76,19 @@ function textStyle(block) {
   return style.join(';');
 }
 
+function picture(src, alt, className, extra = {}) {
+  const img = el('img', { className, src: resolveImage(src), alt, loading: 'lazy', decoding: 'async', ...extra });
+  img.addEventListener('error', () => img.classList.add('is-missing'));
+  return img;
+}
+
+/* ---------- "blocks": the Figma page, block for block ---------- */
+
 /** One picture, box or caption inside a band's picture area, placed relative to that area. */
 function renderArtBlock(block, art, alt) {
   const at = vars({ l: block.x - art.x, t: block.y - art.y, w: block.w, h: block.h });
   const kind = blockKind(block);
-  if (kind === 'img') {
-    const src = resolveImage(block.img);
-    const img = el('img', { className: 'pblock pblock--img', src, alt, loading: 'lazy', decoding: 'async', style: at });
-    img.addEventListener('error', () => img.classList.add('is-missing'));
-    return img;
-  }
+  if (kind === 'img') return picture(block.img, alt, 'pblock pblock--img', { style: at });
   if (kind === 'box') {
     return el('div', { className: 'pblock pblock--box', 'aria-hidden': 'true', style: `${at};background:${block.box}` });
   }
@@ -82,17 +100,13 @@ function renderArtBlock(block, art, alt) {
 }
 
 function renderBand(band, title, counter) {
-  const bandStyle = vars({ top: band.top - HEADER_H, h: band.bottom - band.top });
   const children = [];
   if (band.art) {
     const { art } = band;
     const area = el(
       'div',
       { className: 'pband__art', style: vars({ x: art.x, y: art.y - band.top, aw: art.w, ah: art.h }) },
-      art.blocks.map((block) => {
-        const alt = block.img ? `${title} — ${++counter.n}` : '';
-        return renderArtBlock(block, art, alt);
-      })
+      art.blocks.map((block) => renderArtBlock(block, art, block.img ? `${title} — ${++counter.n}` : ''))
     );
     // pictures with captions: on phones they keep a readable size and scroll sideways (project.css)
     const captioned = art.blocks.some((block) => blockKind(block) === 'label');
@@ -103,23 +117,65 @@ function renderBand(band, title, counter) {
     const align = block.align === 'left' ? 'left' : 'justify';
     children.push(el('p', { className: `pband__text pband__text--${align}`, style: `${at};${textStyle(block)}` }, textContent(block)));
   });
-  return el('section', { className: 'pband', style: bandStyle }, children);
+  return el('section', { className: 'pband', style: vars({ top: band.top - HEADER_H, h: band.bottom - band.top }) }, children);
 }
 
-function renderHead(project, layout, categories) {
+/* ---------- "content": a simple list, top to bottom ---------- */
+
+function renderContentItem(item, title, counter) {
+  if (!item || typeof item !== 'object') return null;
+  if (typeof item.text === 'string' && item.text.trim()) {
+    return el('p', { className: 'pflow__text' }, textContent({ text: item.text.trim() }));
+  }
+  const images = (typeof item.image === 'string' ? [item.image] : Array.isArray(item.images) ? item.images : []).filter(
+    (src) => typeof src === 'string' && src.trim()
+  );
+  if (!images.length) return null;
+  return el(
+    'div',
+    { className: `pflow__images${images.length > 1 ? ' pflow__images--row' : ''}` },
+    images.map((src) => picture(src, `${title} — ${++counter.n}`, 'pflow__img'))
+  );
+}
+
+/* ---------- shared: heading, next project ---------- */
+
+function renderHead(project, categories) {
   const names = (project.categories || []).map((id) => getCategory({ categories }, id)?.name).filter(Boolean);
   const meta = formatMeta(project);
   return el(
     'header',
     { className: 'project__head' },
-    el('h1', { className: 'project__name', style: vars({ tw: layout.titleWidth || 440.5 }) }, layout.title || project.project),
+    el('h1', { className: 'project__name', style: vars({ tw: project.titleWidth }) }, project.title || project.project),
     meta ? el('p', { className: 'project__meta' }, meta) : null,
     names.length ? el('ul', { className: 'project__cats', 'aria-label': 'Mảng' }, names.map((n) => el('li', null, `. ${n}`))) : null
   );
 }
 
-async function render(data, root) {
+/** Quỳnh Anh's request: at the end of each project, a button to the next one (data order,
+ *  the last leads back to the first). Hover: the name turns italic, the arrow slides right. */
+function renderNext(next) {
+  if (!next) return null;
+  return el(
+    'nav',
+    { className: 'project-next page', 'aria-label': NEXT_LABEL },
+    el(
+      'a',
+      { className: 'project-next__link swap-host', href: projectUrl(next.id) },
+      el(
+        'span',
+        { className: 'project-next__text' },
+        el('span', { className: 'project-next__label' }, NEXT_LABEL),
+        el('span', { className: 'project-next__name' }, swapText(next.project, 'italic'))
+      ),
+      el('span', { className: 'project-next__arrow', html: ARROW_CIRCLE })
+    )
+  );
+}
+
+function render(data, root) {
   const site = data.site || {};
+  const projects = data.projects || [];
   const project = findProject(data, getParam(location.search, 'id'));
   if (!project) {
     renderMessage(root, site, NOT_FOUND_TEXT);
@@ -127,28 +183,28 @@ async function render(data, root) {
   }
   document.title = `${project.project} | ${site.name || 'Portfolio'}`;
 
-  let layout;
-  try {
-    const response = await fetch(resolveImage(project.layout), { cache: 'no-cache' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    layout = await response.json();
-  } catch (err) {
-    console.error(err);
-    renderMessage(root, site, LOAD_ERROR_TEXT);
-    return;
-  }
-
   const counter = { n: 0 };
-  const bands = groupBands(layout.blocks);
-  root.replaceChildren(
-    el(
-      'article',
-      { className: 'project', style: vars({ ph: (layout.height || 0) - HEADER_H }) },
-      renderWorksTitle(),
-      renderHead(project, layout, data.categories || []),
-      bands.map((band) => renderBand(band, project.project, counter))
-    )
-  );
+  const exact = Array.isArray(project.blocks) && project.blocks.length > 0;
+  const article = exact
+    ? el(
+        'article',
+        { className: 'project', style: vars({ ph: (project.height || 0) - HEADER_H }) },
+        renderWorksTitle(),
+        renderHead(project, data.categories || []),
+        groupBands(project.blocks).map((band) => renderBand(band, project.project, counter))
+      )
+    : el(
+        'article',
+        { className: 'project project--flow' },
+        renderWorksTitle(),
+        renderHead(project, data.categories || []),
+        el(
+          'div',
+          { className: 'pflow' },
+          (Array.isArray(project.content) ? project.content : []).map((item) => renderContentItem(item, project.project, counter))
+        )
+      );
+  root.replaceChildren(article, renderNext(nextProject(projects, project.id)) || '');
 }
 
-bootPage('project', render);
+bootPage('project', render, { projects: true });

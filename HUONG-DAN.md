@@ -111,43 +111,57 @@ Các mục lớn trong `data.json` và chúng điều khiển gì:
 - Thứ tự các nút lọc trên trang Works giống thứ tự trong danh sách này (nút **All** luôn đứng đầu).
 - Nhóm chưa có dự án nào thì khi bấm sẽ hiện dòng "Chưa có dự án nào trong mảng này."
 
-### Một dự án trong danh sách (`projects` trong `data.json`)
+### Mỗi dự án là một file (`projects/<id>.json`)
+
+Mỗi dự án nằm trong **một file riêng** trong thư mục `projects/`. **Tên file chính là `id` của dự án** (dùng trong đường dẫn `project.html?id=...`): chữ thường không dấu, số và dấu gạch ngang, ví dụ `projects/vinpearl-safari-mascot.json`.
+
+- **Thêm dự án:** tạo file mới trong `projects/` (cách dễ nhất: sao chép file mẫu `projects/_template.json`, đổi tên, điền nội dung), tải ảnh lên `images/projects/<id>/`. Xong. Dự án tự hiện trên trang Works sau khoảng 1-2 phút.
+- **Sửa dự án:** sửa file của nó. Trang tự cập nhật sau khi GitHub đăng lại (khoảng 1 phút).
+- **Xóa dự án:** xóa file của nó.
+- **Tạm ẩn một dự án / để bản nháp:** đặt tên file bắt đầu bằng dấu gạch dưới, ví dụ `_du-an-nhap.json`. File như vậy không hiện trên website.
+
+Danh sách dự án mà website đọc (`projects/index.json`) được **tự động** cập nhật mỗi khi có thay đổi trong thư mục `projects/` (một GitHub Action tên "Update project list" làm việc này, xem ở tab **Actions** của repo). Không cần sửa `index.json` bằng tay.
+
+Phần đầu của mỗi file (thông tin chung):
 
 ```json
 {
-  "id": "vinpearl-safari-mascot",
-  "project": "Vinpearl Safari Mascot Design",
-  "categories": ["digital-illustration", "visual-design", "brand-identity"],
+  "name": "Vinpearl Safari Mascot Design",
+  "title": "Vinpearl Safari\nMascot Design",
   "year": 2025,
   "company": "Vingroup",
+  "categories": ["digital-illustration", "visual-design", "brand-identity"],
   "cover": "images/projects/vinpearl-safari-mascot/cover.webp",
-  "layout": "projects/vinpearl-safari-mascot.json"
+  "order": 4,
+  ...
 }
 ```
 
-Từng mục nghĩa là gì:
+- **`name`**: tên trên thẻ ở trang Works và ở nút "Next project" (thẻ chỉ đủ chỗ cho khoảng 28 ký tự; tên dài hơn bị cắt bằng dấu "…").
+- **`title`**: tên lớn màu cam ở đầu trang dự án (in hoa tự động). `\n` là xuống dòng. Không có `title` thì dùng `name`.
+- **`year`** và **`company`**: dòng "2025 . Vingroup". `year` là số, **không** có ngoặc kép. Có thể bỏ (dự án dạng bộ sưu tập).
+- **`categories`**: các mảng của dự án (mã trong danh sách `categories` của `data.json`). Một dự án có thể thuộc nhiều mảng. Mã sai bị bỏ qua kèm cảnh báo; không còn mã nào đúng thì cả dự án bị bỏ qua.
+- **`cover`**: ảnh bìa trên thẻ ở trang Works (ảnh được cắt giữa để lấp đầy ô vuông hoặc ô rộng).
+- **`order`**: số thứ tự. Số nhỏ đứng trước; dự án không có `order` đứng sau cùng, xếp theo tên file. Thứ tự này dùng cho nút **"Next project"** cuối mỗi trang (dự án cuối cùng dẫn về dự án đầu tiên) và cho trang Works khi lọc theo một mảng. Khi xem **All**, trang Works xếp ngẫu nhiên mỗi lần vào (tránh hai dự án cùng mảng chính đứng cạnh nhau; mảng chính là mã đầu tiên trong `categories`).
 
-- **`id`**: mã riêng của dự án, dùng để tạo đường dẫn (`project.html?id=vinpearl-safari-mascot`). Chỉ dùng **chữ thường không dấu, số và dấu gạch ngang**. **Mỗi dự án phải có `id` khác nhau.**
-- **`project`**: tên hiện trên thẻ ở trang Works (thẻ chỉ đủ chỗ cho khoảng 28 ký tự; tên dài hơn bị cắt bằng dấu "…").
-- **`categories`**: các mảng của dự án, mỗi mã một chuỗi trong ngoặc kép. Một dự án có thể thuộc nhiều mảng; khi lọc theo mảng nào trên trang Works, dự án hiện ở mọi mảng nó thuộc về. Mã phải có trong danh sách `categories` ở trên, gõ sai thì mã đó bị bỏ qua (và nếu không còn mã nào đúng thì cả dự án bị bỏ qua) kèm thông báo cảnh báo.
-- **`year`** và **`company`**: hiện thành dòng "2025 . Vingroup" dưới tên trên thẻ và trên trang dự án. `year` là số, **không** có ngoặc kép. Dự án dạng bộ sưu tập (ví dụ Digital & Social Design) có thể bỏ hai mục này.
-- **`cover`**: ảnh bìa trên thẻ ở trang Works (ô vuông hoặc ô rộng, ảnh được cắt giữa để lấp đầy ô).
-- **`layout`**: file nội dung trang chi tiết của dự án (xem phần dưới).
+### Nội dung trang dự án: hai cách
 
-### Trang chi tiết dự án (`projects/<id>.json`)
+**Cách 1 — đơn giản (`content`), dùng khi tự thêm dự án.** Liệt kê nội dung từ trên xuống dưới; website tự dàn theo khuôn trang dự án trong Figma (ảnh rộng 1520px, đoạn chữ ở giữa rộng 1287px, cách nhau 120px):
 
-Mỗi trang chi tiết được dựng **đúng theo trang dự án trong Figma**: mỗi ảnh, mỗi đoạn chữ nằm đúng vị trí và kích thước như thiết kế. Các số `x`, `y`, `w`, `h` là toạ độ trong khung Figma rộng 1920px, **không nên sửa tay**. Những chỗ có thể sửa an toàn:
+```json
+  "content": [
+    { "image": "images/projects/ten-du-an-moi/01.webp" },
+    { "text": "Đoạn giới thiệu. Viết **chữ đậm** bằng hai dấu sao mỗi bên." },
+    { "images": ["images/projects/ten-du-an-moi/02.webp", "images/projects/ten-du-an-moi/03.webp"] },
+    { "text": "Đoạn tiếp theo." }
+  ]
+```
 
-- **`title`**: tên lớn màu cam ở đầu trang dự án (in hoa tự động). Ký hiệu `\n` là xuống dòng.
-- **`"text": "..."`** trong từng khối: nội dung các đoạn chữ. Sửa câu chữ thoải mái, nhưng nếu viết dài hơn nhiều thì đoạn chữ có thể chạm vào ảnh bên dưới.
-- Đoạn có chữ đậm dùng `"runs"`: danh sách các mẩu chữ, mẩu `{ "text": "...", "bold": true }` là chữ đậm.
+- `{ "image": "..." }`: một ảnh rộng hết khung.
+- `{ "images": ["...", "..."] }`: hai (hoặc ba) ảnh đặt cạnh nhau, chia đều chiều ngang (trên điện thoại xếp chồng).
+- `{ "text": "..." }`: một đoạn chữ. `\n` là xuống dòng.
 
-Muốn thay một ảnh trên trang chi tiết: tải ảnh mới lên **đè đúng tên file cũ** (ví dụ `images/projects/tendoo-ai/02.webp`), giữ **đúng tỉ lệ khung hình** của ảnh cũ để không bị méo. Muốn đổi bố cục hay thêm dự án mới có trang chi tiết riêng, hãy làm trên Figma rồi nhờ người làm web dựng lại trang từ Figma.
-
-### Xóa, đổi thứ tự dự án
-
-- **Xóa dự án:** xóa cả khối `{ ... }` của nó trong `data.json`, nhớ giữ cho dấu phẩy đúng (mục 8).
-- **Thứ tự trên trang Works:** khi xem **All**, các dự án được xếp ngẫu nhiên mỗi lần vào trang (tránh hai dự án cùng mảng chính đứng cạnh nhau; mảng chính là mã đầu tiên trong `categories`). Khi lọc theo một mảng, thứ tự đúng bằng thứ tự trong danh sách `projects`.
+**Cách 2 — đúng từng vị trí như Figma (`blocks`).** 10 dự án hiện tại dùng cách này: mỗi ảnh, mỗi đoạn chữ có toạ độ `x`, `y`, `w`, `h` lấy từ khung Figma rộng 1920px, kèm `height` (chiều cao trang) và `figma` (mã khung trong Figma). Các số này **không nên sửa tay**. Có thể sửa an toàn: chữ trong `"text": "..."`; đoạn có chữ đậm dùng `"runs"` (mẩu `{ "text": "...", "bold": true }` là chữ đậm). Muốn thay một ảnh: tải ảnh mới lên **đè đúng tên file cũ**, giữ **đúng tỉ lệ khung hình** để không bị méo. Muốn dựng trang mới theo đúng thiết kế Figma, hãy làm trên Figma rồi nhờ người làm web dựng lại.
 
 ---
 
@@ -187,7 +201,7 @@ Mẹo: sửa **từng chút một**, lưu, rồi xem thử. Nếu có lỗi, b�
 
 ---
 
-## 8. Bốn lỗi thường gặp khi sửa `data.json`
+## 8. Bốn lỗi thường gặp khi sửa `data.json` hoặc file dự án
 
 Nếu `data.json` bị sai, website sẽ hiện thông báo tiếng Việt như: **"File data.json đang bị lỗi ở dòng 25, cột 7..."**. Hãy mở `data.json`, nhìn quanh **số dòng** đó (thường lỗi nằm ở dòng đó hoặc ngay dòng liền trước), sửa rồi lưu lại. Bốn lỗi hay gặp nhất:
 
@@ -201,17 +215,17 @@ Sai:  "categories": ["digital-illustration", "visual-design",]
 **2. Thiếu dấu phẩy giữa hai mục.** Giữa hai mục liền nhau (hai dòng, hai khối `{ }`) phải có dấu phẩy.
 
 ```json
-Sai:  "year": 2019
-      "company": "Unstatic Co."
-Đúng: "year": 2019,
-      "company": "Unstatic Co."
+Sai:  "year": 2025
+      "company": "Vingroup"
+Đúng: "year": 2025,
+      "company": "Vingroup"
 ```
 
 **3. Dùng ngoặc kép cong “ ”.** Khi gõ trong Word, Google Docs hay ghi chú, ngoặc kép thường bị tự đổi thành “ ” (cong). JSON chỉ nhận ngoặc kép thẳng `"`. Nếu soạn nội dung ở nơi khác rồi dán vào, hãy kiểm tra và thay lại bằng `"` thẳng cho dấu bao quanh giá trị.
 
 ```json
-Sai:  “project”: “Habitify”
-Đúng: "project": "Habitify"
+Sai:  “name”: “Tendoo AI”
+Đúng: "name": "Tendoo AI"
 ```
 
 **4. Có dấu ngoặc kép `"` nằm trong đoạn chữ.** Nếu trong câu có dấu `"`, phải viết thành `\"` (thêm gạch chéo ngược phía trước), nếu không website tưởng đoạn chữ đã kết thúc ở đó.
@@ -232,8 +246,8 @@ Nếu sửa xong mà website không lên và bạn không tìm ra lỗi: bấm *
 ## 9. Một vài thông báo khác có thể gặp
 
 - **"Không tìm thấy dự án."**: đường dẫn dự án sai hoặc `id` dự án đã bị đổi/xóa.
-- **Khung cảnh báo đầu trang** (nền màu be, viền dưới màu cam) ("Dữ liệu trong data.json có vấn đề nhỏ..."): website vẫn chạy nhưng đã bỏ qua một số dự án (hoặc một số mảng của dự án) có mã trong `categories` không tồn tại hoặc `id` bị trùng. Đọc dòng cảnh báo để biết dự án nào, rồi sửa lại.
-- **Ảnh không hiện, chỉ thấy ô xám:** kiểm tra tên file và đường dẫn trong `data.json` (đúng chữ hoa/thường, đúng thư mục, đúng đuôi `.jpg`/`.png`).
+- **Khung cảnh báo đầu trang** (nền màu be, viền dưới màu cam) ("Dữ liệu (data.json hoặc file dự án) có vấn đề nhỏ..."): website vẫn chạy nhưng đã bỏ qua một số dự án (hoặc một số mảng của dự án) có mã trong `categories` không tồn tại, hoặc file dự án bị lỗi JSON (cảnh báo ghi rõ tên file, ví dụ "Đã bỏ qua dự án ... File projects/....json đang bị lỗi ở dòng ..."). Các dự án khác vẫn hiện bình thường. Đọc dòng cảnh báo để biết dự án nào, rồi sửa lại.
+- **Ảnh không hiện, chỉ thấy ô xám:** kiểm tra tên file và đường dẫn trong `data.json` hoặc file dự án (đúng chữ hoa/thường, đúng thư mục, đúng đuôi `.jpg`/`.png`).
 
 ---
 

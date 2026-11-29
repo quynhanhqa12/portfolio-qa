@@ -1,6 +1,7 @@
 // Shared shell: DOM helper, header, banners, fatal panel, boot sequence.
 import { loadData, DataError } from '../core/data.js';
 import { validateData, resolveImage } from '../core/model.js';
+import { loadProjects } from '../core/projects.js';
 
 const GENERIC_ERROR = 'Đã có lỗi khi hiển thị trang. Mở Console để xem chi tiết.';
 
@@ -194,7 +195,7 @@ export function renderWarnings(warnings) {
       el(
         'div',
         { className: 'warn-banner__body' },
-        el('strong', null, 'Dữ liệu trong data.json có vấn đề nhỏ:'),
+        el('strong', null, 'Dữ liệu (data.json hoặc file dự án) có vấn đề nhỏ:'),
         el('ul', null, list.map((w) => el('li', null, w)))
       ),
       el('button', {
@@ -209,13 +210,16 @@ export function renderWarnings(warnings) {
   document.body.prepend(banner);
 }
 
-/** Load + validate data, render header/banners, then hand control to the page. */
-export async function bootPage(page, render, { header = true } = {}) {
+/** Load + validate data, render header/banners, then hand control to the page.
+ *  projects: true also loads every project file (projects/index.json, js/core/projects.js). */
+export async function bootPage(page, render, { header = true, projects = false } = {}) {
   try {
     document.body.dataset.page = page;
-    const { data, warnings } = validateData(await loadData());
+    const raw = await loadData();
+    const loaded = projects ? await loadProjects() : { projects: [], warnings: [] };
+    const { data, warnings } = validateData({ ...raw, projects: loaded.projects });
     if (header) renderHeader(document.getElementById('site-header'), data.site, page);
-    renderWarnings(warnings);
+    renderWarnings([...loaded.warnings, ...warnings]);
     render(data, document.getElementById('app'));
   } catch (err) {
     if (err instanceof DataError) {

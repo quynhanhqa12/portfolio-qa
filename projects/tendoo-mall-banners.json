@@ -1,7 +1,15 @@
 {
+ "name": "Tendoo Mall Banners & Popups",
+ "title": "Tendoo Mall Banners & Campaign Popups",
+ "year": 2026,
+ "company": "Viettel Telecom",
+ "categories": [
+  "digital-social-design"
+ ],
+ "cover": "images/projects/tendoo-mall-banners/cover.webp",
+ "order": 7,
  "figma": "5225:29622",
  "height": 4002,
- "title": "Tendoo Mall Banners & Campaign Popups",
  "titleWidth": 809,
  "blocks": [
   {

@@ -1,7 +1,13 @@
 {
+ "name": "Print & Creative Ads",
+ "title": "Print & Creative Ads",
+ "categories": [
+  "print-creative-ads"
+ ],
+ "cover": "images/projects/print-creative-ads/cover.webp",
+ "order": 10,
  "figma": "5191:21922",
  "height": 3977,
- "title": "Print & Creative Ads",
  "titleWidth": 440.5,
  "blocks": [
   {

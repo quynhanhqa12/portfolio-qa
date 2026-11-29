@@ -1,7 +1,16 @@
 {
+ "name": "Tendoo National Day Splash",
+ "title": "TENDOO APP ICON\n& Splash screen",
+ "year": 2026,
+ "company": "Viettel Telecom",
+ "categories": [
+  "digital-illustration",
+  "visual-design"
+ ],
+ "cover": "images/projects/tendoo-national-day/cover.webp",
+ "order": 6,
  "figma": "5196:9035",
  "height": 4002,
- "title": "TENDOO APP ICON\n& Splash screen",
  "titleWidth": 440.5,
  "blocks": [
   {

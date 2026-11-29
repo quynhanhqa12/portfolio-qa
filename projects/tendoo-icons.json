@@ -1,7 +1,16 @@
 {
+ "name": "Tendoo Icons & Empty States",
+ "title": "TENDOO",
+ "year": 2025,
+ "company": "Viettel Telecom",
+ "categories": [
+  "digital-illustration",
+  "visual-design"
+ ],
+ "cover": "images/projects/tendoo-icons/cover.webp",
+ "order": 2,
  "figma": "4737:4099",
  "height": 3108,
- "title": "TENDOO",
  "titleWidth": 440.5,
  "blocks": [
   {

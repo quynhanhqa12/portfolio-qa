@@ -1,0 +1,43 @@
+# Keeps projects/index.json (the list of projects the site shows) in step with the files in
+# projects/: adding, renaming or deleting a project file on GitHub updates the list by itself.
+name: Update project list
+
+on:
+  push:
+    branches: [main]
+    paths: ['projects/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: project-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rebuild projects/index.json
+        run: node scripts/build-project-index.mjs
+      - name: Commit the list if it changed
+        run: |
+          if git diff --quiet -- projects/index.json && ! git ls-files --others --exclude-standard | grep -q '^projects/index.json$'; then
+            echo "Project list already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/index.json
+          git commit -m "chore: update project list"
+          git push
+          # a push made by this workflow may not start a Pages build by itself: ask for one
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "Pages build request failed (the next push will publish the list)."
+        env:
+          GH_TOKEN: ${{ github.token }}

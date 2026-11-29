@@ -1,7 +1,16 @@
 {
+ "name": "Tendoo AI",
+ "title": "TENDOO AI",
+ "year": 2025,
+ "company": "Viettel Telecom",
+ "categories": [
+  "digital-illustration",
+  "visual-design"
+ ],
+ "cover": "images/projects/tendoo-ai/cover.webp",
+ "order": 1,
  "figma": "2796:61883",
  "height": 4195,
- "title": "TENDOO AI",
  "titleWidth": 440.5,
  "blocks": [
   {

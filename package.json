@@ -1,1 +1,1 @@
-{"name":"portfolio-qa","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js"}}
+{"name":"portfolio-qa","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js","index":"node scripts/build-project-index.mjs"}}

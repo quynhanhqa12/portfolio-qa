@@ -227,4 +227,4 @@ function render(data, root) {
   select(current, false);
 }
 
-bootPage('works', render);
+bootPage('works', render, { projects: true });

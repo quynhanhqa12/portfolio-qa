@@ -1,7 +1,16 @@
 {
+ "name": "Tendoo Tet Holiday 2026",
+ "title": "Tendoo\nTet Holiday 2026",
+ "year": 2025,
+ "company": "Viettel Telecom",
+ "categories": [
+  "digital-illustration",
+  "visual-design"
+ ],
+ "cover": "images/projects/tendoo-tet-2026/cover.webp",
+ "order": 3,
  "figma": "4800:8270",
  "height": 4614,
- "title": "Tendoo\nTet Holiday 2026",
  "titleWidth": 440.5,
  "blocks": [
   {

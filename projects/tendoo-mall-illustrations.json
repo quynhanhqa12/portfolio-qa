@@ -1,7 +1,16 @@
 {
+ "name": "Tendoo Mall Illustrations",
+ "title": "Tendoo Mall Illustrations",
+ "year": 2026,
+ "company": "Viettel Telecom",
+ "categories": [
+  "digital-illustration",
+  "visual-design"
+ ],
+ "cover": "images/projects/tendoo-mall-illustrations/cover.webp",
+ "order": 8,
  "figma": "5225:35875",
  "height": 3312,
- "title": "Tendoo Mall Illustrations",
  "titleWidth": 440.5,
  "blocks": [
   {

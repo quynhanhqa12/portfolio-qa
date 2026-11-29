@@ -1,7 +1,17 @@
 {
+ "name": "Vinpearl Safari Mascot Design",
+ "title": "Vinpearl Safari\nMascot Design",
+ "year": 2025,
+ "company": "Vingroup",
+ "categories": [
+  "digital-illustration",
+  "visual-design",
+  "brand-identity"
+ ],
+ "cover": "images/projects/vinpearl-safari-mascot/cover.webp",
+ "order": 4,
  "figma": "5183:9042",
  "height": 4614,
- "title": "Vinpearl Safari\nMascot Design",
  "titleWidth": 440.5,
  "blocks": [
   {
