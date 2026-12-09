@@ -102,6 +102,7 @@ function render(data, root) {
   document.title = `Works — ${site.name || 'Portfolio'}`;
 
   let current = normalizeCategory(data, getParam(location.search, 'category')); // null = All
+  if (categories.some((c) => c.id === current && c.filter === false)) current = null; // not in the filter: show All
   // "All" shows every project in a fresh random order on each visit, never two of one category
   // side by side (Quỳnh Anh's note); a single category keeps the order of data.json
   const mixed = mixCategories(projects);
@@ -109,7 +110,8 @@ function render(data, root) {
   const grid = el('div', { className: 'works__row cardrow__track', tabindex: '0', 'aria-label': 'Danh sách dự án, cuộn ngang' });
   scrollSidewaysOnWheel(grid);
   const filter = renderFilter(
-    [{ id: null, name: 'All' }, ...categories.map((c) => ({ id: c.id, name: c.name }))],
+    // a category with "filter": false (data.json) stays on project pages but is not offered here
+    [{ id: null, name: 'All' }, ...categories.filter((c) => c.filter !== false).map((c) => ({ id: c.id, name: c.name }))],
     (id) => select(id, true)
   );
   const rowWrap = el('div', { className: 'works__rowwrap cardrow' }, grid);

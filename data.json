@@ -74,20 +74,21 @@
       "name": "Digital Illustration"
     },
     {
-      "id": "visual-design",
-      "name": "Visual Design"
-    },
-    {
       "id": "brand-identity",
       "name": "Brand Identity"
+    },
+    {
+      "id": "print-creative-ads",
+      "name": "Print & Creative Ads"
     },
     {
       "id": "digital-social-design",
       "name": "Digital & Social Design"
     },
     {
-      "id": "print-creative-ads",
-      "name": "Print & Creative Ads"
+      "id": "visual-design",
+      "name": "Visual Design",
+      "filter": false
     }
   ]
 }

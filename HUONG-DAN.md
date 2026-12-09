@@ -107,6 +107,7 @@ Các mục lớn trong `data.json` và chúng điều khiển gì:
 ```
 
 - `name` là chữ hiện ở nút lọc trên trang Works và trong danh sách mảng ở góc phải trang dự án. Bạn có thể sửa thoải mái.
+- Thêm `"filter": false` vào một nhóm thì nhóm đó **không hiện trong bộ lọc** ở trang Works (vẫn hiện trong danh sách mảng ở trang dự án). Hiện `visual-design` (Visual Design) đang được ẩn như vậy.
 - `id` là "mã" để dự án gắn vào nhóm. **Đừng đổi `id`** nếu chưa chắc, vì nếu đổi thì phải đổi `"categories"` của mọi dự án thuộc nhóm đó cho khớp.
 - Thứ tự các nút lọc trên trang Works giống thứ tự trong danh sách này (nút **All** luôn đứng đầu).
 - Nhóm chưa có dự án nào thì khi bấm sẽ hiện dòng "Chưa có dự án nào trong mảng này."
