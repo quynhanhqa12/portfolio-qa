@@ -1,6 +1,6 @@
 import { bootPage, el } from '../ui/shell.js';
 import { renderCard, renderArrows, scrollSidewaysOnWheel } from '../ui/cards.js';
-import { filterProjects, normalizeCategory, mixCategories, projectCategories } from '../core/model.js';
+import { filterProjects, normalizeCategory, worksOrder, projectCategories } from '../core/model.js';
 import { getParam, worksUrl } from '../core/url.js';
 
 const EMPTY_TEXT = 'Chưa có dự án nào trong mảng này.';
@@ -103,9 +103,10 @@ function render(data, root) {
 
   let current = normalizeCategory(data, getParam(location.search, 'category')); // null = All
   if (categories.some((c) => c.id === current && c.filter === false)) current = null; // not in the filter: show All
-  // "All" shows every project in a fresh random order on each visit, never two of one category
-  // side by side (Quỳnh Anh's note); a single category keeps the order of data.json
-  const mixed = mixCategories(projects);
+  // "All": the fixed order in data.json works.order (Quỳnh Anh's note, Dec 2026); a project missing
+  // from that list goes after it, in random order, never two look-alike thumbnails side by side;
+  // a single category keeps the order of the project files
+  const mixed = worksOrder(projects, data.works?.order);
 
   const grid = el('div', { className: 'works__row cardrow__track', tabindex: '0', 'aria-label': 'Danh sách dự án, cuộn ngang' });
   scrollSidewaysOnWheel(grid);

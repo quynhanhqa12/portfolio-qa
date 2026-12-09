@@ -6,6 +6,7 @@
  "categories": [
   "brand-identity"
  ],
+ "look": "phone",
  "cover": "images/projects/habitify/cover.webp",
  "order": 12,
  "figma": "5454:10355",

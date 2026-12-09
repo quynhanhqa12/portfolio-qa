@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mixCategories } from '../js/core/model.js';
+import { mixCategories, worksOrder } from '../js/core/model.js';
 
 const make = (spec) =>
   spec.split('').map((c, i) => ({ id: `p${i}-${c}`, category: c }));
@@ -54,4 +54,23 @@ test('mixCategories does not modify its input and handles empty lists', () => {
   assert.equal(projects.map((p) => p.id).join(), before);
   assert.deepEqual(mixCategories([], seeded(1)), []);
   assert.deepEqual(mixCategories(undefined, seeded(1)), []);
+});
+
+test('worksOrder puts the featured projects first, in order, then the rest without look-alike neighbours', () => {
+  const looks = 'aaaabbbcd';
+  const rest = looks.split('').map((look, i) => ({ id: `r${i}`, look }));
+  const featured = [{ id: 'f1', look: 'x' }, { id: 'f2', look: 'a' }];
+  const all = [...rest, featured[1], featured[0]];
+  for (let seed = 1; seed < 200; seed++) {
+    const out = worksOrder(all, ['f1', 'missing', 'f2'], seeded(seed));
+    assert.deepEqual(out.slice(0, 2).map((p) => p.id), ['f1', 'f2']);
+    assert.equal(out.length, all.length);
+    // the card after the last featured one must not look like it either
+    assert.ok(out.every((p, i) => i === 0 || p.look !== out[i - 1].look), `seed ${seed}: ${out.map((p) => p.look).join('')}`);
+  }
+});
+
+test('worksOrder without featured projects is a plain look-aware shuffle', () => {
+  const out = worksOrder([{ id: 'a' }, { id: 'b' }], undefined, seeded(2));
+  assert.deepEqual(out.map((p) => p.id).sort(), ['a', 'b']);
 });

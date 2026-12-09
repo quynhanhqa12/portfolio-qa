@@ -5,6 +5,7 @@
   "year": 2026,
   "company": "Tên công ty",
   "categories": ["digital-illustration", "visual-design"],
+  "look": "phone",
   "cover": "images/projects/ten-du-an-moi/cover.webp",
   "order": 11,
   "content": [

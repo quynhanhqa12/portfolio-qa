@@ -78,6 +78,7 @@ Các mục lớn trong `data.json` và chúng điều khiển gì:
 
 - **`home.photo`**: ảnh chân dung trang chủ. **`about.photo`**: ảnh trang About. Muốn đổi ảnh: tải ảnh mới lên (mục 5) rồi sửa đường dẫn cho khớp.
 - **`works.intro`**: đoạn chữ giới thiệu ở đầu trang Works.
+- **`works.order`**: thứ tự **cố định** các dự án khi vào trang Works (mục **All**): danh sách mã dự án (tên file, không có `.json`), dự án nào đứng trước ghi trước. Thêm dự án mới thì nhớ thêm mã vào đây; dự án không có trong danh sách sẽ hiện cuối, xếp ngẫu nhiên. Khi sắp, tránh để hai dự án cùng `look` (cùng kiểu ảnh bìa) đứng cạnh nhau.
 - **`about.bio`**: đoạn tiểu sử ở trang About. **Cách xuống đoạn mới:** trong `data.json`, mỗi giá trị chữ phải nằm trên **một dòng duy nhất** (không bấm Enter giữa chừng). Để tách đoạn, gõ `\n\n` (dấu gạch chéo ngược, chữ n, lặp 2 lần, viết liền, không có khoảng trắng ở giữa) vào chỗ muốn ngắt. Ví dụ:
 
   ```json
@@ -133,6 +134,7 @@ Phần đầu của mỗi file (thông tin chung):
   "company": "Vingroup",
   "categories": ["digital-illustration", "visual-design", "brand-identity"],
   "cover": "images/projects/vinpearl-safari-mascot/cover.webp",
+  "look": "illustration",
   "order": 4,
   ...
 }
@@ -143,7 +145,8 @@ Phần đầu của mỗi file (thông tin chung):
 - **`year`** và **`company`**: dòng "2025 . Vingroup". `year` là số, **không** có ngoặc kép. Có thể bỏ (dự án dạng bộ sưu tập).
 - **`categories`**: các mảng của dự án (mã trong danh sách `categories` của `data.json`). Một dự án có thể thuộc nhiều mảng. Mã sai bị bỏ qua kèm cảnh báo; không còn mã nào đúng thì cả dự án bị bỏ qua.
 - **`cover`**: ảnh bìa trên thẻ ở trang Works và trong **More work**. Mọi thẻ đều là **ô vuông**; nên dùng ảnh vuông (như ô vuông 700x700 đặt dưới mỗi trang dự án trong Figma, xuất 1200x1200). Ảnh không vuông sẽ bị cắt giữa.
-- **`order`**: số thứ tự. Số nhỏ đứng trước; dự án không có `order` đứng sau cùng, xếp theo tên file. Thứ tự này dùng cho danh sách **More work** cuối mỗi trang dự án (hiện các dự án đứng sau theo thứ tự này, hết danh sách thì quay lại từ dự án đầu tiên) và cho trang Works khi lọc theo một mảng. Khi xem **All**, trang Works xếp ngẫu nhiên mỗi lần vào (tránh hai dự án cùng mảng chính đứng cạnh nhau; mảng chính là mã đầu tiên trong `categories`).
+- **`order`**: số thứ tự. Số nhỏ đứng trước; dự án không có `order` đứng sau cùng, xếp theo tên file. Thứ tự này dùng cho danh sách **More work** cuối mỗi trang dự án (hiện các dự án đứng sau theo thứ tự này, hết danh sách thì quay lại từ dự án đầu tiên) và cho trang Works khi lọc theo một mảng. Khi xem **All**, trang Works dùng thứ tự cố định `works.order` trong data.json.
+- **`look`**: kiểu ảnh bìa. Dự án không có trong `works.order` được xếp ngẫu nhiên ở cuối trang Works, và hai dự án cùng `look` sẽ không đứng cạnh nhau. Đang dùng: `phone` (mockup điện thoại), `screen` (máy tính bảng, màn hình máy tính), `character` (nhân vật 3D), `illustration` (minh hoạ phẳng), `print` (ấn phẩm in), `logo` (logo trên nền màu), `mockup` (vật dụng in thương hiệu). Có thể đặt tên kiểu mới.
 
 ### Nội dung trang dự án: hai cách
 

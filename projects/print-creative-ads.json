@@ -4,6 +4,7 @@
  "categories": [
   "print-creative-ads"
  ],
+ "look": "print",
  "cover": "images/projects/print-creative-ads/cover.webp",
  "order": 9,
  "figma": "5191:21922",

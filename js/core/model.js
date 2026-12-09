@@ -123,13 +123,28 @@ export function parseEmphasis(text) {
   return runs;
 }
 
-/** Random order for the "All" view of Works, never two projects of the same category side by
- *  side when that can be avoided (Quỳnh Anh's note). random() returns [0, 1) like Math.random. */
-export function mixCategories(projects, random = Math.random) {
+/** Works "All" view (Quỳnh Anh's note, Dec 2026): the projects listed in data.json works.order
+ *  come first, in that order; any other project follows in a random order that never puts two
+ *  look-alike thumbnails side by side ("look" in the project file, e.g. "phone"). */
+export function worksOrder(projects, order = [], random = Math.random) {
+  const list = Array.isArray(projects) ? projects : [];
+  const ids = Array.isArray(order) ? order : [];
+  const first = ids.map((id) => list.find((p) => p.id === id)).filter(Boolean);
+  const rest = list.filter((p) => !first.includes(p));
+  const last = first[first.length - 1];
+  return [...first, ...mixCategories(rest, random, (p) => p.look, last?.look)];
+}
+
+/** Random order, never two projects of the same group side by side when that can be avoided
+ *  (Quỳnh Anh's note). random() returns [0, 1) like Math.random. key(project) names the group
+ *  (the main category by default; none = a group of its own); `after` is the group of the card
+ *  just before this list, so the first pick avoids it too. */
+export function mixCategories(projects, random = Math.random, key = (p) => p.category, after) {
   const groups = new Map();
   for (const p of Array.isArray(projects) ? projects : []) {
-    if (!groups.has(p.category)) groups.set(p.category, []);
-    groups.get(p.category).push(p);
+    const k = key(p) ?? `#${p.id}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(p);
   }
   // shuffle inside each category (Fisher-Yates)
   for (const list of groups.values()) {
@@ -141,7 +156,7 @@ export function mixCategories(projects, random = Math.random) {
 
   const out = [];
   let left = [...groups.values()].reduce((n, list) => n + list.length, 0);
-  let prev;
+  let prev = after;
   while (left > 0) {
     const open = [...groups.entries()].filter(([cat, list]) => list.length && cat !== prev);
     let pick;
