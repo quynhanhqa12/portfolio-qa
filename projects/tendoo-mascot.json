@@ -1,0 +1,265 @@
+{
+ "name": "Tendoo Mascot",
+ "title": "TENDOO mascot",
+ "year": 2026,
+ "company": "Viettel Telecom",
+ "categories": [
+  "digital-illustration",
+  "visual-design",
+  "brand-identity"
+ ],
+ "cover": "images/projects/tendoo-mascot/cover.webp",
+ "order": 10,
+ "figma": "5445:17319",
+ "height": 6823.5,
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "img": "images/projects/tendoo-mascot/08.webp",
+   "x": 202,
+   "y": 4714,
+   "w": 1516,
+   "h": 678.6
+  },
+  {
+   "box": "rgba(255,226,203,0.4)",
+   "x": 340,
+   "y": 4944.3,
+   "w": 347,
+   "h": 136,
+   "radius": 16,
+   "blur": 14
+  },
+  {
+   "runs": [{"bold":true,"text":"Tendoo Helmet Logo:"}," Prominently placed on the helmet to signify Tendoo’s tech-forward direction and unified ecosystem."],
+   "x": 370,
+   "y": 4974.3,
+   "w": 287,
+   "h": 76,
+   "size": 16,
+   "align": "left",
+   "color": "#000000"
+  },
+  {
+   "box": "rgba(255,226,203,0.6)",
+   "x": 1232,
+   "y": 4944.3,
+   "w": 369,
+   "h": 117,
+   "radius": 16,
+   "blur": 14
+  },
+  {
+   "runs": [{"bold":true,"text":"Circuit Patterns: "},"Subtle microchip lines across the suit evoke smart multitasking and continuous connectivity."],
+   "x": 1262,
+   "y": 4974.3,
+   "w": 309,
+   "h": 57,
+   "size": 16,
+   "color": "#000000"
+  },
+  {
+   "box": "rgba(255,226,203,0.4)",
+   "x": 307,
+   "y": 4776.3,
+   "w": 413,
+   "h": 136,
+   "radius": 16,
+   "blur": 14
+  },
+  {
+   "runs": [{"bold":true,"text":"Core System Chip: "},"Positioned at the center of the chest as the mascot’s \"operational brain,\" symbolizing seamless data connectivity and multi-platform optimization."],
+   "x": 337,
+   "y": 4806.3,
+   "w": 353,
+   "h": 76,
+   "size": 16,
+   "align": "left",
+   "color": "#000000"
+  },
+  {
+   "box": "rgba(255,226,203,0.6)",
+   "x": 1177,
+   "y": 4776.3,
+   "w": 479,
+   "h": 136,
+   "radius": 16,
+   "blur": 14
+  },
+  {
+   "runs": [{"bold":true,"text":"Expressive Range: "},"A versatile set of facial expressions (from joyful and excited to empathetic) ensures the mascot can communicate naturally with shop owners across UI touchpoints and marketing campaigns."],
+   "x": 1207,
+   "y": 4806.3,
+   "w": 419,
+   "h": 76,
+   "size": 16,
+   "align": "left",
+   "color": "#000000"
+  },
+  {
+   "img": "images/projects/tendoo-mascot/01.webp",
+   "x": 200,
+   "y": 408,
+   "w": 1520,
+   "h": 600
+  },
+  {
+   "img": "images/projects/tendoo-mascot/02.webp",
+   "x": 200,
+   "y": 1268,
+   "w": 1520,
+   "h": 855.2
+  },
+  {
+   "img": "images/projects/tendoo-mascot/03.webp",
+   "x": 200,
+   "y": 2183.2,
+   "w": 1520,
+   "h": 463.2
+  },
+  {
+   "text": "Tendoo needed a signature brand mascot to represent its smart, all-in-one business management ecosystem—spanning sales, marketing, accounting, finance, logistics, and AI. Rather than a generic cute character, the goal was to create a modern \"tech companion\" that supports businesses from their earliest, smallest stages to sustainable, large-scale growth.",
+   "x": 660,
+   "y": 1050,
+   "w": 608,
+   "h": 68,
+   "size": 16
+  },
+  {
+   "box": "#6f5d5d",
+   "x": 200,
+   "y": 5455,
+   "w": 1520,
+   "h": 627
+  },
+  {
+   "img": "images/projects/tendoo-mascot/12.webp",
+   "x": 291,
+   "y": 5710,
+   "w": 134.6,
+   "h": 94.5
+  },
+  {
+   "img": "images/projects/tendoo-mascot/11.webp",
+   "x": 1377.4,
+   "y": 5568.1,
+   "w": 178.4,
+   "h": 335.8
+  },
+  {
+   "img": "images/projects/tendoo-mascot/10.webp",
+   "x": 898.6,
+   "y": 5568.1,
+   "w": 165.4,
+   "h": 335.8
+  },
+  {
+   "text": "FRONT",
+   "x": 477.6,
+   "y": 5999.1,
+   "w": 85,
+   "h": 30,
+   "size": 25.1,
+   "align": "left",
+   "color": "#ffffff"
+  },
+  {
+   "text": "SIDE",
+   "x": 953,
+   "y": 5999.1,
+   "w": 56,
+   "h": 30,
+   "size": 25.1,
+   "align": "left",
+   "color": "#ffffff"
+  },
+  {
+   "text": "BACK",
+   "x": 1432.7,
+   "y": 5999.1,
+   "w": 68,
+   "h": 30,
+   "size": 25.1,
+   "align": "left",
+   "color": "#ffffff"
+  },
+  {
+   "img": "images/projects/tendoo-mascot/09.webp",
+   "x": 408.1,
+   "y": 5568,
+   "w": 275.3,
+   "h": 335.8
+  },
+  {
+   "img": "images/projects/tendoo-mascot/13.webp",
+   "x": 200,
+   "y": 6082,
+   "w": 1518,
+   "h": 501.5
+  },
+  {
+   "text": "Character Execution & Key Details",
+   "x": 827,
+   "y": 4670,
+   "w": 266,
+   "h": 19,
+   "size": 16,
+   "align": "center",
+   "color": "#000000",
+   "weight": 700
+  },
+  {
+   "box": "linear-gradient(270deg, rgba(111,93,93,1) 0%, rgba(84,42,42,1) 100%)",
+   "x": 202,
+   "y": 2695,
+   "w": 1520,
+   "h": 627
+  },
+  {
+   "img": "images/projects/tendoo-mascot/04.webp",
+   "x": 306,
+   "y": 2828,
+   "w": 222,
+   "h": 340
+  },
+  {
+   "img": "images/projects/tendoo-mascot/05.webp",
+   "x": 646.9,
+   "y": 2828,
+   "w": 180.5,
+   "h": 339.8
+  },
+  {
+   "runs": [{"bold":true,"text":"Visual Direction & Color Strategy"}," Visually, the red fox naturally aligns with Tendoo’s signature red palette, allowing a cohesive, red-dominant design complemented by warm orange and clean white accents. To avoid making the character feel overly childish, I fused the fox’s friendly traits with sleek AI and robotics aesthetics—reflecting speed, strategy, and automation."],
+   "x": 964,
+   "y": 3077,
+   "w": 618,
+   "h": 125,
+   "size": 16,
+   "color": "#fffbf5"
+  },
+  {
+   "runs": [{"bold":true,"text":"Concept & Brand Metaphor"}," To capture Tendoo’s brand personality, I chose the ",{"bold":true,"text":"fox"}," as the core metaphor. While not the strongest animal in nature, the fox is among the smartest, fastest, and most adaptable. This directly mirrors the journey of small businesses—starting with limited resources, staying agile to survive, and steadily expanding their territory over time. Just like a fox, Tendoo doesn't merely \"manage\"; it continuously observes, analyzes, and optimizes daily operations to help businesses scale smarter."],
+   "x": 964,
+   "y": 2812,
+   "w": 615,
+   "h": 125,
+   "size": 16,
+   "color": "#fffbf5"
+  },
+  {
+   "img": "images/projects/tendoo-mascot/06.webp",
+   "x": 202,
+   "y": 3382,
+   "w": 1518,
+   "h": 650.6
+  },
+  {
+   "img": "images/projects/tendoo-mascot/07.webp",
+   "x": 202,
+   "y": 4092.5,
+   "w": 1518,
+   "h": 370.1
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "name": "Tendoo Branding",
+ "title": "TENDOO branding",
+ "year": 2026,
+ "company": "Viettel Telecom",
+ "categories": [
+  "visual-design",
+  "brand-identity"
+ ],
+ "cover": "images/projects/tendoo-branding/cover.webp",
+ "order": 13,
+ "figma": "5482:9594",
+ "height": 5718,
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "img": "images/projects/tendoo-branding/01.webp",
+   "x": 200,
+   "y": 408,
+   "w": 1520,
+   "h": 600
+  },
+  {
+   "text": "Tendoo needed a signature brand mascot to represent its smart, all-in-one business management ecosystem—spanning sales, marketing, accounting, finance, logistics, and AI. Rather than a generic cute character, the goal was to create a modern \"tech companion\" that supports businesses from their earliest, smallest stages to sustainable, large-scale growth.",
+   "x": 660,
+   "y": 1050,
+   "w": 608,
+   "h": 68,
+   "size": 16
+  },
+  {
+   "img": "images/projects/tendoo-branding/02.webp",
+   "x": 202,
+   "y": 1387,
+   "w": 1518,
+   "h": 1139.6
+  },
+  {
+   "img": "images/projects/tendoo-branding/03.webp",
+   "x": 202,
+   "y": 2586.6,
+   "w": 1518,
+   "h": 650.6
+  },
+  {
+   "img": "images/projects/tendoo-branding/04.webp",
+   "x": 202,
+   "y": 3297.2,
+   "w": 1518,
+   "h": 735
+  },
+  {
+   "img": "images/projects/tendoo-branding/05.webp",
+   "x": 202,
+   "y": 4092.2,
+   "w": 1520,
+   "h": 855.2
+  },
+  {
+   "img": "images/projects/tendoo-branding/06.webp",
+   "x": 202,
+   "y": 5007.5,
+   "w": 1520,
+   "h": 506.7
+  }
+ ]
+}

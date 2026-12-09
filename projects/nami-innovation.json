@@ -1,0 +1,66 @@
+{
+ "name": "Nami Innovation Brand Identity",
+ "title": "NAMI INNOVATION\nBRAND IDENTITY",
+ "year": 2024,
+ "company": "Nami Foundation",
+ "categories": [
+  "brand-identity"
+ ],
+ "cover": "images/projects/nami-innovation/cover.webp",
+ "order": 11,
+ "figma": "5453:10115",
+ "height": 6442,
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "img": "images/projects/nami-innovation/01.webp",
+   "x": 200,
+   "y": 532.2,
+   "w": 1520,
+   "h": 739.6
+  },
+  {
+   "text": "I designed a custom app icon and splash screen exclusively for Vietnam’s National Day. To capture the nation's joyful spirit, the artwork seamlessly blends Tendoo's signature red with the patriotic red of the Vietnamese flag.",
+   "x": 656,
+   "y": 1331,
+   "w": 608,
+   "h": 68,
+   "size": 16
+  },
+  {
+   "img": "images/projects/nami-innovation/02.webp",
+   "x": 201,
+   "y": 1668,
+   "w": 1519,
+   "h": 942.8
+  },
+  {
+   "img": "images/projects/nami-innovation/03.webp",
+   "x": 200,
+   "y": 2710.8,
+   "w": 1520,
+   "h": 454.7
+  },
+  {
+   "img": "images/projects/nami-innovation/04.webp",
+   "x": 201,
+   "y": 3265.5,
+   "w": 1519,
+   "h": 855
+  },
+  {
+   "img": "images/projects/nami-innovation/05.webp",
+   "x": 200,
+   "y": 4220.5,
+   "w": 1520,
+   "h": 1002.8
+  },
+  {
+   "img": "images/projects/nami-innovation/06.webp",
+   "x": 200,
+   "y": 5323.3,
+   "w": 1520,
+   "h": 942.8
+  }
+ ]
+}

@@ -11,7 +11,7 @@
  "cover": "images/projects/vinpearl-safari-mascot/cover.webp",
  "order": 4,
  "figma": "5183:9042",
- "height": 4614,
+ "height": 5888.3,
  "titleWidth": 440.5,
  "blocks": [
   {
@@ -37,21 +37,21 @@
    "h": 758
   },
   {
-   "img": "images/projects/vinpearl-safari-mascot/03.webp",
+   "img": "images/projects/vinpearl-safari-mascot/04.webp",
    "x": 292.7,
    "y": 2280.7,
    "w": 493.7,
    "h": 286.7
   },
   {
-   "img": "images/projects/vinpearl-safari-mascot/04.webp",
+   "img": "images/projects/vinpearl-safari-mascot/06.webp",
    "x": 1028.7,
    "y": 2592.8,
    "w": 224.7,
    "h": 148.7
   },
   {
-   "img": "images/projects/vinpearl-safari-mascot/05.webp",
+   "img": "images/projects/vinpearl-safari-mascot/03.webp",
    "x": 766,
    "y": 2207,
    "w": 350,
@@ -82,7 +82,7 @@
    "size": 16
   },
   {
-   "img": "images/projects/vinpearl-safari-mascot/06.webp",
+   "img": "images/projects/vinpearl-safari-mascot/05.webp",
    "x": 1267.9,
    "y": 2329.2,
    "w": 416,
@@ -93,15 +93,22 @@
    "x": 200,
    "y": 2922.2,
    "w": 1520,
-   "h": 1197
+   "h": 1277.7
   },
   {
    "text": "I chose a penguin with a simplified, chubby body shape, making it instantly friendly and highly practical for plush toys and costumes. Dressed in cute safari attire, the mascot acts as an inviting companion ready to explore the park with kids. To ensure strong brand recognition, the design utilizes the signature yellow and green from the Safari logo. These vibrant colors perfectly complement the wild natural landscape while remaining highly eye-catching and attractive to younger visitors.\n\nThis structure ensures real-life costumes are perfectly proportioned and lightweight.",
    "x": 283.5,
-   "y": 4239.1,
+   "y": 4319.9,
    "w": 1353,
    "h": 100,
    "size": 16
+  },
+  {
+   "img": "images/projects/vinpearl-safari-mascot/08.webp",
+   "x": 200,
+   "y": 4531,
+   "w": 1520,
+   "h": 1117.3
   }
  ]
 }

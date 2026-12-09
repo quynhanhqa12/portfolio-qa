@@ -5,7 +5,7 @@ import { cardShape, formatMeta } from '../core/model.js';
 import { projectUrl } from '../core/url.js';
 
 // Quỳnh Anh's note: no category name above the thumbnails.
-// shape: Works alternates square / wide (cardShape); "More work" uses 'landscape' (all equal, 3:2).
+// shape: square on Works and in "More work" (cardShape); "wide" / "landscape" are kept in cards.css.
 export function renderCard(project, index, shape = cardShape(index)) {
   return el(
     'a',

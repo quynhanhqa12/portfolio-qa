@@ -27,9 +27,10 @@ export function getCategory(data, id) {
   return (data.categories || []).find((c) => c.id === id);
 }
 
-// Figma works grid alternates: square, wide, square, wide ...
+// Quỳnh Anh (Dec 2026): every thumbnail is square, using the square image under each project in Figma.
+// (The index argument is kept so the old alternating layout can come back by changing this line.)
 export function cardShape(index) {
-  return index % 2 === 0 ? 'square' : 'wide';
+  return 'square';
 }
 
 export function formatMeta(project) {

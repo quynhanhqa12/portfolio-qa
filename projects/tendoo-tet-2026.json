@@ -10,7 +10,7 @@
  "cover": "images/projects/tendoo-tet-2026/cover.webp",
  "order": 3,
  "figma": "4800:8270",
- "height": 4614,
+ "height": 4869,
  "titleWidth": 440.5,
  "blocks": [
   {
@@ -68,7 +68,7 @@
    "h": 654
   },
   {
-   "img": "images/projects/tendoo-tet-2026/05.webp",
+   "img": "images/projects/tendoo-tet-2026/06.webp",
    "x": 1167.7,
    "y": 2405.3,
    "w": 200,
@@ -84,7 +84,7 @@
    "align": "center"
   },
   {
-   "img": "images/projects/tendoo-tet-2026/06.webp",
+   "img": "images/projects/tendoo-tet-2026/07.webp",
    "x": 1476.7,
    "y": 2405.3,
    "w": 200,
@@ -100,7 +100,7 @@
    "align": "center"
   },
   {
-   "img": "images/projects/tendoo-tet-2026/07.webp",
+   "img": "images/projects/tendoo-tet-2026/05.webp",
    "x": 205.7,
    "y": 2223.8,
    "w": 887.5,

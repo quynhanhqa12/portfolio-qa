@@ -1,7 +1,7 @@
 /* Project cards in a sideways row: Works page (Figma 4007:2390) and the "More work" list at the
    end of each project page. Markup from js/ui/cards.js:
    .cardrow > .cardrow__track > a.card (+ .row-nav arrows). Cards keep Figma's proportions
-   (400 wide; image 400x400 or 400x260); --card-w can be set by the page. */
+   (400 wide; image 400x400, square); --card-w can be set by the page. */
 /* prev / next on either side of the row, level with the middle of the pictures (--nav-top from
    works.js): prev centred in the left margin, next over the fade at the right edge. 48px, on the
    page colour so they stay clear over pictures; above the fade. */

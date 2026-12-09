@@ -53,11 +53,11 @@ test('findProject and getCategory look up by id', () => {
   assert.equal(getCategory(data, 'zzz'), undefined);
 });
 
-test('cardShape alternates square and wide', () => {
+test('cardShape: every card is square', () => {
   assert.equal(cardShape(0), 'square');
-  assert.equal(cardShape(1), 'wide');
+  assert.equal(cardShape(1), 'square');
   assert.equal(cardShape(2), 'square');
-  assert.equal(cardShape(5), 'wide');
+  assert.equal(cardShape(5), 'square');
 });
 
 test('formatMeta joins year and company', () => {

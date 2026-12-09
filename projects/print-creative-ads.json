@@ -5,7 +5,7 @@
   "print-creative-ads"
  ],
  "cover": "images/projects/print-creative-ads/cover.webp",
- "order": 10,
+ "order": 9,
  "figma": "5191:21922",
  "height": 3977,
  "titleWidth": 440.5,
@@ -14,112 +14,28 @@
    "img": "images/projects/print-creative-ads/01.webp",
    "x": 200,
    "y": 573,
-   "w": 365.8,
+   "w": 1520,
    "h": 365.8
   },
   {
    "img": "images/projects/print-creative-ads/02.webp",
-   "x": 612.6,
-   "y": 573,
-   "w": 365.8,
-   "h": 365.8
+   "x": 200,
+   "y": 1028.8,
+   "w": 1520,
+   "h": 764.2
   },
   {
    "img": "images/projects/print-creative-ads/03.webp",
-   "x": 1025.2,
-   "y": 573,
-   "w": 365.8,
-   "h": 365.8
+   "x": 200,
+   "y": 1883,
+   "w": 1520,
+   "h": 903.6
   },
   {
    "img": "images/projects/print-creative-ads/04.webp",
-   "x": 1437.8,
-   "y": 573.3,
-   "w": 282.2,
-   "h": 365.4
-  },
-  {
-   "box": "#d8d8d8",
-   "x": 200,
-   "y": 1028.8,
-   "w": 1520,
-   "h": 764.2
-  },
-  {
-   "img": "images/projects/print-creative-ads/05.webp",
-   "x": 200,
-   "y": 1028.8,
-   "w": 1520,
-   "h": 764.2
-  },
-  {
-   "img": "images/projects/print-creative-ads/06.webp",
-   "x": 555.3,
-   "y": 1141.6,
-   "w": 404.7,
-   "h": 651.4
-  },
-  {
-   "img": "images/projects/print-creative-ads/07.webp",
-   "x": 200,
-   "y": 1141.6,
-   "w": 404.7,
-   "h": 651.4
-  },
-  {
-   "box": "#edddda",
-   "x": 200,
-   "y": 1883,
-   "w": 1520,
-   "h": 903.6
-  },
-  {
-   "img": "images/projects/print-creative-ads/08.webp",
-   "x": 200,
-   "y": 1970.8,
-   "w": 952.5,
-   "h": 727.2
-  },
-  {
-   "img": "images/projects/print-creative-ads/09.webp",
-   "x": 1135.6,
-   "y": 1883,
-   "w": 584.4,
-   "h": 903.6
-  },
-  {
-   "img": "images/projects/print-creative-ads/10.webp",
-   "x": 1135.6,
-   "y": 1884.7,
-   "w": 584.4,
-   "h": 899.8
-  },
-  {
-   "box": "#b6c9e5",
    "x": 200,
    "y": 2876.5,
    "w": 1520,
-   "h": 844.4
-  },
-  {
-   "img": "images/projects/print-creative-ads/11.webp",
-   "x": 443.4,
-   "y": 2952.9,
-   "w": 1211,
-   "h": 698.1
-  },
-  {
-   "img": "images/projects/print-creative-ads/12.webp",
-   "x": 200,
-   "y": 2876.5,
-   "w": 1520,
-   "h": 844.4
-  },
-  {
-   "img": "images/projects/print-creative-ads/13.webp",
-   "x": 264.2,
-   "y": 2876.5,
-   "w": 1391.5,
    "h": 844.4
   }
  ]

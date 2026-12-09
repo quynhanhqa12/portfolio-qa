@@ -141,7 +141,7 @@ Phần đầu của mỗi file (thông tin chung):
 - **`title`**: tên lớn màu cam ở đầu trang dự án (in hoa tự động). `\n` là xuống dòng. Không có `title` thì dùng `name`.
 - **`year`** và **`company`**: dòng "2025 . Vingroup". `year` là số, **không** có ngoặc kép. Có thể bỏ (dự án dạng bộ sưu tập).
 - **`categories`**: các mảng của dự án (mã trong danh sách `categories` của `data.json`). Một dự án có thể thuộc nhiều mảng. Mã sai bị bỏ qua kèm cảnh báo; không còn mã nào đúng thì cả dự án bị bỏ qua.
-- **`cover`**: ảnh bìa trên thẻ ở trang Works (ảnh được cắt giữa để lấp đầy ô vuông hoặc ô rộng).
+- **`cover`**: ảnh bìa trên thẻ ở trang Works và trong **More work**. Mọi thẻ đều là **ô vuông**; nên dùng ảnh vuông (như ô vuông 700x700 đặt dưới mỗi trang dự án trong Figma, xuất 1200x1200). Ảnh không vuông sẽ bị cắt giữa.
 - **`order`**: số thứ tự. Số nhỏ đứng trước; dự án không có `order` đứng sau cùng, xếp theo tên file. Thứ tự này dùng cho danh sách **More work** cuối mỗi trang dự án (hiện các dự án đứng sau theo thứ tự này, hết danh sách thì quay lại từ dự án đầu tiên) và cho trang Works khi lọc theo một mảng. Khi xem **All**, trang Works xếp ngẫu nhiên mỗi lần vào (tránh hai dự án cùng mảng chính đứng cạnh nhau; mảng chính là mã đầu tiên trong `categories`).
 
 ### Nội dung trang dự án: hai cách
@@ -172,7 +172,7 @@ Phần đầu của mỗi file (thông tin chung):
 3. Đường dẫn trong `data.json` phải ghi **y hệt tên file đã tải lên**, ví dụ:
    `"cover": "images/projects/tendoo-ai/cover.webp"`
 4. **Tên file phân biệt chữ hoa/chữ thường** (`Cover.webp` khác `cover.webp`) trên GitHub Pages. Nên đặt tên **chữ thường, không dấu, không khoảng trắng**, dùng dấu gạch ngang.
-5. **Định dạng nên dùng:** `webp`, `jpg` hoặc `png`. Ảnh trang chi tiết đang được xuất từ Figma ở **gấp đôi kích thước thiết kế** (ví dụ khối rộng 1520px thì ảnh rộng 3040px) để nét trên màn hình Retina; ảnh bìa rộng 1200px là đủ. Nên nén ảnh (ví dụ bằng Squoosh) trước khi tải lên.
+5. **Định dạng nên dùng:** `webp`, `jpg` hoặc `png`. Ảnh trang chi tiết đang được xuất từ Figma ở **gấp đôi kích thước thiết kế** (ví dụ khối rộng 1520px thì ảnh rộng 3040px) để nét trên màn hình Retina; ảnh bìa vuông 1200x1200px là đủ. Nên nén ảnh (ví dụ bằng Squoosh) trước khi tải lên.
 
 ---
 

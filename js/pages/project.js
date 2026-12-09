@@ -83,7 +83,11 @@ function renderArtBlock(block, art, alt) {
   const kind = blockKind(block);
   if (kind === 'img') return picture(block.img, alt, 'pblock pblock--img', { style: at });
   if (kind === 'box') {
-    return el('div', { className: 'pblock pblock--box', 'aria-hidden': 'true', style: `${at};background:${block.box}` });
+    // "box": a colour or CSS gradient; optional "radius" (design px) and "blur" (frosted glass, px)
+    const extra = [`background:${block.box}`];
+    if (block.radius > 0) extra.push(vars({ r: block.radius }), 'border-radius:calc(var(--r) / var(--w) * 100%) / calc(var(--r) / var(--h) * 100%)');
+    if (block.blur > 0) extra.push(`backdrop-filter:blur(${block.blur}px)`, `-webkit-backdrop-filter:blur(${block.blur}px)`);
+    return el('div', { className: 'pblock pblock--box', 'aria-hidden': 'true', style: `${at};${extra.join(';')}` });
   }
   return el(
     'p',
@@ -153,7 +157,7 @@ function renderMoreWork(others) {
   const track = el(
     'div',
     { className: 'cardrow__track more-work__row', tabindex: '0', 'aria-label': 'Các dự án khác, cuộn ngang' },
-    others.map((p, i) => renderCard(p, i, 'landscape')) // Quỳnh Anh: all the same size, landscape
+    others.map((p, i) => renderCard(p, i, 'square')) // Quỳnh Anh (Dec 2026): square frames, as on Works
   );
   const wrap = el('div', { className: 'cardrow more-work__rowwrap' }, track);
   const arrows = renderArrows(track, wrap);

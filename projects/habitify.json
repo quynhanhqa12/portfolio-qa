@@ -1,0 +1,80 @@
+{
+ "name": "Habitify Brand Identity",
+ "title": "HABITIFY BRAND IDENTITY",
+ "year": 2021,
+ "company": "Unstatic",
+ "categories": [
+  "brand-identity"
+ ],
+ "cover": "images/projects/habitify/cover.webp",
+ "order": 12,
+ "figma": "5454:10355",
+ "height": 8109,
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "img": "images/projects/habitify/01.webp",
+   "x": 200,
+   "y": 521.5,
+   "w": 1520,
+   "h": 760
+  },
+  {
+   "text": "I designed a custom app icon and splash screen exclusively for Vietnam’s National Day. To capture the nation's joyful spirit, the artwork seamlessly blends Tendoo's signature red with the patriotic red of the Vietnamese flag.",
+   "x": 656,
+   "y": 1331,
+   "w": 608,
+   "h": 68,
+   "size": 16
+  },
+  {
+   "img": "images/projects/habitify/02.webp",
+   "x": 200,
+   "y": 1668,
+   "w": 1520,
+   "h": 844.2
+  },
+  {
+   "img": "images/projects/habitify/03.webp",
+   "x": 200,
+   "y": 2612.2,
+   "w": 1520,
+   "h": 640.4
+  },
+  {
+   "img": "images/projects/habitify/04.webp",
+   "x": 200,
+   "y": 3352.6,
+   "w": 1520,
+   "h": 760
+  },
+  {
+   "img": "images/projects/habitify/05.webp",
+   "x": 200,
+   "y": 4212.6,
+   "w": 1520,
+   "h": 943.3
+  },
+  {
+   "img": "images/projects/habitify/06.webp",
+   "x": 200,
+   "y": 5185.9,
+   "w": 1520,
+   "h": 760
+  },
+  {
+   "img": "images/projects/habitify/07.webp",
+   "x": 200,
+   "y": 5975.9,
+   "w": 1520,
+   "h": 989.7
+  },
+  {
+   "img": "images/projects/habitify/08.webp",
+   "x": 195.1,
+   "y": 6995.6,
+   "w": 1524.9,
+   "h": 747.5
+  }
+ ]
+}
