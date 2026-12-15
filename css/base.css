@@ -423,16 +423,16 @@ button:focus-visible {
 }
 
 /* ---------- social links (Contact header, right side) ----------
-   Figma 4007:2363: 14px Light, as typed (not uppercase), rows 18 tall and 8px apart, names 82
-   wide then the arrow 8px after.
+   Figma 4007:2363: Light, as typed (not uppercase), rows 8px apart, the arrow 8px after the
+   name. Size: the menu's (Quỳnh Anh's note, Dec 15: same as Works / About / Contact).
    Hover: orange + bold + a small lift. */
 .social-list {
   display: grid;
   grid-template-columns: max-content max-content;
   column-gap: 8px;
   row-gap: 8px;
-  font-size: var(--fs-small);
-  line-height: 18px; /* Figma rows are 18 tall */
+  font-size: var(--fs-menu);
+  line-height: 1.2778; /* 23px at 18px, like the menu */
 }
 
 .social-list li {
@@ -451,12 +451,12 @@ button:focus-visible {
 }
 
 .social__name {
-  min-width: 82px;
+  min-width: 105px; /* Figma 82 at 14px, scaled to 18 */
 }
 
 .social__arrow svg {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
 }
 
 
