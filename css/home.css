@@ -87,6 +87,11 @@
 
 .hero .title-initial__rest {
   line-height: 1.183;
+  /* Same offsets as base.css, but in em of the rest itself (the capital is exactly 2em of it:
+     125.106 / 62.553). Safari resolves var(--ti-cap) here differently from the font sizes on the
+     scaled Home page, which pushed "NH" down and "RT SPACE" left (Dec 15); em stays in step. */
+  margin-top: calc(var(--ti-drop) * 2em);
+  margin-left: calc(var(--ti-overlap) * 2em);
 }
 
 .hero__art .title-initial {
