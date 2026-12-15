@@ -19,6 +19,8 @@
   /* container-query units (cqw/cqh/cqi) are multiplied by this: 1, except in browsers that zoom
      them a second time under the page zoom (Safari / WebKit), where js/fit.js measures and undoes it */
   --cqk: 1;
+  /* the same for container-query units inside font-size (Safari may zoom those differently) */
+  --cqkf: 1;
 
   /* colors (Figma fills) */
   --color-bg: #fbf7f0;           /* Quỳnh Anh's note (all pages): background FBF7F0 */

@@ -211,9 +211,11 @@
     /* full size whenever the composition + titles fit (they need ~700 of the 941 below the header);
        the spare height is shared out above / below, see --y0 */
     --u: min(calc(100cqw * var(--cqk)) / 1920, calc(100cqh * var(--cqk)) / 700);
-    --fs-hero: calc(62.553 * var(--u));
-    --fs-hero-initial: calc(125.106 * var(--u));
-    --fs-h4: max(12px, calc(20 * var(--u)));
+    /* the same scale for font sizes (--cqkf: Safari zooms container units in font-size its own way) */
+    --uf: min(calc(100cqw * var(--cqkf)) / 1920, calc(100cqh * var(--cqkf)) / 700);
+    --fs-hero: calc(62.553 * var(--uf));
+    --fs-hero-initial: calc(125.106 * var(--uf));
+    --fs-h4: max(12px, calc(20 * var(--uf)));
     --x0: calc((calc(100cqw * var(--cqk)) - 1920 * var(--u)) / 2);
     /* composition top at Figma y=356 (217 below the header); spare height is split above/below */
     --y0: calc(217 * var(--u) + (calc(100cqh * var(--cqk)) - 941 * var(--u)) / 2); /* 356 - 139 */
@@ -234,9 +236,17 @@
     border-radius: calc(32 * var(--u));
   }
 
+  /* the text block is centred on the page (Figma 715 + 489.6 / 2 = 960), under the QA logo */
   .home__hero {
     top: var(--y0);
-    left: calc(var(--x0) + 715 * var(--u));
+    left: calc(var(--x0) + 960 * var(--u));
+    transform: translateX(-50%);
+  }
+
+  /* the "&" in em of its own size (-69 / 125.106, 38 / 125.106), so it stays on the titles */
+  .home__amp {
+    top: -0.5515em;
+    left: calc(50% + 0.3037em);
   }
 
   .home__art {

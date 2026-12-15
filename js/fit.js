@@ -32,6 +32,7 @@
       root.style.removeProperty('--vw');
       root.style.removeProperty('--vh');
       root.style.removeProperty('--cqk');
+      root.style.removeProperty('--cqkf');
       return;
     }
     var zoom = Math.min(width / 1920, height / 800);
@@ -39,21 +40,36 @@
     // the page is laid out at width / zoom x height / zoom CSS pixels (>= 1920 wide, >= 800 tall)
     root.style.setProperty('--vw', width / zoom / 100 + 'px');
     root.style.setProperty('--vh', height / zoom / 100 + 'px');
-    root.style.setProperty('--cqk', String(containerUnitFix()));
+    var fix = containerUnitFix();
+    root.style.setProperty('--cqk', String(fix.length));
+    root.style.setProperty('--cqkf', String(fix.font));
   }
 
   // Safari (WebKit) applies the page zoom to container-query units a second time (Chrome doesn't):
-  // 100cqw of a 100px box comes out as 100 x zoom. Measure it and return the factor that undoes it.
+  // 100cqw of a 100px box comes out as 100 x zoom. Measure it and return the factors that undo it:
+  // one for lengths (width, top...) and one for font sizes, which Safari doesn't always zoom the same
+  // way (Dec 15: the Home hero text came out ~3/4 size and off centre in Safari on a big screen).
   function containerUnitFix() {
     var box = document.createElement('div');
     var inner = document.createElement('div');
+    var text = document.createElement('div');
+    var em = document.createElement('div');
     box.style.cssText = 'position:absolute;left:0;top:0;width:100px;height:1px;visibility:hidden;pointer-events:none;container-type:inline-size';
     inner.style.cssText = 'width:100cqw;height:1px';
+    text.style.cssText = 'font-size:100cqw;line-height:0;height:1px';
+    em.style.cssText = 'width:1em;height:1px';
+    text.appendChild(em);
     box.appendChild(inner);
+    box.appendChild(text);
     root.appendChild(box);
-    var ratio = inner.getBoundingClientRect().width / box.getBoundingClientRect().width;
+    var base = box.getBoundingClientRect().width;
+    var length = inner.getBoundingClientRect().width / base;
+    var font = em.getBoundingClientRect().width / base;
     root.removeChild(box);
-    return ratio > 0.05 && Math.abs(ratio - 1) > 0.01 ? 1 / ratio : 1;
+    function undo(ratio) {
+      return ratio > 0.05 && Math.abs(ratio - 1) > 0.01 ? 1 / ratio : 1;
+    }
+    return { length: undo(length), font: undo(font) };
   }
 
   fit();
