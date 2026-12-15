@@ -23,7 +23,7 @@
   },
   {
    "runs": ["Tendoo introduced two AI assistant packages— ",{"bold":true,"text":"AI Pro and AI Max,\n"},"designed to support shop owners.\n\nThe visual concept centers around a friendly Tendoo AI Bot mascot\nto make the technology feel approachable. "],
-   "runs_vi": ["Tendoo ra mắt hai gói trợ lý AI, ",{"bold":true,"text":"AI Pro và AI Max"},", dành cho các chủ cửa hàng.\n\nLinh vật Tendoo AI Bot thân thiện giúp công nghệ trở nên gần gũi hơn."],
+   "runs_vi": ["Tendoo ra mắt hai gói trợ lý AI là ",{"bold":true,"text":"AI Pro và AI Max"},", dành riêng cho các chủ cửa hàng nhỏ.\n\nLinh vật Tendoo AI Bot thân thiện giúp công nghệ AI trở nên gần gũi, dễ tiếp cận hơn."],
    "x": 699,
    "y": 1050,
    "w": 522,
@@ -39,7 +39,7 @@
   },
   {
    "text": "To differentiate the tiers, I utilized a warm, striking red and pink gradient palette. While the Pro tier features a clean and standard layout. To highlight this upgrade, the Tendoo AI Max version showcases a more expressive AI Bot surrounded by floating coin elements and a richer background.This visual contrast instantly positions the Max package as the premium, high-value choice, naturally guiding users toward the upgrade.",
-   "text_vi": "Hai gói được phân biệt bằng gradient đỏ hồng ấm áp. Gói Pro có bố cục gọn gàng, tiêu chuẩn; gói Max có AI Bot biểu cảm hơn, đồng xu lơ lửng và nền phong phú hơn. Sự tương phản này giúp gói Max trông cao cấp hơn hẳn và tự nhiên khuyến khích người dùng nâng cấp.",
+   "text_vi": "Hai gói dùng chung tông màu đỏ chuyển hồng ấm áp. Gói Pro có bố cục gọn gàng, cơ bản; gói Max có AI Bot biểu cảm hơn, thêm những đồng xu bay quanh và phần nền phong phú hơn. Nhờ vậy, gói Max trông cao cấp hơn hẳn và khuyến khích người dùng nâng cấp.",
    "x": 283.5,
    "y": 2020,
    "w": 1353,
