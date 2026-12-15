@@ -2,7 +2,7 @@
 import { loadData, DataError } from '../core/data.js';
 import { validateData, resolveImage } from '../core/model.js';
 import { loadProjects } from '../core/projects.js';
-import { LANG, LANGS, localize, t } from '../core/i18n.js';
+import { LANG, LANGS, localize, t } from '../core/i18n.js?v=20261215j';
 
 const GENERIC_ERROR = 'Đã có lỗi khi hiển thị trang. Mở Console để xem chi tiết.';
 
@@ -183,9 +183,15 @@ export function renderHeader(root, site, activePage) {
       el(
         'div',
         { className: 'site-header__right' },
-        renderLangSwitch(),
-        resume,
-        activePage === 'about' ? renderSocial(s.social, 'site-header__social') : null
+        // Resume (or, in the contact view, the social links) and then EN / VI at the right edge
+        // (Quỳnh Anh's note, Dec 15: the switch to the right of Resume, at the same place on every page)
+        el(
+          'div',
+          { className: 'site-header__slot' },
+          resume,
+          activePage === 'about' ? renderSocial(s.social, 'site-header__social') : null
+        ),
+        renderLangSwitch()
       )
     )
   );

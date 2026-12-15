@@ -487,7 +487,7 @@ a.social:focus-visible {
 /* About + Contact page: Resume and the social links share the top-right corner and cross-fade
    when the contact section comes into view (.is-contact, set by about.js). Figma 4007:2348:
    the list's right edge is the page margin (x=1720), its top the header top (y=62). */
-.site-header__right > .resume,
+.site-header__slot > .resume,
 .site-header__social {
   transition:
     opacity var(--t-hover) var(--ease-soft),
@@ -503,7 +503,7 @@ a.social:focus-visible {
 }
 
 .is-contact .site-header__social,
-.site-header:not(.is-contact) .site-header__right > .resume {
+.site-header:not(.is-contact) .site-header__slot > .resume {
   opacity: 1;
   visibility: visible;
   transition:
@@ -511,16 +511,18 @@ a.social:focus-visible {
     visibility 0s;
 }
 
-.is-contact .site-header__right > .resume {
+.is-contact .site-header__slot > .resume {
   opacity: 0;
   visibility: hidden;
 }
 
 /* Resume and the social links share one slot as wide as the list (105px name + 8px gap + 11px
-   arrow), so EN / VI keeps its place, 40px left of either */
-.site-header__right > .resume {
-  min-width: 124px;
+   arrow); EN / VI sits 40px to its right, at the right edge, on every page */
+.site-header__slot {
+  position: relative;
+  display: flex;
   justify-content: flex-end;
+  min-width: 124px;
 }
 
 /* phones / tablets: the header is too tight for the list, it stays in the contact section */
@@ -529,11 +531,11 @@ a.social:focus-visible {
     display: none;
   }
 
-  .site-header__right > .resume {
+  .site-header__slot {
     min-width: 0;
   }
 
-  .is-contact .site-header__right > .resume {
+  .is-contact .site-header__slot > .resume {
     opacity: 1;
     visibility: visible;
   }
@@ -567,7 +569,7 @@ a.social:focus-visible {
   color: var(--color-accent); /* + bold, cross-faded by .swap */
 }
 
-/* EN / VI in the top-right corner, before Resume (Quỳnh Anh's note, Dec 15): Be Vietnam Pro at the
+/* EN / VI in the top-right corner, after Resume (Quỳnh Anh's note, Dec 15): Be Vietnam Pro at the
    menu's size and colour, caps; the current language bold black, the other one light and, on hover,
    bold and orange like the menu (the bold copy is cross-faded by .swap, so nothing moves) */
 .site-header__right {

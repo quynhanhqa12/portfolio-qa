@@ -1,8 +1,8 @@
-import { bootPage, el, imageBox, swapText } from '../ui/shell.js?v=20261215i';
+import { bootPage, el, imageBox, swapText } from '../ui/shell.js?v=20261215j';
 import { worksUrl } from '../core/url.js';
-import { t } from '../core/i18n.js';
+import { t } from '../core/i18n.js?v=20261215j';
 import { parseEmphasis } from '../core/model.js';
-import { renderContactSection } from './contact-section.js?v=20261215i'; // version: browsers fetch the new file
+import { renderContactSection } from './contact-section.js?v=20261215j'; // version: browsers fetch the new file
 import { glideLinks, glideTo } from '../ui/glide.js';
 
 const ILLUSTRATIONS = 'assets/illustrations/';

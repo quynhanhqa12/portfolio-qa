@@ -97,14 +97,14 @@
 }
 
 /* Quỳnh Anh's note: hovering the box turns its border and the address orange */
-a.contact__box:hover,
-a.contact__box:focus-visible {
+.contact__box:hover,
+.contact__box:focus-visible {
   --lift: 7px; /* very light, slow float (3s a beat) */
   border-color: var(--color-accent);
 }
 
-a.contact__box:hover .contact__email,
-a.contact__box:focus-visible .contact__email {
+.contact__box:hover .contact__address,
+.contact__box:focus-visible .contact__address {
   color: var(--color-accent);
 }
 
@@ -340,6 +340,10 @@ a.contact__box:focus-visible .contact__email {
     font-size: 17px; /* keeps the address on one line down to 375 */
   }
 
+  .contact__email .copy-mark {
+    left: calc(100% + 6px);
+  }
+
   .contact__art {
     gap: 12px;
   }
@@ -351,4 +355,105 @@ a.contact__box:focus-visible .contact__email {
   .contact__footer {
     padding-bottom: 32px;
   }
+}
+
+/* ---------- copy email / phone (Quỳnh Anh's note, Dec 15) ----------
+   The whole email box copies the address (to paste into Gmail or Zalo); a copy icon follows the
+   address and the phone number. A click turns the icon into a tick and shows "Copied!" above it. */
+button.contact__box {
+  width: 100%;
+  background: none;
+  cursor: pointer;
+}
+
+.contact__lead {
+  display: block;
+}
+
+/* the icon hangs 12px after the address, in the box padding, so the address stays centred and
+   on one line */
+.contact__address {
+  position: relative;
+}
+
+.contact__email .copy-mark {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  translate: 0 -50%;
+}
+
+.copy-mark {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: 0.82em;
+  height: 0.82em;
+}
+
+.copy-mark__icon {
+  grid-area: 1 / 1;
+  display: block;
+  transition: opacity var(--t-hover) var(--ease-soft);
+}
+
+.copy-mark__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.copy-mark__icon--done,
+.is-copied .copy-mark__icon--copy {
+  opacity: 0;
+}
+
+.is-copied .copy-mark__icon--done {
+  opacity: 1;
+}
+
+.copy-mark__tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: var(--fw-regular, 400);
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--t-hover) var(--ease-soft), transform var(--t-hover) var(--ease-soft);
+}
+
+.is-copied .copy-mark__tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.contact__box:hover .contact__email,
+.contact__box:focus-visible .contact__email {
+  color: var(--color-accent);
+}
+
+.contact__copy-tel {
+  align-self: center;
+  margin-left: -22px; /* 12px after the number (the row's gap is 34) */
+  padding: 4px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  line-height: 0;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: color var(--t-hover) var(--ease-soft);
+}
+
+.contact__copy-tel:hover,
+.contact__copy-tel:focus-visible,
+.contact__copy-tel.is-copied {
+  color: var(--color-accent);
 }

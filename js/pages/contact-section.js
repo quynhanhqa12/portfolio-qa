@@ -1,6 +1,6 @@
-import { el, renderSocial, swapText } from '../ui/shell.js?v=20261215i';
+import { el, renderSocial, swapText } from '../ui/shell.js?v=20261215j';
 import { formatHanoiTime, msUntilNextMinute } from '../core/clock.js';
-import { t } from '../core/i18n.js';
+import { t } from '../core/i18n.js?v=20261215j';
 
 const ILLUSTRATIONS = 'assets/illustrations/';
 
@@ -16,6 +16,67 @@ const ILLUSTRATIONS = 'assets/illustrations/';
 const ART = ['point-girl', 'bubble', 'think-girl', 'envelope', 'click'];
 
 // The "scroll down" circle arrow (Figma "Group 1410104444", 50px).
+// Copy icon (two overlapping rounded squares, line style as the other icons) and its "done" tick.
+const COPY_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+  '<rect x="8.75" y="8.75" width="12" height="12" rx="2.5"/>' +
+  '<path d="M15.25 8.75V5.75a2.5 2.5 0 0 0-2.5-2.5h-7a2.5 2.5 0 0 0-2.5 2.5v7a2.5 2.5 0 0 0 2.5 2.5h3"/>' +
+  '</svg>';
+const CHECK_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M4.5 12.75l5 5 10-11"/>' +
+  '</svg>';
+
+/** Puts text on the clipboard (the async API on https; the old textarea way as a fallback). */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = el('textarea', { readonly: '', style: 'position:fixed;top:0;left:0;opacity:0' });
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
+}
+
+/** The copy icon with its "Copied!" bubble; the bubble is a polite live region for screen readers. */
+function copyMark() {
+  return el(
+    'span',
+    { className: 'copy-mark' },
+    el('span', { className: 'copy-mark__icon copy-mark__icon--copy', html: COPY_ICON }),
+    el('span', { className: 'copy-mark__icon copy-mark__icon--done', html: CHECK_ICON }),
+    el('span', { className: 'copy-mark__tip', role: 'status', 'aria-live': 'polite' })
+  );
+}
+
+/** Wires a control: a click copies the text, the icon turns into a tick and "Copied!" shows. */
+function onCopy(control, text) {
+  let timer = 0;
+  control.addEventListener('click', async (event) => {
+    event.preventDefault();
+    if (!(await copyText(text))) return;
+    const tip = control.querySelector('.copy-mark__tip');
+    if (tip) tip.textContent = t('copied');
+    control.classList.add('is-copied');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      control.classList.remove('is-copied');
+      if (tip) tip.textContent = '';
+    }, 1600);
+  });
+  return control;
+}
+
 const DOWN_CIRCLE =
   '<svg width="51.5" height="51.5" viewBox="0 0 51.5 51.5" fill="none" aria-hidden="true" focusable="false">' +
   '<circle cx="25.75" cy="25.75" r="25" stroke="currentColor" stroke-width="1.5"/>' +
@@ -51,15 +112,21 @@ function renderTitle() {
 }
 
 function renderStage(site) {
-  const lead = el('p', { className: 'contact__lead' }, t('contactLead'));
-  const email = site.email ? el('span', { className: 'contact__email' }, site.email) : null;
+  const lead = el('span', { className: 'contact__lead' }, t('contactLead'));
+  const email = site.email
+    ? el('span', { className: 'contact__email' }, el('span', { className: 'contact__address' }, site.email, copyMark()))
+    : null;
   return el(
     'div',
     { className: 'contact__stage' },
     el('span', { className: 'contact__down', 'aria-hidden': 'true', html: DOWN_CIRCLE }),
-    // the whole box is the mail link: hover turns its border and the address orange
+    // Quynh Anh's note (Dec 15): the whole box copies the address, to paste into Gmail or Zalo;
+    // hover turns its border, the address and the copy icon orange
     site.email
-      ? el('a', { className: 'contact__box', href: `mailto:${site.email}` }, lead, email)
+      ? onCopy(
+          el('button', { className: 'contact__box', type: 'button', 'aria-label': `${t('copyEmail')} ${site.email}` }, lead, email),
+          site.email
+        )
       : el('div', { className: 'contact__box' }, lead),
     renderPhone(site.phone),
     el('div', { className: 'contact__art' }, ART.map(deco))
@@ -82,6 +149,11 @@ function renderPhone(phone) {
       'a',
       { className: 'contact__tel swap-host', href: `sms:${intl}`, 'aria-label': `${t('textTo')} ${shown}` },
       swapText(shown, 'bold')
+    ),
+    // copy icon after the number (Dec 15): the number as written, ready to paste into Zalo
+    onCopy(
+      el('button', { className: 'contact__copy-tel', type: 'button', 'aria-label': `${t('copyPhone')} ${shown}` }, copyMark()),
+      shown
     )
   );
 }
