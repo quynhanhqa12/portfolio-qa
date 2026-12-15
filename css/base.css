@@ -517,7 +517,7 @@ a.social:focus-visible {
 }
 
 /* Resume and the social links share one slot as wide as the list (105px name + 8px gap + 11px
-   arrow); EN / VI sits 40px to its right, at the right edge, on every page */
+   arrow); EN / VI sits 40px to its left, on every page */
 .site-header__slot {
   position: relative;
   display: flex;
@@ -569,7 +569,7 @@ a.social:focus-visible {
   color: var(--color-accent); /* + bold, cross-faded by .swap */
 }
 
-/* EN / VI in the top-right corner, after Resume (Quỳnh Anh's note, Dec 15): Be Vietnam Pro at the
+/* EN / VI in the top-right corner, before Resume (Quỳnh Anh's note, Dec 15): Be Vietnam Pro at the
    menu's size and colour, caps; the current language bold black, the other one light and, on hover,
    bold and orange like the menu (the bold copy is cross-faded by .swap, so nothing moves) */
 .site-header__right {

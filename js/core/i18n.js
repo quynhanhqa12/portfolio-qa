@@ -59,10 +59,11 @@ export function localize(value, lang = LANG) {
 
 // The fixed words of the pages. Written for a Vietnamese reader, not word for word.
 const UI = {
-  works: { en: 'Works', vi: 'Dự án' },
-  about: { en: 'About', vi: 'Giới thiệu' },
-  contact: { en: 'Contact', vi: 'Liên hệ' },
-  resume: { en: 'Resume', vi: 'CV' },
+  // the header menu and Resume stay in English on both sites (Quỳnh Anh's note, Dec 15)
+  works: { en: 'Works', vi: 'Works' },
+  about: { en: 'About', vi: 'About' },
+  contact: { en: 'Contact', vi: 'Contact' },
+  resume: { en: 'Resume', vi: 'Resume' },
   langLabel: { en: 'Language', vi: 'Ngôn ngữ' },
   all: { en: 'All', vi: 'Tất cả' },
   processTitle: { en: 'Design Approach process', vi: 'Quy trình thiết kế' },
