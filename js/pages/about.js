@@ -153,18 +153,24 @@ function render(data, root) {
               'section',
               { className: 'about__services', 'aria-label': 'Services' },
               el('ul', { className: 'about__col' }, services.slice(0, half).map(renderService)),
-              picture('about-say-hi.svg', 'about__hi'),
+              // middle column: the say-hi girl on top and, Figma 5511:5579 (Dec 15), "Take a look at my
+              // work" at the bottom, on the line where the card columns end; bold and orange on hover
+              // (arrow too), opens Works
+              el(
+                'div',
+                { className: 'about__mid' },
+                picture('about-say-hi.svg', 'about__hi'),
+                el(
+                  'a',
+                  { className: 'about__works swap-host', href: worksUrl() },
+                  swapText(WORKS_LINK_TEXT, 'bold', 'about__works-text'),
+                  el('span', { className: 'about__works-arrow', 'aria-hidden': 'true', html: WORKS_ARROW })
+                )
+              ),
               el('ul', { className: 'about__col' }, services.slice(half).map(renderService))
             )
           : null,
-        renderTicker(),
-        // Figma 5511:5579: under the ticker, centred; bold and orange on hover (arrow too), opens Works
-        el(
-          'a',
-          { className: 'about__works swap-host', href: worksUrl() },
-          swapText(WORKS_LINK_TEXT, 'bold', 'about__works-text'),
-          el('span', { className: 'about__works-arrow', 'aria-hidden': 'true', html: WORKS_ARROW })
-        )
+        renderTicker()
       )
     )
   );
