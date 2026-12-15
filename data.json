@@ -27,7 +27,7 @@
     ]
   },
   "home": {
-    "photo": "images/home-portrait.jpg"
+    "photo": "images/home-portrait.jpg?v=2"
   },
   "works": {
     "order": [
@@ -39,7 +39,7 @@
   },
   "about": {
     "bio": "I am **Quỳnh Anh**, a Senior Graphic Designer and Visual Artist specializing in **brand identity, social media design, print, digital illustration**, and creative advertising. I believe every project has its own unique \"personality.\"\n\nWhether collaborating with corporate brands or individuals, I adapt flexibly while staying true to my signature style: modern, clean, and spacious. My design highlight is the balance between neat layouts and a playful approach to colors and patterns.\n\nEvery visual element I choose aims to guide the viewer's emotions, creating striking yet highly accessible designs that help the message connect naturally and memorably.",
-    "photo": "images/about-photo.jpg",
+    "photo": "images/about-photo.jpg?v=2",
     "services": [
       {
         "name": "Digital Illustration",
