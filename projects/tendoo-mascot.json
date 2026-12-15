@@ -35,7 +35,7 @@
   },
   {
    "runs": [{"bold":true,"text":"Tendoo Helmet Logo:"}," Prominently placed on the helmet to signify Tendoo’s tech-forward direction and unified ecosystem."],
-   "runs_vi": [{"bold":true,"text":"Logo Tendoo trên mũ:"}," Đặt nổi bật trên mũ bảo hộ, thể hiện định hướng công nghệ và hệ sinh thái thống nhất của Tendoo."],
+   "runs_vi": [{"bold":true,"text":"Logo Tendoo trên mũ:"}," Thể hiện định hướng công nghệ và hệ sinh thái thống nhất của Tendoo."],
    "x": 370,
    "y": 4862.3,
    "w": 287,
@@ -56,7 +56,7 @@
   },
   {
    "runs": [{"bold":true,"text":"Circuit Patterns: "},"Subtle microchip lines across the suit evoke smart multitasking and continuous connectivity."],
-   "runs_vi": [{"bold":true,"text":"Họa tiết mạch điện: "},"Đường vi mạch tinh tế trên bộ đồ gợi khả năng đa nhiệm thông minh và kết nối liên tục."],
+   "runs_vi": [{"bold":true,"text":"Họa tiết mạch điện: "},"Đường vi mạch trên bộ đồ gợi sự đa nhiệm và kết nối liên tục."],
    "x": 1262,
    "y": 4862.3,
    "w": 309,
@@ -76,7 +76,7 @@
   },
   {
    "runs": [{"bold":true,"text":"Core System Chip: "},"Positioned at the center of the chest as the mascot’s \"operational brain,\" symbolizing seamless data connectivity and multi-platform optimization."],
-   "runs_vi": [{"bold":true,"text":"Chip hệ thống trung tâm: "},"Đặt ở giữa ngực như \"bộ não vận hành\" của linh vật, tượng trưng cho kết nối dữ liệu liền mạch và tối ưu đa nền tảng."],
+   "runs_vi": [{"bold":true,"text":"Chip trung tâm: "},"\"Bộ não\" đặt giữa ngực, tượng trưng cho kết nối dữ liệu liền mạch và tối ưu đa nền tảng."],
    "x": 337,
    "y": 4694.3,
    "w": 353,
@@ -97,7 +97,7 @@
   },
   {
    "runs": [{"bold":true,"text":"Expressive Range: "},"A versatile set of facial expressions (from joyful and excited to empathetic) ensures the mascot can communicate naturally with shop owners across UI touchpoints and marketing campaigns."],
-   "runs_vi": [{"bold":true,"text":"Biểu cảm đa dạng: "},"Bộ biểu cảm phong phú (từ vui vẻ, hào hứng đến đồng cảm) giúp linh vật giao tiếp tự nhiên với chủ cửa hàng trên giao diện ứng dụng và trong các chiến dịch marketing."],
+   "runs_vi": [{"bold":true,"text":"Biểu cảm đa dạng: "},"Từ vui vẻ, hào hứng đến đồng cảm, giúp linh vật trò chuyện tự nhiên với chủ cửa hàng trên ứng dụng và trong các chiến dịch marketing."],
    "x": 1207,
    "y": 4694.3,
    "w": 419,
@@ -130,7 +130,7 @@
   },
   {
    "text": "Tendoo needed a signature brand mascot to represent its smart, all-in-one business management ecosystem—spanning sales, marketing, accounting, finance, logistics, and AI. Rather than a generic cute character, the goal was to create a modern \"tech companion\" that supports businesses from their earliest, smallest stages to sustainable, large-scale growth.",
-   "text_vi": "Tendoo cần một linh vật thương hiệu đặc trưng, đại diện cho hệ sinh thái quản lý kinh doanh thông minh, tất cả trong một: bán hàng, marketing, kế toán, tài chính, vận chuyển và AI. Thay vì một nhân vật dễ thương chung chung, mục tiêu là tạo ra một \"người bạn đồng hành công nghệ\" hiện đại, hỗ trợ doanh nghiệp từ những bước đầu còn nhỏ bé đến khi phát triển bền vững, quy mô lớn.",
+   "text_vi": "Tendoo cần một linh vật đại diện cho hệ sinh thái quản lý kinh doanh tất cả trong một: bán hàng, marketing, kế toán, tài chính, vận chuyển và AI. Không chỉ dễ thương, linh vật phải là một \"người bạn công nghệ\" đồng hành cùng doanh nghiệp từ khi còn nhỏ đến lúc lớn mạnh.",
    "x": 660,
    "y": 1050,
    "w": 608,
@@ -248,7 +248,7 @@
   },
   {
    "runs": [{"bold":true,"text":"Visual Direction & Color Strategy"}," Visually, the red fox naturally aligns with Tendoo’s signature red palette, allowing a cohesive, red-dominant design complemented by warm orange and clean white accents. To avoid making the character feel overly childish, I fused the fox’s friendly traits with sleek AI and robotics aesthetics—reflecting speed, strategy, and automation."],
-   "runs_vi": [{"bold":true,"text":"Định hướng hình ảnh & Chiến lược màu sắc"}," Về mặt hình ảnh, chú cáo đỏ hòa hợp tự nhiên với bảng màu đỏ đặc trưng của Tendoo, tạo nên thiết kế đồng bộ với sắc đỏ chủ đạo, điểm xuyết cam ấm và trắng tinh gọn. Để nhân vật không quá trẻ con, tôi kết hợp nét thân thiện của loài cáo với phong cách AI và robot hiện đại, thể hiện tốc độ, chiến lược và tự động hóa."],
+   "runs_vi": [{"bold":true,"text":"Định hướng hình ảnh & Màu sắc"}," Cáo đỏ hợp tự nhiên với sắc đỏ đặc trưng của Tendoo, điểm thêm cam ấm và trắng. Để nhân vật không quá trẻ con, tôi kết hợp nét thân thiện của cáo với phong cách AI, robot hiện đại, thể hiện tốc độ, chiến lược và tự động hóa."],
    "x": 964,
    "y": 3082,
    "w": 618,
@@ -258,7 +258,7 @@
   },
   {
    "runs": [{"bold":true,"text":"Concept & Brand Metaphor"}," To capture Tendoo’s brand personality, I chose the ",{"bold":true,"text":"fox"}," as the core metaphor. While not the strongest animal in nature, the fox is among the smartest, fastest, and most adaptable. This directly mirrors the journey of small businesses—starting with limited resources, staying agile to survive, and steadily expanding their territory over time. Just like a fox, Tendoo doesn't merely \"manage\"; it continuously observes, analyzes, and optimizes daily operations to help businesses scale smarter."],
-   "runs_vi": [{"bold":true,"text":"Ý tưởng & Ẩn dụ thương hiệu"}," Để thể hiện cá tính thương hiệu Tendoo, tôi chọn ",{"bold":true,"text":"cáo"}," làm hình ảnh ẩn dụ chủ đạo. Dù không phải loài mạnh nhất, cáo thuộc hàng thông minh, nhanh nhẹn và thích nghi giỏi nhất. Điều này phản ánh đúng hành trình của doanh nghiệp nhỏ: khởi đầu với nguồn lực hạn chế, linh hoạt để tồn tại và từng bước mở rộng lãnh thổ. Như chú cáo, Tendoo không chỉ \"quản lý\" mà còn liên tục quan sát, phân tích và tối ưu vận hành hằng ngày, giúp doanh nghiệp phát triển thông minh hơn."],
+   "runs_vi": [{"bold":true,"text":"Ý tưởng & Ẩn dụ thương hiệu"}," Tôi chọn ",{"bold":true,"text":"cáo"}," làm hình ảnh chủ đạo. Cáo không mạnh nhất nhưng thông minh, nhanh nhẹn và thích nghi giỏi, giống hành trình của doanh nghiệp nhỏ: bắt đầu với ít nguồn lực, linh hoạt để tồn tại rồi mở rộng dần. Như chú cáo, Tendoo luôn quan sát, phân tích và tối ưu vận hành, giúp doanh nghiệp phát triển thông minh hơn."],
    "x": 964,
    "y": 2817,
    "w": 615,
