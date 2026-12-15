@@ -1,3 +1,4 @@
+import { t } from '../core/i18n.js';
 import { bootPage, el, imageBox } from '../ui/shell.js';
 import { playIntro, skipIntro } from './home-intro.js?v=20261215g';
 
@@ -46,7 +47,7 @@ function renderHero(site) {
       el('a', {
         className: 'hero__go',
         href: 'works.html',
-        'aria-label': 'View works',
+        'aria-label': t('viewWorks'),
         html: ARROW_ICON,
       })
     )

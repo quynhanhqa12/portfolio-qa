@@ -23,6 +23,7 @@
   },
   {
    "text": "Tendoo required a cohesive set of 2D outlined icons and empty state illustrations. The main challenge was to maintain a modern, minimalist aesthetic that could adapt seamlessly across the app's five different background colors while reflecting both Tendoo and Viettel's brand identities.",
+   "text_vi": "Tendoo cần một bộ icon nét 2D và hình minh họa trạng thái trống (empty state) đồng bộ. Thử thách chính là giữ phong cách hiện đại, tối giản, hiển thị tốt trên cả năm màu nền của ứng dụng, đồng thời phản ánh nhận diện thương hiệu của cả Tendoo và Viettel.",
    "x": 660,
    "y": 1050,
    "w": 608,
@@ -38,6 +39,7 @@
   },
   {
    "text": "I utilized a clean, minimal 2D outlined style, establishing the foundation with Viettel's signature grayscale palette (black,white, and gray). To add visual focus and functionality, I applied Tendoo's vibrant red as a primary accent, which smartly doubles as the indicator for \"Error\" and \"Empty\" states. Additionally, I introduced a distinct green to clearly communicate \"Success\" states. This logical yet aesthetic use of color ensures the graphics remain highly visible, functional, and engaging across any interface background.",
+   "text_vi": "Tôi chọn phong cách nét 2D gọn gàng, tối giản, lấy bảng màu xám đặc trưng của Viettel (đen, trắng và xám) làm nền tảng. Để tạo điểm nhấn và tăng tính chức năng, tôi dùng sắc đỏ rực rỡ của Tendoo làm màu nhấn chính, đồng thời khéo léo dùng nó để báo hiệu trạng thái \"Lỗi\" và \"Trống\". Bên cạnh đó, tôi bổ sung một màu xanh lá riêng để thể hiện rõ trạng thái \"Thành công\". Cách dùng màu vừa logic vừa thẩm mỹ này giúp hình ảnh luôn dễ nhận thấy, hữu dụng và cuốn hút trên mọi màu nền giao diện.",
    "x": 283.5,
    "y": 2184,
    "w": 1353,

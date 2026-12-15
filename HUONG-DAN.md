@@ -2,7 +2,7 @@
 
 Tài liệu này dành cho Quỳnh Anh. Bạn **không cần biết lập trình**. Gần như mọi thứ hiển thị trên website (tên, chức danh, email, dự án, ảnh, đoạn giới thiệu...) đều nằm trong **một file duy nhất: `data.json`**. Muốn đổi nội dung nào, bạn chỉ sửa chữ trong file đó, rồi lưu lại.
 
-> Lưu ý nhỏ: website là tiếng Anh, nên nội dung bạn gõ vào `data.json` cũng là tiếng Anh. Các chữ cố định như "Works", "About", "Contact", "Resume", "Available for work" không nằm trong `data.json` và không đổi ở đây.
+> Lưu ý nhỏ: website có hai ngôn ngữ, tiếng Anh và tiếng Việt (nút **EN / VI** cạnh menu). Mỗi chữ tiếng Anh trong `data.json` và file dự án có thể có một bản tiếng Việt đi kèm, xem mục 11. Các chữ cố định như "Works", "Resume", "Available for work" không nằm trong `data.json`; bản tiếng Việt của chúng nằm trong `js/core/i18n.js`.
 
 ---
 
@@ -258,3 +258,21 @@ Nếu sửa xong mà website không lên và bạn không tìm ra lỗi: bấm *
 ## 10. Khi đã có GitHub
 
 Hiện tại bạn chưa cần làm gì với GitHub. Khi bạn đã có tài khoản, **người làm web sẽ đăng website lên và bật chế độ hiển thị** (GitHub Pages), rồi gửi bạn đường link website cùng đường link kho mã nguồn. Sau đó, việc sửa nội dung chỉ là làm theo mục 7: mở `data.json`, sửa bằng cây bút chì, **Commit changes**, đợi khoảng 1 phút. Việc tải ảnh lên (mục 5) và đổi CV (mục 6) cũng làm ngay trên github.com, không cần cài thêm phần mềm nào.
+
+---
+
+## 11. Bản tiếng Việt (nút EN / VI)
+
+Nút **EN / VI** nằm ngay sau menu Works · About · Contact. Ngôn ngữ đang xem hiện màu cam. Trình duyệt nhớ lựa chọn này cho lần sau. Muốn gửi thẳng link bản tiếng Việt, thêm `?lang=vi` vào cuối địa chỉ, ví dụ `https://quynhanhqa12.github.io/portfolio-qa/about.html?lang=vi`.
+
+**Cách viết bản tiếng Việt:** ngay dưới dòng tiếng Anh, thêm một dòng cùng tên nhưng có `_vi` ở cuối tên:
+
+```json
+"intro": "Below are selected projects I have worked on...",
+"intro_vi": "Dưới đây là một số dự án tiêu biểu tôi đã thực hiện...",
+```
+
+- Áp dụng cho mọi chữ: `bio_vi`, `name_vi`, `description_vi`, `location_vi`, `process_vi` (cả danh sách), và trong file dự án là `text_vi` (đoạn chữ thường) hoặc `runs_vi` (đoạn có chữ đậm).
+- **Không có dòng `_vi`** thì bản tiếng Việt hiện chữ tiếng Anh, nên không bao giờ bị trống.
+- Các tiêu đề lớn (Welcome to Art space of Quynh Anh, Works, About, Contact, More work, dòng chữ chạy ngang, chức danh ở trang chủ) và tên dự án **giữ tiếng Anh** ở cả hai bản: font của chúng không có dấu tiếng Việt, và giữ như thiết kế Figma.
+- Đoạn chữ ở trang dự án nằm trong khung cố định theo Figma. Bản tiếng Việt nên dài **bằng số dòng** bản tiếng Anh; dài hơn thì chữ có thể chồng lên ảnh bên dưới.

@@ -3,6 +3,7 @@
 import { el, imageBox, swapText } from './shell.js';
 import { cardShape, formatMeta } from '../core/model.js';
 import { projectUrl } from '../core/url.js';
+import { t } from '../core/i18n.js';
 
 // Quỳnh Anh's note: no category name above the thumbnails.
 // shape: square on Works and in "More work" (cardShape); "wide" / "landscape" are kept in cards.css.
@@ -46,8 +47,8 @@ const ROW_ARROW =
 export function renderArrows(row, wrap) {
   const button = (dir, label) =>
     el('button', { className: `row-nav__btn row-nav__btn--${dir}`, type: 'button', 'aria-label': label, html: ROW_ARROW });
-  const prev = button('prev', 'Dự án trước');
-  const next = button('next', 'Dự án tiếp theo');
+  const prev = button('prev', t('prevProject'));
+  const next = button('next', t('nextProject'));
   const page = (sign) => row.scrollBy({ left: sign * row.clientWidth * 0.9, behavior: 'smooth' });
   prev.addEventListener('click', () => page(-1));
   next.addEventListener('click', () => page(1));

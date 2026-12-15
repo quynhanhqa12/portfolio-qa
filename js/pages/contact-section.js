@@ -1,5 +1,6 @@
 import { el, renderSocial, swapText } from '../ui/shell.js';
 import { formatHanoiTime, msUntilNextMinute } from '../core/clock.js';
+import { t } from '../core/i18n.js';
 
 const ILLUSTRATIONS = 'assets/illustrations/';
 
@@ -50,7 +51,7 @@ function renderTitle() {
 }
 
 function renderStage(site) {
-  const lead = el('p', { className: 'contact__lead' }, "Let's start your project today. Drop me a line.");
+  const lead = el('p', { className: 'contact__lead' }, t('contactLead'));
   const email = site.email ? el('span', { className: 'contact__email' }, site.email) : null;
   return el(
     'div',
@@ -76,10 +77,10 @@ function renderPhone(phone) {
   return el(
     'p',
     { className: 'contact__phone' },
-    el('span', { className: 'contact__phone-lead' }, 'Or send me a quick message'),
+    el('span', { className: 'contact__phone-lead' }, t('phoneLead')),
     el(
       'a',
-      { className: 'contact__tel swap-host', href: `sms:${intl}`, 'aria-label': `Send a text message to ${shown}` },
+      { className: 'contact__tel swap-host', href: `sms:${intl}`, 'aria-label': `${t('textTo')} ${shown}` },
       swapText(shown, 'bold')
     )
   );
@@ -104,14 +105,14 @@ function renderFooter(site) {
   return el(
     'footer',
     { className: 'contact__footer page' },
-    el('p', { className: 'contact__copy' }, `${new Date().getFullYear()} ${site.name || ''}. All rights reserved`),
+    el('p', { className: 'contact__copy' }, `${new Date().getFullYear()} ${site.name || ''}. ${t('rights')}`),
     clock,
     site.availableForWork === true
       ? el(
           'p',
           { className: 'contact__available' },
           el('span', { 'aria-hidden': 'true' }, '●'),
-          ' Available for work'
+          ` ${t('available')}`
         )
       : el('div')
   );

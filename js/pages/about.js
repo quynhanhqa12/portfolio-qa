@@ -1,14 +1,15 @@
 import { bootPage, el, imageBox, swapText } from '../ui/shell.js';
 import { worksUrl } from '../core/url.js';
+import { t } from '../core/i18n.js';
 import { parseEmphasis } from '../core/model.js';
-import { renderContactSection } from './contact-section.js?v=20261215d'; // version: browsers fetch the new file
+import { renderContactSection } from './contact-section.js?v=20261215h'; // version: browsers fetch the new file
 import { glideLinks, glideTo } from '../ui/glide.js';
 
 const ILLUSTRATIONS = 'assets/illustrations/';
-const PROCESS_TITLE = 'Design Approach process';
+const PROCESS_TITLE = t('processTitle');
 const TICKER_TEXT = "Got a project in mind? Let's talk.";
 const TICKER_REPEAT = 4; // per group: always wider than the widest screens
-const WORKS_LINK_TEXT = 'Take a look at my work';
+const WORKS_LINK_TEXT = t('worksLink');
 // Figma "Arrow 3" (5511:5581): a diagonal arrow, 1.5px stroke, in a 14px box
 const WORKS_ARROW =
   '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">' +
@@ -134,7 +135,7 @@ function render(data, root) {
         { className: 'about__stage' },
         renderTitle(),
         renderBio(about.bio),
-        imageBox(about.photo, site.name ? `Photo of ${site.name}` : '', { className: 'about__photo' }),
+        imageBox(about.photo, site.name ? `${t('photoOf')} ${site.name}` : '', { className: 'about__photo' }),
         el('a', {
           className: 'about__down',
           href: '#about-more',

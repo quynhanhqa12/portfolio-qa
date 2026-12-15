@@ -556,6 +556,41 @@ a.social:focus-visible {
   color: var(--color-accent); /* + bold, cross-faded by .swap */
 }
 
+/* EN / VI after the menu (Dec 15): same size as the menu; the current language orange,
+   the other one turns orange and bold on hover like the menu */
+.site-header__left {
+  display: flex;
+  align-items: center;
+}
+
+.lang-switch {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-left: 56px;
+  font-size: var(--fs-menu);
+  font-weight: var(--fw-light);
+  line-height: 1.2778;
+}
+
+.lang-switch__item.is-current {
+  font-weight: var(--fw-regular);
+  color: var(--color-accent);
+}
+
+.lang-switch a {
+  transition: color var(--t-hover) var(--ease-soft);
+}
+
+.lang-switch a:hover,
+.lang-switch a:focus-visible {
+  color: var(--color-accent);
+}
+
+.lang-switch__sep {
+  color: var(--color-muted);
+}
+
 .site-header__toggle {
   display: none;
   width: 44px;
@@ -641,6 +676,10 @@ a.social:focus-visible {
 @media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
   .site-header__toggle {
     display: grid;
+  }
+
+  .lang-switch {
+    margin-left: 16px;
   }
 
   /* the dropdown menu below positions against the whole header, not the left cell */

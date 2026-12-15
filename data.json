@@ -10,6 +10,7 @@
     "phone": "035 235 4395",
     "resume": "https://drive.google.com/file/d/1HleV6iev6dUkTeh4ud07xMT0jFYv2IXr/view?usp=sharing",
     "location": "Hanoi, VN",
+    "location_vi": "Hà Nội, Việt Nam",
     "availableForWork": true,
     "social": [
       {
@@ -35,30 +36,40 @@
       "habitify", "tendoo-mall-illustrations", "tendoo-tet-2026", "tendoo-icons", "print-creative-ads",
       "tendoo-national-day", "vinpearl-safari-mascot", "digital-social-design", "cat-collection-nft"
     ],
-    "intro": "Below are selected projects I have worked on over the past few years, featuring both personal designs and corporate client work. Each project presents a unique challenge, yet they all share a consistent approach: trusting the process while staying creatively flexible. The goal is always to deliver optimal design solutions that fully satisfy the brief and meet the project timeline."
+    "intro": "Below are selected projects I have worked on over the past few years, featuring both personal designs and corporate client work. Each project presents a unique challenge, yet they all share a consistent approach: trusting the process while staying creatively flexible. The goal is always to deliver optimal design solutions that fully satisfy the brief and meet the project timeline.",
+    "intro_vi": "Dưới đây là một số dự án tiêu biểu tôi đã thực hiện trong vài năm gần đây, gồm cả dự án cá nhân lẫn dự án cho doanh nghiệp. Mỗi dự án là một thử thách riêng, nhưng tôi luôn theo đuổi cùng một cách làm: tin vào quy trình và giữ sự linh hoạt trong sáng tạo. Mục tiêu sau cùng là mang đến giải pháp thiết kế tối ưu, đáp ứng trọn vẹn yêu cầu và đúng tiến độ dự án."
   },
   "about": {
     "bio": "I am **Quỳnh Anh**, a Senior Graphic Designer and Visual Artist specializing in **brand identity, social media design, print, digital illustration**, and creative advertising. I believe every project has its own unique \"personality.\"\n\nWhether collaborating with corporate brands or individuals, I adapt flexibly while staying true to my signature style: modern, clean, and spacious. My design highlight is the balance between neat layouts and a playful approach to colors and patterns.\n\nEvery visual element I choose aims to guide the viewer's emotions, creating striking yet highly accessible designs that help the message connect naturally and memorably.",
+    "bio_vi": "Tôi là **Quỳnh Anh**, Senior Graphic Designer và Visual Artist, chuyên về **nhận diện thương hiệu, thiết kế mạng xã hội, ấn phẩm in, minh họa số** và quảng cáo sáng tạo. Với tôi, mỗi dự án đều mang một \"cá tính\" riêng.\n\nDù làm việc với doanh nghiệp hay cá nhân, tôi luôn linh hoạt thích nghi nhưng vẫn giữ phong cách riêng: hiện đại, gọn gàng và thoáng đãng. Điểm nhấn trong thiết kế của tôi là sự cân bằng giữa bố cục chỉn chu và cách phối màu, họa tiết đầy tinh nghịch.\n\nMỗi yếu tố hình ảnh tôi chọn đều nhằm dẫn dắt cảm xúc người xem, tạo nên những thiết kế ấn tượng mà vẫn dễ tiếp cận, giúp thông điệp chạm đến người xem một cách tự nhiên và đáng nhớ.",
     "photo": "images/about-photo.jpg?v=2",
     "services": [
       {
         "name": "Digital Illustration",
+        "name_vi": "Minh họa số",
         "description": "Delivering digital illustration projects with a distinct personal touch through unique color palettes and pattern play.",
+        "description_vi": "Thực hiện các dự án minh họa số mang dấu ấn cá nhân rõ nét qua bảng màu độc đáo và cách phối họa tiết sáng tạo.",
         "icon": "assets/illustrations/service-digital-illustration.svg"
       },
       {
         "name": "Brand Identity",
-        "description": "Delivering digital illustration projects with a distinct personal touch through unique color palettes and pattern play.",
+        "name_vi": "Nhận diện thương hiệu",
+        "description": "Building cohesive brand identities, from logo to visual system, that capture each brand's personality and stay consistent across every touchpoint.",
+        "description_vi": "Xây dựng hệ thống nhận diện thương hiệu đồng bộ, từ logo đến ngôn ngữ hình ảnh, thể hiện đúng cá tính thương hiệu và nhất quán trên mọi điểm chạm.",
         "icon": "assets/illustrations/service-brand-identity.svg"
       },
       {
         "name": "Print & Creative Ads",
+        "name_vi": "Ấn phẩm & Quảng cáo",
         "description": "Designing print and creative ads that balance visual appeal with communication goals.",
+        "description_vi": "Thiết kế ấn phẩm in và quảng cáo sáng tạo, cân bằng giữa tính thẩm mỹ và mục tiêu truyền thông.",
         "icon": "assets/illustrations/service-print-creative-ads.svg"
       },
       {
         "name": "Digital & Social Design",
+        "name_vi": "Thiết kế số & Mạng xã hội",
         "description": "Crafting digital and social assets with clean, engaging layouts optimized for the best user experience.",
+        "description_vi": "Sáng tạo hình ảnh cho nền tảng số và mạng xã hội với bố cục gọn gàng, cuốn hút, tối ưu trải nghiệm người xem.",
         "icon": "assets/illustrations/service-digital-social-design.svg"
       }
     ],
@@ -68,28 +79,40 @@
       "Design Exploration",
       "Presentation & Feedback",
       "Finalize & Delivery"
+    ],
+    "process_vi": [
+      "Tìm hiểu brief & từ khóa",
+      "Lên ý tưởng & Moodboard",
+      "Phát triển thiết kế",
+      "Trình bày & Góp ý",
+      "Hoàn thiện & Bàn giao"
     ]
   },
   "categories": [
     {
       "id": "digital-illustration",
-      "name": "Digital Illustration"
+      "name": "Digital Illustration",
+      "name_vi": "Minh họa số"
     },
     {
       "id": "brand-identity",
-      "name": "Brand Identity"
+      "name": "Brand Identity",
+      "name_vi": "Nhận diện thương hiệu"
     },
     {
       "id": "print-creative-ads",
-      "name": "Print & Creative Ads"
+      "name": "Print & Creative Ads",
+      "name_vi": "Ấn phẩm & Quảng cáo"
     },
     {
       "id": "digital-social-design",
-      "name": "Digital & Social Design"
+      "name": "Digital & Social Design",
+      "name_vi": "Thiết kế số & Mạng xã hội"
     },
     {
       "id": "visual-design",
       "name": "Visual Design",
+      "name_vi": "Thiết kế hình ảnh",
       "filter": false
     }
   ]

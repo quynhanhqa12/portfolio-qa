@@ -2,6 +2,7 @@
 import { loadData, DataError } from '../core/data.js';
 import { validateData, resolveImage } from '../core/model.js';
 import { loadProjects } from '../core/projects.js';
+import { LANG, LANGS, localize, t } from '../core/i18n.js';
 
 const GENERIC_ERROR = 'Đã có lỗi khi hiển thị trang. Mở Console để xem chi tiết.';
 
@@ -94,10 +95,33 @@ export function renderSocial(social, className = '') {
 }
 
 const MENU = [
-  { page: 'works', label: 'Works', href: 'works.html' },
-  { page: 'about', label: 'About', href: 'about.html' },
-  { page: 'contact', label: 'Contact', href: 'about.html#contact' }, // About and Contact are one page
+  { page: 'works', label: t('works'), href: 'works.html' },
+  { page: 'about', label: t('about'), href: 'about.html' },
+  { page: 'contact', label: t('contact'), href: 'about.html#contact' }, // About and Contact are one page
 ];
+
+/** EN / VI after the menu (Quỳnh Anh's request, Dec 15): the current language in orange, the other
+ *  one a link to this same page in that language (it is remembered, js/core/i18n.js). */
+function renderLangSwitch() {
+  const items = LANGS.map((lang) => {
+    const label = lang.toUpperCase();
+    if (lang === LANG) return el('span', { className: 'lang-switch__item is-current', 'aria-current': 'true' }, label);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    return el(
+      'a',
+      { className: 'lang-switch__item swap-host', href: url.pathname + url.search + url.hash, hreflang: lang, lang },
+      swapText(label, 'bold')
+    );
+  });
+  return el(
+    'div',
+    { className: 'lang-switch', role: 'group', 'aria-label': t('langLabel') },
+    items[0],
+    el('span', { className: 'lang-switch__sep', 'aria-hidden': 'true' }, '/'),
+    items[1]
+  );
+}
 
 /** Header: menu (left), "QA" logo (center), Resume download (right).
  *  It stays the same while scrolling (Quỳnh Anh's note, Nov 7: no swap at the end of a page). */
@@ -143,7 +167,7 @@ export function renderHeader(root, site, activePage) {
           ? { className: 'resume swap-host', href: resumeHref, target: '_blank', rel: 'noopener' } // a link (Google Drive): opens it in a new tab
           : { className: 'resume swap-host', href: resumeHref, download: true }, // a file of the site: downloads it
         el('span', { className: 'resume__icon', html: DOWNLOAD_ICON }),
-        swapText('Resume', 'bold', 'resume__label')
+        swapText(t('resume'), 'bold', 'resume__label')
       )
     : null;
 
@@ -151,7 +175,7 @@ export function renderHeader(root, site, activePage) {
     el(
       'div',
       { className: 'site-header__bar page' },
-      el('div', { className: 'site-header__left' }, toggle, nav),
+      el('div', { className: 'site-header__left' }, toggle, nav, renderLangSwitch()),
       logo,
       // About + Contact page: while the contact section fills the screen, Resume gives way to the
       // social links, as in the Contact frame (Figma 4007:2348); about.js sets .is-contact
@@ -219,7 +243,8 @@ export async function bootPage(page, render, { header = true, projects = false }
     document.body.dataset.page = page;
     const raw = await loadData();
     const loaded = projects ? await loadProjects() : { projects: [], warnings: [] };
-    const { data, warnings } = validateData({ ...raw, projects: loaded.projects });
+    // English or Vietnamese: each "x_vi" field takes the place of "x" on the Vietnamese site
+    const { data, warnings } = validateData(localize({ ...raw, projects: loaded.projects }));
     if (header) renderHeader(document.getElementById('site-header'), data.site, page);
     renderWarnings([...loaded.warnings, ...warnings]);
     render(data, document.getElementById('app'));

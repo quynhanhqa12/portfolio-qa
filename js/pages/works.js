@@ -1,9 +1,10 @@
+import { t } from '../core/i18n.js';
 import { bootPage, el } from '../ui/shell.js';
 import { renderCard, renderArrows, scrollSidewaysOnWheel } from '../ui/cards.js';
 import { filterProjects, normalizeCategory, worksOrder, projectCategories } from '../core/model.js';
 import { getParam, worksUrl } from '../core/url.js';
 
-const EMPTY_TEXT = 'Chưa có dự án nào trong mảng này.';
+const EMPTY_TEXT = t('emptyCategory');
 
 function renderTitle() {
   return el(
@@ -30,7 +31,7 @@ function renderFilter(options, onSelect) {
       'aria-haspopup': 'listbox',
       'aria-expanded': 'false',
       'aria-controls': 'filter-list',
-      'aria-label': 'Lọc dự án theo mảng',
+      'aria-label': t('filterLabel'),
     },
     el('span', { className: 'filter__icon', html: FILTER_ICON }),
     label
@@ -39,7 +40,7 @@ function renderFilter(options, onSelect) {
     el('li', { role: 'option', className: 'filter__option', tabindex: '-1', dataset: { id: opt.id ?? '' } }, opt.name)
   );
   // closed = faded out and unreachable (visibility: hidden), so it can ease in and out (works.css)
-  const list = el('ul', { className: 'filter__list', id: 'filter-list', role: 'listbox', 'aria-label': 'Lọc dự án theo mảng' }, items);
+  const list = el('ul', { className: 'filter__list', id: 'filter-list', role: 'listbox', 'aria-label': t('filterLabel') }, items);
   const root = el('div', { className: 'filter' }, button, list);
 
   const isOpen = () => button.getAttribute('aria-expanded') === 'true';
@@ -112,7 +113,7 @@ function render(data, root) {
   scrollSidewaysOnWheel(grid);
   const filter = renderFilter(
     // a category with "filter": false (data.json) stays on project pages but is not offered here
-    [{ id: null, name: 'All' }, ...categories.filter((c) => c.filter !== false).map((c) => ({ id: c.id, name: c.name }))],
+    [{ id: null, name: t('all') }, ...categories.filter((c) => c.filter !== false).map((c) => ({ id: c.id, name: c.name }))],
     (id) => select(id, true)
   );
   const rowWrap = el('div', { className: 'works__rowwrap cardrow' }, grid);
