@@ -139,7 +139,7 @@ export function renderHeader(root, site, activePage) {
   const resume = resumeHref
     ? el(
         'a',
-        { className: 'resume swap-host', href: resumeHref, download: true },
+        { className: 'resume swap-host', href: resumeHref, download: (s.resumeName || '').trim() || true },
         el('span', { className: 'resume__icon', html: DOWNLOAD_ICON }),
         swapText('Resume', 'bold', 'resume__label')
       )
