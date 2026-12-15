@@ -1,0 +1,208 @@
+import { bootPage, el, imageBox } from '../ui/shell.js';
+import { parseEmphasis } from '../core/model.js';
+import { renderContactSection } from './contact-section.js';
+import { glideLinks, glideTo } from '../ui/glide.js';
+
+const ILLUSTRATIONS = 'assets/illustrations/';
+const PROCESS_TITLE = 'Design Approach process';
+const TICKER_TEXT = "Got a project in mind? Let's talk.";
+const TICKER_REPEAT = 4; // per group: always wider than the widest screens
+
+// Six line illustrations around the bio (Figma 4007:2450). Each has an orange twin (Figma
+// 4007:2591-2601) shown on hover. Positions, sizes and tilts live in css/about.css (.deco--<name>).
+const ART = ['poster', 'cube', 'palette', 'macbook', 'stars', 'ipad'];
+
+// Figma "Group 1410104442": 50px circle with a down arrow.
+const DOWN_CIRCLE =
+  '<svg width="51.5" height="51.5" viewBox="0 0 51.5 51.5" fill="none" aria-hidden="true" focusable="false">' +
+  '<circle cx="25.75" cy="25.75" r="25" stroke="currentColor" stroke-width="1.5"/>' +
+  '<path d="M26.5 12.4785C26.5 12.0643 26.1642 11.7285 25.75 11.7285C25.3358 11.7285 25 12.0643 25 12.4785L25.75 12.4785L26.5 12.4785ZM25.75 12.4785L25 12.4785L25 39.1792L25.75 39.1792L26.5 39.1792L26.5 12.4785L25.75 12.4785ZM25.2197 39.7095C25.5126 40.0024 25.9874 40.0024 26.2803 39.7095L31.0533 34.9366C31.3462 34.6437 31.3462 34.1688 31.0533 33.8759C30.7604 33.583 30.2855 33.583 29.9926 33.8759L25.75 38.1185L21.5074 33.8759C21.2145 33.583 20.7396 33.583 20.4467 33.8759C20.1538 34.1688 20.1538 34.6437 20.4467 34.9366L25.2197 39.7095Z" fill="currentColor"/>' +
+  '</svg>';
+
+function picture(file, className) {
+  const img = el('img', { className, src: `${ILLUSTRATIONS}${file}`, alt: '', loading: 'lazy' });
+  img.addEventListener('error', () => img.remove());
+  return img;
+}
+
+/** Illustration that turns orange and floats while the pointer is over it. */
+function deco(name) {
+  return el(
+    'div',
+    { className: `deco deco--${name}`, 'aria-hidden': 'true' },
+    el(
+      'div',
+      { className: 'deco__art' },
+      picture(`about-${name}.svg`, 'deco__ink'),
+      picture(`about-${name}-orange.svg`, 'deco__accent')
+    )
+  );
+}
+
+function renderTitle() {
+  return el(
+    'h1',
+    { className: 'title-initial about__title' },
+    el('span', { className: 'title-initial__cap' }, 'A'),
+    el('span', { className: 'title-initial__rest' }, 'bout')
+  );
+}
+
+/** Paragraphs split on blank lines; **text** turns bold (Figma bolds the name and the fields). */
+function renderBio(bio) {
+  const paragraphs = String(bio || '')
+    .split(/\n\s*\n/)
+    .map((text) => text.trim())
+    .filter(Boolean);
+  if (!paragraphs.length) return null;
+  return el(
+    'div',
+    { className: 'about__bio' },
+    paragraphs.map((text) =>
+      el('p', null, parseEmphasis(text).map((run) => (run.bold ? el('strong', null, run.text) : run.text)))
+    )
+  );
+}
+
+/** Service card (Figma 4010:2688): line icon on the left, name + description on the right.
+ *  Hover: a very light float, no colour change (Quỳnh Anh's note). */
+function renderService(service) {
+  return el(
+    'li',
+    { className: 'service' },
+    service.icon ? imageBox(service.icon, '', { className: 'service__icon', fit: 'contain' }) : null,
+    el(
+      'div',
+      { className: 'service__body' },
+      el('h2', { className: 'service__name' }, service.name),
+      service.description ? el('p', { className: 'service__text' }, service.description) : null
+    )
+  );
+}
+
+function renderProcess(steps) {
+  const list = (Array.isArray(steps) ? steps : []).filter((s) => typeof s === 'string' && s.trim());
+  if (!list.length) return null;
+  return el(
+    'section',
+    { className: 'about__process page', 'aria-label': PROCESS_TITLE },
+    el('h2', { className: 'process__title' }, PROCESS_TITLE),
+    el(
+      'ol',
+      { className: 'process__steps' },
+      list.map((step, i) =>
+        el('li', { className: 'process__step' }, el('span', { className: 'process__num' }, String(i + 1)), step.trim())
+      )
+    )
+  );
+}
+
+function renderTicker() {
+  const group = () =>
+    el(
+      'div',
+      { className: 'ticker__group' },
+      Array.from({ length: TICKER_REPEAT }, () => el('span', { className: 'ticker__item' }, TICKER_TEXT))
+    );
+  return el(
+    'div',
+    { className: 'about__ticker ticker', role: 'img', 'aria-label': TICKER_TEXT },
+    el('div', { className: 'ticker__track', 'aria-hidden': 'true' }, group(), group())
+  );
+}
+
+function render(data, root) {
+  const site = data.site || {};
+  const about = data.about || {};
+  document.title = `About — ${site.name || 'Portfolio'}`;
+
+  const services = (Array.isArray(about.services) ? about.services : []).filter((s) => s && s.name);
+  const half = Math.ceil(services.length / 2);
+
+  root.replaceChildren(
+    el(
+      'div',
+      { className: 'about' },
+      el(
+        'div',
+        { className: 'about__stage' },
+        renderTitle(),
+        renderBio(about.bio),
+        imageBox(about.photo, site.name ? `Photo of ${site.name}` : '', { className: 'about__photo' }),
+        el('a', {
+          className: 'about__down',
+          href: '#about-more',
+          'aria-label': 'Xem tiếp',
+          html: DOWN_CIRCLE,
+        }),
+        el('div', { className: 'about__art' }, ART.map(deco))
+      ),
+      // second screen (Quỳnh Anh's note): process, service cards and the ticker fit one screen
+      el(
+        'div',
+        { className: 'about__more', id: 'about-more' },
+        renderProcess(about.process),
+        services.length
+          ? el(
+              'section',
+              { className: 'about__services', 'aria-label': 'Services' },
+              el('ul', { className: 'about__col' }, services.slice(0, half).map(renderService)),
+              picture('about-say-hi.svg', 'about__hi'),
+              el('ul', { className: 'about__col' }, services.slice(half).map(renderService))
+            )
+          : null,
+        renderTicker()
+      )
+    )
+  );
+}
+
+/** The first screen shrinks to fit the window; CSS needs the bio's height for that (about.css). */
+function measureBio() {
+  const about = document.querySelector('.about');
+  const bio = document.querySelector('.about__bio');
+  if (!about || !bio) return;
+  const update = () => about.style.setProperty('--bio-h', `${Math.ceil(bio.offsetHeight)}px`);
+  update();
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(bio);
+  window.addEventListener('resize', update);
+  document.fonts?.ready.then(update);
+}
+
+/** About and Contact share one page: while the contact section fills most of the screen the menu
+ *  marks "Contact" and the header shows the social links instead of Resume (Contact frame). */
+function trackContactInMenu() {
+  const section = document.getElementById('contact');
+  const about = document.querySelector('.site-header__nav a[href="about.html"]');
+  const contact = document.querySelector('.site-header__nav a[href="about.html#contact"]');
+  if (!section || !about || !contact) return;
+  // The page is scaled with CSS zoom (js/fit.js) and Safari reports element rects in other units
+  // than scrollY / innerHeight (see js/ui/glide.js). So measure the section against the page's own
+  // rect (same units in every browser) and convert to scroll units before comparing.
+  const page = document.documentElement;
+  const update = () => {
+    const pageRect = page.getBoundingClientRect();
+    const k = pageRect.height > 0 ? page.scrollHeight / pageRect.height : 1;
+    const sectionY = (section.getBoundingClientRect().top - pageRect.top) * k; // in scroll units
+    const inContact = sectionY < window.scrollY + window.innerHeight / 2;
+    const [on, off] = inContact ? [contact, about] : [about, contact];
+    on.setAttribute('aria-current', 'page');
+    off.removeAttribute('aria-current');
+    document.getElementById('site-header')?.classList.toggle('is-contact', inContact);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+bootPage('about', (data, root) => {
+  render(data, root);
+  root.append(renderContactSection(data.site || {}));
+  measureBio();
+  // arriving from another page's Contact link: the section exists only now, so scroll to it
+  // (straight there: gliding down the whole page on arrival would only make the visitor wait)
+  if (location.hash === '#contact') glideTo(document.getElementById('contact'), { instant: true });
+  trackContactInMenu();
+  // the down arrow and the menu's Contact link glide on this page (js/ui/glide.js)
+  glideLinks('a[href^="#"], a[href^="about.html#"]');
+});
