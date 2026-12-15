@@ -316,6 +316,23 @@
   white-space: nowrap;
 }
 
+/* VI: the name wraps, its English part in brackets on its own smaller line */
+.service__name--split {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: normal;
+}
+
+.service__body:has(.service__name--split) {
+  gap: 16px;
+}
+
+.service__name-en {
+  font-size: 0.7em;
+  font-weight: var(--fw-regular, 400);
+}
+
 .service__text {
   font-size: clamp(13px, calc(3.05cqi * var(--cqkf)), 16px);
   font-weight: var(--fw-light);

@@ -71,6 +71,18 @@ function renderBio(bio) {
   );
 }
 
+/** A name like "Nhận diện thương hiệu (Brand Identity)" puts the English part in brackets on its own, smaller line. */
+function renderServiceName(name) {
+  const m = String(name || '').match(/^(.*?)\s*(\([^()]+\))$/);
+  if (!m) return el('h2', { className: 'service__name' }, name);
+  return el(
+    'h2',
+    { className: 'service__name service__name--split' },
+    el('span', null, m[1]),
+    el('span', { className: 'service__name-en' }, m[2])
+  );
+}
+
 /** Service card (Figma 4010:2688): line icon on the left, name + description on the right.
  *  Hover: a very light float, no colour change (Quỳnh Anh's note). */
 function renderService(service) {
@@ -81,7 +93,7 @@ function renderService(service) {
     el(
       'div',
       { className: 'service__body' },
-      el('h2', { className: 'service__name' }, service.name),
+      renderServiceName(service.name),
       service.description ? el('p', { className: 'service__text' }, service.description) : null
     )
   );

@@ -46,30 +46,30 @@
     "services": [
       {
         "name": "Digital Illustration",
-        "name_vi": "Minh họa số",
+        "name_vi": "Minh họa kỹ thuật số (Digital Illustration)",
         "description": "Delivering digital illustration projects with a distinct personal touch through unique color palettes and pattern play.",
-        "description_vi": "Minh họa số mang dấu ấn cá nhân, với bảng màu độc đáo và họa tiết sáng tạo.",
+        "description_vi": "Thực hiện các sản phẩm minh họa với màu sắc và họa tiết mang dấu ấn riêng.",
         "icon": "assets/illustrations/service-digital-illustration.svg"
       },
       {
         "name": "Brand Identity",
-        "name_vi": "Nhận diện thương hiệu",
+        "name_vi": "Nhận diện thương hiệu (Brand Identity)",
         "description": "Building cohesive brand identities, from logo to visual system, that capture each brand's personality and stay consistent across every touchpoint.",
-        "description_vi": "Xây dựng bộ nhận diện đồng bộ, từ logo đến hệ thống hình ảnh, đúng cá tính thương hiệu và nhất quán ở mọi nơi thương hiệu xuất hiện.",
+        "description_vi": "Thiết kế logo và hệ thống nhận diện thể hiện cá tính riêng, giúp thương hiệu nhất quán trong mọi hình thức truyền thông.",
         "icon": "assets/illustrations/service-brand-identity.svg"
       },
       {
         "name": "Print & Creative Ads",
-        "name_vi": "Ấn phẩm & Quảng cáo",
+        "name_vi": "Thiết kế in ấn & Quảng cáo (Print & Creative Ads)",
         "description": "Designing print and creative ads that balance visual appeal with communication goals.",
-        "description_vi": "Ấn phẩm in và quảng cáo sáng tạo, đẹp mắt và đúng mục tiêu truyền thông.",
+        "description_vi": "Thiết kế ấn phẩm in ấn và quảng cáo đẹp mắt, truyền tải thông điệp hiệu quả.",
         "icon": "assets/illustrations/service-print-creative-ads.svg"
       },
       {
         "name": "Digital & Social Design",
-        "name_vi": "Thiết kế số & Mạng xã hội",
+        "name_vi": "Thiết kế kỹ thuật số & Mạng xã hội (Digital & Social Design)",
         "description": "Crafting digital and social assets with clean, engaging layouts optimized for the best user experience.",
-        "description_vi": "Hình ảnh cho nền tảng số và mạng xã hội, gọn gàng, cuốn hút và dễ xem.",
+        "description_vi": "Thiết kế hình ảnh cho nền tảng số và mạng xã hội với bố cục rõ ràng, đẹp mắt và dễ tiếp cận.",
         "icon": "assets/illustrations/service-digital-social-design.svg"
       }
     ],
