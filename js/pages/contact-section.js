@@ -60,7 +60,24 @@ function renderStage(site) {
     site.email
       ? el('a', { className: 'contact__box', href: `mailto:${site.email}` }, lead, email)
       : el('div', { className: 'contact__box' }, lead),
+    renderPhone(site.phone),
     el('div', { className: 'contact__art' }, ART.map(deco))
+  );
+}
+
+/** Figma 5511:5588, under the box: "Or send me a quick message" and the phone number; the number
+ *  turns orange on hover and opens a new text message (sms:) to it. */
+function renderPhone(phone) {
+  const shown = typeof phone === 'string' ? phone.trim() : '';
+  const digits = shown.replace(/[^\d+]/g, '');
+  if (!digits) return null;
+  // Vietnamese numbers start with 0 at home; +84 works from any phone
+  const intl = digits.startsWith('+') ? digits : digits.startsWith('0') ? `+84${digits.slice(1)}` : digits;
+  return el(
+    'p',
+    { className: 'contact__phone' },
+    el('span', { className: 'contact__phone-lead' }, 'Or send me a quick message'),
+    el('a', { className: 'contact__tel', href: `sms:${intl}`, 'aria-label': `Send a text message to ${shown}` }, shown)
   );
 }
 

@@ -108,6 +108,37 @@ a.contact__box:focus-visible .contact__email {
   color: var(--color-accent);
 }
 
+/* phone line (Figma 5511:5588): centred 22px under the box (box ends 715, line 737, 30 tall):
+   "Or send me a quick message" Light 16 black, the number Light 20, on one baseline.
+   Hovering the number turns it orange; it opens a new text message. */
+.contact__phone {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 34px; /* Figma: nine spaces between the two (393px in all) */
+  margin-top: 22px;
+  font-weight: var(--fw-light);
+  line-height: 30px;
+}
+
+.contact__phone-lead {
+  font-size: var(--fs-body);
+  color: var(--color-border);
+}
+
+.contact__tel {
+  font-size: 20px;
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: color var(--t-hover) var(--ease-soft);
+}
+
+.contact__tel:hover,
+.contact__tel:focus-visible {
+  color: var(--color-accent);
+}
+
 /* illustrations: --x/--y = top-left of the drawing relative to the box (Figma px; --ax: 100%
    measures x from the box's right edge), --s its width, --ar its proportions; the click cursor
    sits tilted (--i drawing size, --r tilt) inside a square box.
@@ -167,8 +198,8 @@ a.contact__box:focus-visible .contact__email {
 
 .deco--click {
   --ax: 100%;
-  --x: -108.58; /* 1126.92 - 1235.5 */
-  --y: 138;     /* 696 - 558 */
+  --x: -79.5; /* 1156 - 1235.5 */
+  --y: 129;   /* 687 - 558 */
   --s: 159.087;
   --i: 120;
   --r: -24.63deg;
