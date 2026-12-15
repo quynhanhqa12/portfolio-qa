@@ -1,5 +1,5 @@
-import { t } from '../core/i18n.js?v=20261215l';
-import { bootPage, el, imageBox } from '../ui/shell.js?v=20261215l';
+import { t } from '../core/i18n.js?v=20261215m';
+import { bootPage, el, imageBox } from '../ui/shell.js?v=20261215m';
 import { playIntro, skipIntro } from './home-intro.js?v=20261215g';
 
 const ARROW_ICON =

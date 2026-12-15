@@ -52,7 +52,10 @@ export function localize(value, lang = LANG) {
   for (const [key, v] of Object.entries(value)) {
     if (key.endsWith('_vi')) continue;
     const vi = value[`${key}_vi`];
-    out[key] = localize(lang === 'vi' && vi !== undefined && vi !== null && vi !== '' ? vi : v, lang);
+    const useVi = lang === "vi" && vi !== undefined && vi !== null && vi !== "";
+    out[key] = localize(useVi ? vi : v, lang);
+    // the English text stays at hand (name_en ...) for the few places that keep English on both sites
+    if (useVi && typeof v === "string") out[`${key}_en`] = v;
   }
   return out;
 }

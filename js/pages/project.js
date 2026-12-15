@@ -1,8 +1,8 @@
-import { bootPage, el, swapText } from '../ui/shell.js?v=20261215l';
-import { renderCard, renderArrows } from '../ui/cards.js?v=20261215l';
+import { bootPage, el, swapText } from '../ui/shell.js?v=20261215m';
+import { renderCard, renderArrows } from '../ui/cards.js?v=20261215m';
 import { findProject, getCategory, formatMeta, resolveImage, parseEmphasis } from '../core/model.js';
 import { blockKind, groupBands } from '../core/layout.js';
-import { projectsAfter } from '../core/projects.js?v=20261215l';
+import { projectsAfter } from '../core/projects.js?v=20261215m';
 import { getParam } from '../core/url.js';
 
 const NOT_FOUND_TEXT = 'Không tìm thấy dự án.';
@@ -143,7 +143,13 @@ function renderContentItem(item, title, counter) {
 /* ---------- shared: heading, next project ---------- */
 
 function renderHead(project, categories) {
-  const names = (project.categories || []).map((id) => getCategory({ categories }, id)?.name).filter(Boolean);
+  // the small tags stay in English on both sites (Quỳnh Anh's note, Dec 15)
+  const names = (project.categories || [])
+    .map((id) => {
+      const cat = getCategory({ categories }, id);
+      return cat ? cat.name_en || cat.name : null;
+    })
+    .filter(Boolean);
   const meta = formatMeta(project);
   return el(
     'header',

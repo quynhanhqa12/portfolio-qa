@@ -1,9 +1,9 @@
 // Project cards in a sideways row, shared by the Works page and the "More work" list at the end
 // of each project page (styles: css/cards.css).
-import { el, imageBox, swapText } from './shell.js?v=20261215l';
+import { el, imageBox, swapText } from './shell.js?v=20261215m';
 import { cardShape, formatMeta } from '../core/model.js';
 import { projectUrl } from '../core/url.js';
-import { t } from '../core/i18n.js?v=20261215l';
+import { t } from '../core/i18n.js?v=20261215m';
 
 // Quỳnh Anh's note: no category name above the thumbnails.
 // shape: square on Works and in "More work" (cardShape); "wide" / "landscape" are kept in cards.css.

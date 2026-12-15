@@ -59,6 +59,13 @@
   white-space: pre-line; /* Figma line breaks */
 }
 
+/* Vietnamese site: the title always on one line (Quỳnh Anh's note, Dec 15); the names are written
+   short enough to fit */
+html[lang="vi"] .project__name {
+  width: auto;
+  white-space: nowrap;
+}
+
 .project__meta {
   margin-top: 12px;
   font-size: var(--fs-h4);
@@ -393,6 +400,11 @@
 }
 
 @media (max-width: 767px) and (hover: none), (max-width: 767px) and (pointer: coarse), (max-width: 767px) and (pointer: none) {
+  /* a phone is too narrow for the long Vietnamese names on one line */
+  html[lang="vi"] .project__name {
+    white-space: normal;
+  }
+
   .project {
     gap: 24px;
   }
