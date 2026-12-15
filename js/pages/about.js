@@ -176,8 +176,15 @@ function trackContactInMenu() {
   const about = document.querySelector('.site-header__nav a[href="about.html"]');
   const contact = document.querySelector('.site-header__nav a[href="about.html#contact"]');
   if (!section || !about || !contact) return;
+  // The page is scaled with CSS zoom (js/fit.js) and Safari reports element rects in other units
+  // than scrollY / innerHeight (see js/ui/glide.js). So measure the section against the page's own
+  // rect (same units in every browser) and convert to scroll units before comparing.
+  const page = document.documentElement;
   const update = () => {
-    const inContact = section.getBoundingClientRect().top < window.innerHeight / 2;
+    const pageRect = page.getBoundingClientRect();
+    const k = pageRect.height > 0 ? page.scrollHeight / pageRect.height : 1;
+    const sectionY = (section.getBoundingClientRect().top - pageRect.top) * k; // in scroll units
+    const inContact = sectionY < window.scrollY + window.innerHeight / 2;
     const [on, off] = inContact ? [contact, about] : [about, contact];
     on.setAttribute('aria-current', 'page');
     off.removeAttribute('aria-current');
