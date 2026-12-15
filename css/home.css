@@ -225,7 +225,8 @@
     top: var(--y0);
     left: calc(var(--x0) + 200 * var(--u));
     width: calc(386 * var(--u));
-    aspect-ratio: 386 / 222;
+    aspect-ratio: 1; /* Figma 5501:4109: 386x386, corners 32 (Dec 15) */
+    border-radius: calc(32 * var(--u));
   }
 
   .home__hero {
@@ -278,7 +279,8 @@
   .home__portrait {
     width: min(100%, calc(38cqh * var(--cqk)));
     justify-self: end;
-    aspect-ratio: 386 / 222;
+    aspect-ratio: 1;
+    border-radius: 24px;
   }
 
   .home__art {

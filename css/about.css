@@ -1,6 +1,6 @@
 /* About (Figma 4007:2450, 1920x2160, revised). Figma y values below are from the frame top; the
    header ends at 139 (one-row menu), so the title (y=233) starts 94px into the page.
-   First screen: title 233 · bio 376 (677 wide, centred) · photo 607 (677x354) · arrow 986 (50).
+   First screen: title 233 · bio 376 (677 wide, centred) · photo 607 (677x380, corners 42) · arrow 997 (50).
    It always fits the screen (Quỳnh Anh's note, Nov 7: no cropping on shorter laptop screens):
    on desktop everything but the bio text shrinks by --v (see the media query below).
    Second screen (Quỳnh Anh's note: process to ticker fit one 1920x1080 screen): process heading
@@ -54,19 +54,20 @@
 
 .about__photo {
   width: max(480px, calc(677 * var(--u)));
-  aspect-ratio: 677 / 354;
+  aspect-ratio: 677 / 380; /* Figma 5501:4114 (Dec 15) */
   margin-top: 32px; /* photo y=607, bio ends 575 */
+  border-radius: 42px;
 }
 
 .about__photo > img {
-  object-position: bottom;
+  object-position: 50% 40%; /* short screens trim top and bottom, the face stays in view */
 }
 
 .about__down {
   display: block;
   width: 50px;
   height: 50px;
-  margin-top: 25px; /* arrow y=986, photo ends 961 */
+  margin-top: 10px; /* arrow y=997, photo ends 987 */
   color: var(--color-text);
 }
 
@@ -149,13 +150,13 @@
 }
 
 /* ---------- desktop: the first screen fits the window ----------
-   Scaled parts (Figma px): top gap 75, title 127, gaps 16 + 32, photo 354, arrow gap 25 = 629.
+   Scaled parts (Figma px): top gap 75, title 127, gaps 16 + 32, photo 380, arrow gap 10 = 640.
    Not scaled: header 139, bio text (--bio-h, measured in about.js), arrow 50, 12 to spare.
-   Scaled parts with the 94px top gap: 94 + 127 + 16 + 32 + 354 + 25 = 648.
+   Scaled parts with the 94px top gap: 94 + 127 + 16 + 32 + 380 + 10 = 659.
    --v = min(1 Figma px across, what fits) -> 1px on a 1920x1080 screen, less on shorter ones. */
 @media (min-width: 1280px), (hover: hover) and (pointer: fine) {
   .about {
-    --v: min(var(--u), (calc(100 * var(--vh)) - 201px - var(--bio-h, 199px)) / 648);
+    --v: min(var(--u), (calc(100 * var(--vh)) - 201px - var(--bio-h, 199px)) / 659);
   }
 
   .about__stage {
@@ -172,15 +173,16 @@
   }
 
   /* always exactly as wide as the bio (its width comes from the base rule); on short screens
-     only the height gives, the picture is cropped from the top (object-position: bottom) */
+     only the height gives, the picture is trimmed top and bottom (object-position 50% 40%) */
   .about__photo {
-    height: calc(354 * var(--v));
+    height: calc(380 * var(--v));
     aspect-ratio: auto;
     margin-top: calc(32 * var(--v));
+    border-radius: calc(42 * var(--v));
   }
 
   .about__down {
-    margin-top: calc(25 * var(--v));
+    margin-top: calc(10 * var(--v));
   }
 
   .about__art .deco {
