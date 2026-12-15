@@ -139,7 +139,9 @@ export function renderHeader(root, site, activePage) {
   const resume = resumeHref
     ? el(
         'a',
-        { className: 'resume swap-host', href: resumeHref, download: (s.resumeName || '').trim() || true },
+        /^https?:/i.test(resumeHref)
+          ? { className: 'resume swap-host', href: resumeHref, target: '_blank', rel: 'noopener' } // a link (Google Drive): opens it in a new tab
+          : { className: 'resume swap-host', href: resumeHref, download: true }, // a file of the site: downloads it
         el('span', { className: 'resume__icon', html: DOWNLOAD_ICON }),
         swapText('Resume', 'bold', 'resume__label')
       )
