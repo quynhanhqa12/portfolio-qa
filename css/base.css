@@ -423,16 +423,16 @@ button:focus-visible {
 }
 
 /* ---------- social links (Contact header, right side) ----------
-   Figma 4007:2363: 14px uppercase, 18px apart, names 82 wide then the arrow 8px after.
+   Figma 4007:2363: 14px Light, as typed (not uppercase), rows 18 tall and 8px apart, names 82
+   wide then the arrow 8px after.
    Hover: orange + bold + a small lift. */
 .social-list {
   display: grid;
   grid-template-columns: max-content max-content;
   column-gap: 8px;
-  row-gap: 18px;
+  row-gap: 8px;
   font-size: var(--fs-small);
   line-height: 18px; /* Figma rows are 18 tall */
-  text-transform: uppercase;
 }
 
 .social-list li {
