@@ -1,6 +1,6 @@
 // Project cards in a sideways row, shared by the Works page and the "More work" list at the end
 // of each project page (styles: css/cards.css).
-import { el, imageBox, swapText } from './shell.js';
+import { el, imageBox, swapText } from './shell.js?v=20261215i';
 import { cardShape, formatMeta } from '../core/model.js';
 import { projectUrl } from '../core/url.js';
 import { t } from '../core/i18n.js';

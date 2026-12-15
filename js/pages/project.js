@@ -1,5 +1,5 @@
-import { bootPage, el, swapText } from '../ui/shell.js';
-import { renderCard, renderArrows } from '../ui/cards.js';
+import { bootPage, el, swapText } from '../ui/shell.js?v=20261215i';
+import { renderCard, renderArrows } from '../ui/cards.js?v=20261215i';
 import { findProject, getCategory, formatMeta, resolveImage, parseEmphasis } from '../core/model.js';
 import { blockKind, groupBands } from '../core/layout.js';
 import { projectsAfter } from '../core/projects.js';

@@ -100,8 +100,9 @@ const MENU = [
   { page: 'contact', label: t('contact'), href: 'about.html#contact' }, // About and Contact are one page
 ];
 
-/** EN / VI after the menu (Quỳnh Anh's request, Dec 15): the current language in orange, the other
- *  one a link to this same page in that language (it is remembered, js/core/i18n.js). */
+/** EN / VI in the top-right corner, next to Resume (Quỳnh Anh's request, Dec 15): menu size and colour,
+ *  the current language bold black, the other one a link to this same page in that language (it is
+ *  remembered, js/core/i18n.js), bold and orange on hover. */
 function renderLangSwitch() {
   const items = LANGS.map((lang) => {
     const label = lang.toUpperCase();
@@ -175,13 +176,14 @@ export function renderHeader(root, site, activePage) {
     el(
       'div',
       { className: 'site-header__bar page' },
-      el('div', { className: 'site-header__left' }, toggle, nav, renderLangSwitch()),
+      el('div', { className: 'site-header__left' }, toggle, nav),
       logo,
       // About + Contact page: while the contact section fills the screen, Resume gives way to the
       // social links, as in the Contact frame (Figma 4007:2348); about.js sets .is-contact
       el(
         'div',
         { className: 'site-header__right' },
+        renderLangSwitch(),
         resume,
         activePage === 'about' ? renderSocial(s.social, 'site-header__social') : null
       )

@@ -516,10 +516,21 @@ a.social:focus-visible {
   visibility: hidden;
 }
 
+/* Resume and the social links share one slot as wide as the list (105px name + 8px gap + 11px
+   arrow), so EN / VI keeps its place, 40px left of either */
+.site-header__right > .resume {
+  min-width: 124px;
+  justify-content: flex-end;
+}
+
 /* phones / tablets: the header is too tight for the list, it stays in the contact section */
 @media (max-width: 1279px) and (hover: none), (max-width: 1279px) and (pointer: coarse), (max-width: 1279px) and (pointer: none) {
   .site-header__social {
     display: none;
+  }
+
+  .site-header__right > .resume {
+    min-width: 0;
   }
 
   .is-contact .site-header__right > .resume {
@@ -556,26 +567,28 @@ a.social:focus-visible {
   color: var(--color-accent); /* + bold, cross-faded by .swap */
 }
 
-/* EN / VI after the menu (Dec 15): same size as the menu; the current language orange,
-   the other one turns orange and bold on hover like the menu */
-.site-header__left {
+/* EN / VI in the top-right corner, before Resume (Quỳnh Anh's note, Dec 15): Be Vietnam Pro at the
+   menu's size and colour, caps; the current language bold black, the other one light and, on hover,
+   bold and orange like the menu (the bold copy is cross-faded by .swap, so nothing moves) */
+.site-header__right {
   display: flex;
   align-items: center;
+  gap: 40px;
 }
 
 .lang-switch {
   display: flex;
   align-items: baseline;
   gap: 6px;
-  margin-left: 56px;
   font-size: var(--fs-menu);
   font-weight: var(--fw-light);
   line-height: 1.2778;
+  color: var(--color-text);
+  text-transform: uppercase;
 }
 
 .lang-switch__item.is-current {
-  font-weight: var(--fw-regular);
-  color: var(--color-accent);
+  font-weight: var(--fw-bold);
 }
 
 .lang-switch a {
@@ -585,10 +598,6 @@ a.social:focus-visible {
 .lang-switch a:hover,
 .lang-switch a:focus-visible {
   color: var(--color-accent);
-}
-
-.lang-switch__sep {
-  color: var(--color-muted);
 }
 
 .site-header__toggle {
@@ -678,8 +687,8 @@ a.social:focus-visible {
     display: grid;
   }
 
-  .lang-switch {
-    margin-left: 16px;
+  .site-header__right {
+    gap: 16px;
   }
 
   /* the dropdown menu below positions against the whole header, not the left cell */
@@ -710,6 +719,17 @@ a.social:focus-visible {
 
   .resume {
     gap: 8px;
+  }
+
+  /* EN / VI joined Resume on the right (Dec 15): on a phone the word no longer fits beside the logo,
+     so only the download icon shows; the word stays for screen readers */
+  .resume__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .site-header__bar {
