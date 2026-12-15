@@ -353,6 +353,53 @@
   padding-right: 96px; /* keeps the loop seamless: two equal groups, shift by 50% */
 }
 
+/* ---------- "Take a look at my work" (Figma 5511:5579) ----------
+   Under the ticker (y=2034, ticker ends 1981), centred: Light 20, arrow 14px, 20px apart.
+   Hover: bold and orange like the menu, the arrow turns orange too; it opens Works. */
+.about__works {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 20px;
+  margin-top: 53px;
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: var(--fw-light);
+  line-height: 1.25;
+  transition: color var(--t-hover) var(--ease-soft);
+}
+
+/* the light copy sets the width (Figma spacing); the bold copy grows evenly on both sides */
+.about__works .swap {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+
+.about__works .swap__hover {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.about__works-arrow {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.about__works-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about__works:hover,
+.about__works:focus-visible {
+  color: var(--color-accent);
+}
+
 @keyframes ticker {
   to {
     transform: translateX(-50%);
@@ -447,6 +494,11 @@
 
   .about__ticker {
     margin-top: 56px;
+    font-size: 18px;
+  }
+
+  .about__works {
+    margin-top: 32px;
     font-size: 18px;
   }
 

@@ -1,4 +1,5 @@
-import { bootPage, el, imageBox } from '../ui/shell.js';
+import { bootPage, el, imageBox, swapText } from '../ui/shell.js';
+import { worksUrl } from '../core/url.js';
 import { parseEmphasis } from '../core/model.js';
 import { renderContactSection } from './contact-section.js';
 import { glideLinks, glideTo } from '../ui/glide.js';
@@ -7,6 +8,11 @@ const ILLUSTRATIONS = 'assets/illustrations/';
 const PROCESS_TITLE = 'Design Approach process';
 const TICKER_TEXT = "Got a project in mind? Let's talk.";
 const TICKER_REPEAT = 4; // per group: always wider than the widest screens
+const WORKS_LINK_TEXT = 'Take a look at my work';
+// Figma "Arrow 3" (5511:5581): a diagonal arrow, 1.5px stroke, in a 14px box
+const WORKS_ARROW =
+  '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">' +
+  '<path d="M1 13L13 1M13 1H4.5M13 1V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Six line illustrations around the bio (Figma 4007:2450). Each has an orange twin (Figma
 // 4007:2591-2601) shown on hover. Positions, sizes and tilts live in css/about.css (.deco--<name>).
@@ -151,7 +157,14 @@ function render(data, root) {
               el('ul', { className: 'about__col' }, services.slice(half).map(renderService))
             )
           : null,
-        renderTicker()
+        renderTicker(),
+        // Figma 5511:5579: under the ticker, centred; bold and orange on hover (arrow too), opens Works
+        el(
+          'a',
+          { className: 'about__works swap-host', href: worksUrl() },
+          swapText(WORKS_LINK_TEXT, 'bold', 'about__works-text'),
+          el('span', { className: 'about__works-arrow', 'aria-hidden': 'true', html: WORKS_ARROW })
+        )
       )
     )
   );
