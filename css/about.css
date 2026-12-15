@@ -229,6 +229,11 @@
   scrollbar-width: none;
 }
 
+/* VI steps are longer (~96px per px of font size): the font shrinks a little more to stay on one line */
+html:lang(vi) .process__steps {
+  font-size: clamp(12px, (calc(100cqi * var(--cqkf)) - 64px) / 97, 16px);
+}
+
 .process__steps::-webkit-scrollbar {
   display: none;
 }
