@@ -1,4 +1,4 @@
-import { el, renderSocial } from '../ui/shell.js';
+import { el, renderSocial, swapText } from '../ui/shell.js';
 import { formatHanoiTime, msUntilNextMinute } from '../core/clock.js';
 
 const ILLUSTRATIONS = 'assets/illustrations/';
@@ -66,7 +66,7 @@ function renderStage(site) {
 }
 
 /** Figma 5511:5588, under the box: "Or send me a quick message" and the phone number; the number
- *  turns orange on hover and opens a new text message (sms:) to it. */
+ *  floats up a little, turns bold and orange on hover (as the email box) and opens a new text message (sms:) to it. */
 function renderPhone(phone) {
   const shown = typeof phone === 'string' ? phone.trim() : '';
   const digits = shown.replace(/[^\d+]/g, '');
@@ -77,7 +77,11 @@ function renderPhone(phone) {
     'p',
     { className: 'contact__phone' },
     el('span', { className: 'contact__phone-lead' }, 'Or send me a quick message'),
-    el('a', { className: 'contact__tel', href: `sms:${intl}`, 'aria-label': `Send a text message to ${shown}` }, shown)
+    el(
+      'a',
+      { className: 'contact__tel swap-host', href: `sms:${intl}`, 'aria-label': `Send a text message to ${shown}` },
+      swapText(shown, 'bold')
+    )
   );
 }
 

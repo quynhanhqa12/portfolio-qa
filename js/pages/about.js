@@ -1,7 +1,7 @@
 import { bootPage, el, imageBox, swapText } from '../ui/shell.js';
 import { worksUrl } from '../core/url.js';
 import { parseEmphasis } from '../core/model.js';
-import { renderContactSection } from './contact-section.js';
+import { renderContactSection } from './contact-section.js?v=20261215d'; // version: browsers fetch the new file
 import { glideLinks, glideTo } from '../ui/glide.js';
 
 const ILLUSTRATIONS = 'assets/illustrations/';

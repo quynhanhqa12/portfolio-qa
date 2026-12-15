@@ -127,15 +127,41 @@ a.contact__box:focus-visible .contact__email {
   color: var(--color-border);
 }
 
+/* hover: floats up like the email box (drift + --lift, base.css), bold and orange */
 .contact__tel {
+  position: relative;
+  display: inline-block;
   font-size: 20px;
   color: var(--color-text);
   white-space: nowrap;
-  transition: color var(--t-hover) var(--ease-soft);
+  animation: drift var(--drift-time, 3s) ease-in-out infinite;
+  transition: color var(--t-hover) var(--ease-soft), --lift 0.7s var(--ease-soft);
+  will-change: translate;
+}
+
+/* keeps the pointer "inside" while the number rises (no hover flicker at the edge) */
+.contact__tel::after {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
+}
+
+/* the light copy sets the width, so the line doesn't move; the bold copy grows evenly */
+.contact__tel .swap {
+  display: inline-block;
+  position: relative;
+}
+
+.contact__tel .swap__hover {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .contact__tel:hover,
 .contact__tel:focus-visible {
+  --lift: 7px; /* as the email box */
   color: var(--color-accent);
 }
 
