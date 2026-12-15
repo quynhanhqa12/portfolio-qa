@@ -575,7 +575,7 @@ a.social:focus-visible {
 .site-header__right {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 46px; /* + the 14px Resume leaves free in its slot = 60px from VI to the download arrow */
 }
 
 .lang-switch {

@@ -20,7 +20,9 @@ export function sortProjectIds(entries) {
 export function projectFromFile(id, file) {
   const src = file && typeof file === 'object' && !Array.isArray(file) ? file : {};
   const name = [src.name, src.title, src.project].find((v) => typeof v === 'string' && v.trim());
-  return { ...src, id, project: name ? name.trim() : id };
+  // the Vietnamese card name (name_vi), picked up by localize() on the Vietnamese site
+  const nameVi = [src.name_vi, src.title_vi, src.project_vi].find((v) => typeof v === "string" && v.trim());
+  return { ...src, id, project: name ? name.trim() : id, ...(nameVi ? { project_vi: nameVi.trim() } : {}) };
 }
 
 async function fetchJson(fetchFn, url) {

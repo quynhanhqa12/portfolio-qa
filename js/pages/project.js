@@ -1,8 +1,8 @@
-import { bootPage, el, swapText } from '../ui/shell.js?v=20261215k';
-import { renderCard, renderArrows } from '../ui/cards.js?v=20261215k';
+import { bootPage, el, swapText } from '../ui/shell.js?v=20261215l';
+import { renderCard, renderArrows } from '../ui/cards.js?v=20261215l';
 import { findProject, getCategory, formatMeta, resolveImage, parseEmphasis } from '../core/model.js';
 import { blockKind, groupBands } from '../core/layout.js';
-import { projectsAfter } from '../core/projects.js';
+import { projectsAfter } from '../core/projects.js?v=20261215l';
 import { getParam } from '../core/url.js';
 
 const NOT_FOUND_TEXT = 'Không tìm thấy dự án.';
