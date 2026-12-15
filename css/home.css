@@ -57,12 +57,7 @@
 .hero__art {
   top: 0.833em;
   left: 0;
-}
-
-.hero__of {
-  top: 1.583em;
-  right: 0;
-  text-transform: uppercase;
+  text-transform: uppercase; /* "rt space of": one line since Dec 15 (OF was its own, lower word) */
 }
 
 .hero__name {

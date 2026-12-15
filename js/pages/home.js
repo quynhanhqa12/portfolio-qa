@@ -1,5 +1,5 @@
 import { bootPage, el, imageBox } from '../ui/shell.js';
-import { playIntro, skipIntro } from './home-intro.js';
+import { playIntro, skipIntro } from './home-intro.js?v=20261215g';
 
 const ARROW_ICON =
   '<svg viewBox="0 0 51.25 51.25" fill="none" aria-hidden="true" focusable="false">' +
@@ -39,8 +39,8 @@ function renderHero(site) {
         'h1',
         { className: 'hero__title', 'aria-label': `Welcome to Art space of ${name}`.trim() },
         el('span', { className: 'hero__welcome', 'aria-hidden': 'true' }, 'Welcome to'),
-        el('span', { className: 'hero__art', 'aria-hidden': 'true' }, initialPair('Art space')),
-        el('span', { className: 'hero__of', 'aria-hidden': 'true' }, 'of'),
+        // Figma 4007:2620 (Dec 15): "rt space of" is one line, OF on the same baseline
+        el('span', { className: 'hero__art', 'aria-hidden': 'true' }, initialPair('Art space of')),
         nameRow
       ),
       el('a', {

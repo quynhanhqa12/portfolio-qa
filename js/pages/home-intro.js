@@ -80,7 +80,6 @@ function revealPage() {
   const lines = [
     '.hero__welcome',
     '.hero__art',
-    '.hero__of',
     '.hero__name',
   ]
     .map((sel) => document.querySelector(sel))
