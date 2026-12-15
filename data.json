@@ -46,28 +46,28 @@
     "services": [
       {
         "name": "Digital Illustration",
-        "name_vi": "Minh họa kỹ thuật số (Digital Illustration)",
+        "name_vi": "Minh họa kỹ thuật số",
         "description": "Delivering digital illustration projects with a distinct personal touch through unique color palettes and pattern play.",
         "description_vi": "Thực hiện các sản phẩm minh họa với màu sắc và họa tiết mang dấu ấn riêng.",
         "icon": "assets/illustrations/service-digital-illustration.svg"
       },
       {
         "name": "Brand Identity",
-        "name_vi": "Nhận diện thương hiệu (Brand Identity)",
+        "name_vi": "Nhận diện thương hiệu",
         "description": "Building cohesive brand identities, from logo to visual system, that capture each brand's personality and stay consistent across every touchpoint.",
         "description_vi": "Thiết kế logo và hệ thống nhận diện thể hiện cá tính riêng, giúp thương hiệu nhất quán trong mọi hình thức truyền thông.",
         "icon": "assets/illustrations/service-brand-identity.svg"
       },
       {
         "name": "Print & Creative Ads",
-        "name_vi": "Thiết kế in ấn & Quảng cáo (Print & Creative Ads)",
+        "name_vi": "Thiết kế in ấn & Quảng cáo",
         "description": "Designing print and creative ads that balance visual appeal with communication goals.",
         "description_vi": "Thiết kế ấn phẩm in ấn và quảng cáo đẹp mắt, truyền tải thông điệp hiệu quả.",
         "icon": "assets/illustrations/service-print-creative-ads.svg"
       },
       {
         "name": "Digital & Social Design",
-        "name_vi": "Thiết kế kỹ thuật số & Mạng xã hội (Digital & Social Design)",
+        "name_vi": "Thiết kế kỹ thuật số & Mạng xã hội",
         "description": "Crafting digital and social assets with clean, engaging layouts optimized for the best user experience.",
         "description_vi": "Thiết kế hình ảnh cho nền tảng số và mạng xã hội với bố cục rõ ràng, đẹp mắt và dễ tiếp cận.",
         "icon": "assets/illustrations/service-digital-social-design.svg"

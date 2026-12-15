@@ -322,6 +322,10 @@ html:lang(vi) .process__steps {
 }
 
 /* VI: the name wraps, its English part in brackets on its own smaller line */
+html:lang(vi) .service__name {
+  white-space: normal; /* long VI names wrap inside the card */
+}
+
 .service__name--split {
   display: flex;
   flex-direction: column;
