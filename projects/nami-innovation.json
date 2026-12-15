@@ -1,6 +1,6 @@
 {
  "name": "Nami Innovation Brand Identity",
- "title": "NAMI INNOVATION\nBRAND IDENTITY",
+ "title": "NAMI INNOVATION BRAND IDENTITY",
  "year": 2024,
  "company": "Nami Foundation",
  "categories": [
@@ -11,8 +11,8 @@
  "cover": "images/projects/nami-innovation/cover.webp",
  "order": 11,
  "figma": "5453:10115",
- "height": 6442,
- "titleWidth": 440.5,
+ "height": 6387,
+ "titleWidth": 582,
  "blocks": [
   {
    "img": "images/projects/nami-innovation/01.webp",
@@ -22,47 +22,58 @@
    "h": 739.6
   },
   {
-   "text": "As a crypto technology company, Nami Innovation needed an identity that captures breakthrough thinking, speed and the agility to adapt—qualities that define an industry where change happens overnight. I built the logo around a lightning bolt split by a sharp orange shard, a symbol of bold momentum and quick, decisive moves, paired with a clean lowercase wordmark. The energetic orange and deep black palette keeps the mark striking and consistent, from digital screens to stickers, signage and merchandise.",
-   "x": 656,
+   "text": "As a crypto technology company, Nami Innovation needed an identity that captures breakthrough thinking, speed and the agility to adapt—qualities that define an industry where change happens overnight.\n\nI built the logo around a lightning bolt split by a sharp orange shard, a symbol of bold momentum and quick, decisive moves, paired with a clean lowercase wordmark. The energetic orange and deep black palette keeps the mark striking and consistent, from digital screens to stickers, signage and merchandise.\n",
+   "x": 481,
    "y": 1331,
-   "w": 608,
-   "h": 68,
+   "w": 958,
+   "h": 127,
    "size": 16
   },
   {
    "img": "images/projects/nami-innovation/02.webp",
    "x": 201,
-   "y": 1668,
+   "y": 1613,
    "w": 1519,
    "h": 942.8
   },
   {
    "img": "images/projects/nami-innovation/03.webp",
    "x": 200,
-   "y": 2710.8,
+   "y": 2655.8,
    "w": 1520,
    "h": 454.7
   },
   {
    "img": "images/projects/nami-innovation/04.webp",
    "x": 201,
-   "y": 3265.5,
+   "y": 3210.5,
    "w": 1519,
    "h": 855
   },
   {
    "img": "images/projects/nami-innovation/05.webp",
    "x": 200,
-   "y": 4220.5,
+   "y": 4165.5,
    "w": 1520,
    "h": 1002.8
   },
   {
    "img": "images/projects/nami-innovation/06.webp",
    "x": 200,
-   "y": 5323.3,
+   "y": 5268.3,
    "w": 1520,
    "h": 942.8
+  },
+  {
+   "text": "Full Project here",
+   "link": "https://www.behance.net/gallery/219194129/Nami-Innovation-Brand-Identity",
+   "x": 200,
+   "y": 6242,
+   "w": 1520,
+   "h": 20,
+   "size": 16,
+   "align": "right",
+   "color": "#000000"
   }
  ]
 }

@@ -1,0 +1,81 @@
+{
+ "name": "Cat Collection NFT",
+ "title": "Cat Collection NFT",
+ "year": 2024,
+ "company": "Nami Innovation",
+ "categories": [
+  "digital-illustration",
+  "visual-design",
+  "brand-identity"
+ ],
+ "look": "illustration",
+ "cover": "images/projects/cat-collection-nft/cover.webp",
+ "order": 14,
+ "figma": "5507:5284",
+ "height": 5006.7,
+ "titleWidth": 440.5,
+ "blocks": [
+  {
+   "img": "images/projects/cat-collection-nft/01.webp",
+   "x": 200,
+   "y": 408,
+   "w": 1520,
+   "h": 600
+  },
+  {
+   "text": "Over the past year, I developed the Cat Collection, an NFT character series for Nami Innovation and its VNST coin. Just like the blockchain market—fast, volatile and unpredictable—a cat is agile, flexible and quick to adapt. These traits shaped a cast of youthful, dynamic cats designed for a young crypto audience.",
+   "x": 660,
+   "y": 1050,
+   "w": 600,
+   "h": 100,
+   "size": 16
+  },
+  {
+   "img": "images/projects/cat-collection-nft/02.webp",
+   "x": 202,
+   "y": 1305,
+   "w": 1520,
+   "h": 1012
+  },
+  {
+   "text": "The VNST logo is woven into every piece, from goggles to hoodies, strengthening brand recognition while giving each cat its own unique style, across both the bold flat version and the halftone pop-art edition.",
+   "x": 444,
+   "y": 2377,
+   "w": 1036,
+   "h": 40,
+   "size": 16
+  },
+  {
+   "img": "images/projects/cat-collection-nft/03.webp",
+   "x": 202,
+   "y": 2477,
+   "w": 1520,
+   "h": 1014
+  },
+  {
+   "img": "images/projects/cat-collection-nft/04.webp",
+   "x": 202,
+   "y": 3551,
+   "w": 1520,
+   "h": 304
+  },
+  {
+   "img": "images/projects/cat-collection-nft/05.webp",
+   "x": 202,
+   "y": 3915,
+   "w": 1520,
+   "h": 886.7
+  },
+  {
+   "text": "Full Project here",
+   "link": "https://www.behance.net/gallery/221873813/Cat-Collection-2024-NFT",
+   "x": 202,
+   "y": 4831.7,
+   "w": 1520,
+   "h": 20,
+   "size": 16,
+   "align": "right",
+   "color": "#000000"
+  }
+ ]
+}

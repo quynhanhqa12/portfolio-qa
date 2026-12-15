@@ -11,7 +11,7 @@
  "cover": "images/projects/tendoo-tet-2026/cover.webp",
  "order": 3,
  "figma": "4800:8270",
- "height": 4869,
+ "height": 4712,
  "titleWidth": 440.5,
  "blocks": [
   {
@@ -32,14 +32,14 @@
   {
    "img": "images/projects/tendoo-tet-2026/02.webp",
    "x": 170.3,
-   "y": 1340.6,
+   "y": 1263.6,
    "w": 371.1,
    "h": 720.9
   },
   {
    "text": "Default Version",
    "x": 284.3,
-   "y": 2054.8,
+   "y": 1977.8,
    "w": 143,
    "h": 24,
    "size": 19.1,
@@ -48,14 +48,14 @@
   {
    "img": "images/projects/tendoo-tet-2026/03.webp",
    "x": 585.9,
-   "y": 1369,
+   "y": 1292,
    "w": 301.1,
    "h": 651
   },
   {
    "text": "Special Version\nTet Holiday",
    "x": 664.4,
-   "y": 2055.8,
+   "y": 1978.8,
    "w": 144,
    "h": 48,
    "size": 19.1,
@@ -64,21 +64,21 @@
   {
    "img": "images/projects/tendoo-tet-2026/04.webp",
    "x": 1059,
-   "y": 1369,
+   "y": 1292,
    "w": 654,
    "h": 654
   },
   {
    "img": "images/projects/tendoo-tet-2026/06.webp",
    "x": 1167.7,
-   "y": 2405.3,
+   "y": 2288.3,
    "w": 200,
    "h": 200
   },
   {
    "text": "Default Version",
    "x": 1167.7,
-   "y": 2685.3,
+   "y": 2568.3,
    "w": 200,
    "h": 24,
    "size": 19.1,
@@ -87,14 +87,14 @@
   {
    "img": "images/projects/tendoo-tet-2026/07.webp",
    "x": 1476.7,
-   "y": 2405.3,
+   "y": 2288.3,
    "w": 200,
    "h": 200
   },
   {
    "text": "Special Version\nTet Holiday",
    "x": 1476.7,
-   "y": 2685.3,
+   "y": 2568.3,
    "w": 200,
    "h": 48,
    "size": 19.1,
@@ -103,14 +103,14 @@
   {
    "img": "images/projects/tendoo-tet-2026/05.webp",
    "x": 205.7,
-   "y": 2223.8,
+   "y": 2106.8,
    "w": 887.5,
    "h": 624.9
   },
   {
    "text": "I designed a festive theme centered around warm, cozy tones that blend Tet’s lucky red with Tendoo’s signature red. The custom app icon features delicate peach blossom motifs to make it stand out vibrantly on phone home screens",
    "x": 205.7,
-   "y": 2908.8,
+   "y": 2791.8,
    "w": 1507.3,
    "h": 39,
    "size": 16
@@ -118,14 +118,14 @@
   {
    "img": "images/projects/tendoo-tet-2026/08.webp",
    "x": 205.7,
-   "y": 3067.8,
+   "y": 2910.8,
    "w": 1507.3,
    "h": 518.7
   },
   {
    "text": "Across the mobile and desktop interfaces, subtle \"2026\" typography and fireworks create a celebratory atmosphere without cluttering the workspace. Even the navigation bar was refreshed with brighter, livelier colors and a peach blossom accent on the main button, delivering a cohesive and culturally resonant holiday experience.",
    "x": 205.7,
-   "y": 3646.4,
+   "y": 3489.4,
    "w": 1507.3,
    "h": 60,
    "size": 16
@@ -133,7 +133,7 @@
   {
    "img": "images/projects/tendoo-tet-2026/09.webp",
    "x": 205.7,
-   "y": 3741.4,
+   "y": 3584.4,
    "w": 1533,
    "h": 753.4
   }

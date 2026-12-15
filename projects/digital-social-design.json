@@ -8,48 +8,48 @@
  "cover": "images/projects/digital-social-design/cover.webp",
  "order": 8,
  "figma": "5191:16950",
- "height": 6302,
+ "height": 6217,
  "titleWidth": 440.5,
  "blocks": [
   {
    "img": "images/projects/digital-social-design/01.webp",
    "x": 200,
-   "y": 573,
+   "y": 488,
    "w": 1520,
    "h": 764.2
   },
   {
    "img": "images/projects/digital-social-design/02.webp",
    "x": 200,
-   "y": 1427.2,
+   "y": 1342.2,
    "w": 1520,
    "h": 903.6
   },
   {
    "img": "images/projects/digital-social-design/03.webp",
    "x": 200,
-   "y": 2420.8,
+   "y": 2335.8,
    "w": 1520,
    "h": 731.3
   },
   {
    "img": "images/projects/digital-social-design/04.webp",
    "x": 30,
-   "y": 3242.1,
+   "y": 3157.1,
    "w": 1860,
    "h": 1105.7
   },
   {
    "img": "images/projects/digital-social-design/05.webp",
    "x": 200,
-   "y": 4437.7,
+   "y": 4352.7,
    "w": 1520,
    "h": 753.2
   },
   {
    "img": "images/projects/digital-social-design/06.webp",
    "x": 200,
-   "y": 5281,
+   "y": 5196,
    "w": 1520,
    "h": 706
   }

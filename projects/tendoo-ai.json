@@ -11,7 +11,7 @@
  "cover": "images/projects/tendoo-ai/cover.webp",
  "order": 1,
  "figma": "2796:61883",
- "height": 4967,
+ "height": 4824.3,
  "titleWidth": 440.5,
  "blocks": [
   {
@@ -22,9 +22,9 @@
    "h": 624
   },
   {
-   "runs": ["Tendoo introduced two AI assistant packages— ",{"bold":true,"text":"AI Pro and AI Max,\n"},"designed to support shop owners.\n\nThe visual concept centers around a friendly Tendoo AI Bot mascot\nto make the technology feel approachable. "],
+   "runs": ["Tendoo introduced two AI assistant packages— ",{"bold":true,"text":"AI Pro and AI Max,\n"},"designed to support shop owners.\n\nThe visual concept centers around a friendly Tendoo AI Bot mascot\nto make the technology feel approachable. "],
    "x": 699,
-   "y": 1073,
+   "y": 1050,
    "w": 522,
    "h": 100,
    "size": 16
@@ -32,14 +32,14 @@
   {
    "img": "images/projects/tendoo-ai/02.webp",
    "x": 200,
-   "y": 1329,
+   "y": 1305,
    "w": 1520,
    "h": 635
   },
   {
    "text": "To differentiate the tiers, I utilized a warm, striking red and pink gradient palette. While the Pro tier features a clean and standard layout. To highlight this upgrade, the Tendoo AI Max version showcases a more expressive AI Bot surrounded by floating coin elements and a richer background.This visual contrast instantly positions the Max package as the premium, high-value choice, naturally guiding users toward the upgrade.",
    "x": 283.5,
-   "y": 2084,
+   "y": 2020,
    "w": 1353,
    "h": 60,
    "size": 16
@@ -47,21 +47,21 @@
   {
    "img": "images/projects/tendoo-ai/03.webp",
    "x": 269,
-   "y": 2264,
+   "y": 2160,
    "w": 1388,
    "h": 624.5
   },
   {
    "img": "images/projects/tendoo-ai/04.webp",
    "x": 200,
-   "y": 2973.3,
+   "y": 2829.3,
    "w": 1520,
    "h": 820
   },
   {
    "img": "images/projects/tendoo-ai/05.webp",
    "x": 200,
-   "y": 3872,
+   "y": 3729.3,
    "w": 1520,
    "h": 855
   }

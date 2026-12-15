@@ -11,7 +11,7 @@
  "cover": "images/projects/habitify/cover.webp",
  "order": 12,
  "figma": "5454:10355",
- "height": 8109,
+ "height": 7954.4,
  "titleWidth": 440.5,
  "blocks": [
   {
@@ -22,61 +22,72 @@
    "h": 760
   },
   {
-   "text": "Habitify is a habit-tracking app by Unstatic, built around the promise \"Build Better Habits, Build a Better Life.\" I designed a logo that pairs the letter \"h\" with an exclamation mark, celebrating the pride of every goal reached. Blue anchors the identity: it conveys trust and youthful energy while giving the brand a modern, tech-forward feel. This approachable palette helps Habitify connect naturally with its young audience—people eager to track their routines and bring more structure to everyday life—from the app icon to the store listing.",
-   "x": 656,
+   "text": "Habitify is a habit-tracking app by Unstatic, built around the promise \"Build Better Habits, Build a Better Life.\" I designed a logo that pairs the letter \"h\" with an exclamation mark, celebrating the pride of every goal reached.\n\nBlue anchors the identity: it conveys trust and youthful energy while giving the brand a modern, tech-forward feel. This approachable palette helps Habitify connect naturally with its young audience—people eager to track their routines and bring more structure to everyday life—from the app icon to the store listing.\n",
+   "x": 475,
    "y": 1331,
-   "w": 608,
-   "h": 68,
+   "w": 971,
+   "h": 127,
    "size": 16
   },
   {
    "img": "images/projects/habitify/02.webp",
    "x": 200,
-   "y": 1668,
+   "y": 1613,
    "w": 1520,
    "h": 844.2
   },
   {
    "img": "images/projects/habitify/03.webp",
    "x": 200,
-   "y": 2612.2,
+   "y": 2557.2,
    "w": 1520,
    "h": 640.4
   },
   {
    "img": "images/projects/habitify/04.webp",
    "x": 200,
-   "y": 3352.6,
+   "y": 3297.6,
    "w": 1520,
    "h": 760
   },
   {
    "img": "images/projects/habitify/05.webp",
    "x": 200,
-   "y": 4212.6,
+   "y": 4058,
    "w": 1520,
    "h": 943.3
   },
   {
    "img": "images/projects/habitify/06.webp",
    "x": 200,
-   "y": 5185.9,
+   "y": 5031.3,
    "w": 1520,
    "h": 760
   },
   {
    "img": "images/projects/habitify/07.webp",
    "x": 200,
-   "y": 5975.9,
+   "y": 5821.3,
    "w": 1520,
    "h": 989.7
   },
   {
    "img": "images/projects/habitify/08.webp",
    "x": 195.1,
-   "y": 6995.6,
+   "y": 6841,
    "w": 1524.9,
    "h": 747.5
+  },
+  {
+   "text": "Full Project here",
+   "link": "https://www.behance.net/gallery/226982731/Habitify-Logo-Design",
+   "x": 200,
+   "y": 7618.5,
+   "w": 1520,
+   "h": 20,
+   "size": 16,
+   "align": "right",
+   "color": "#000000"
   }
  ]
 }

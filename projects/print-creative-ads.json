@@ -8,34 +8,34 @@
  "cover": "images/projects/print-creative-ads/cover.webp",
  "order": 9,
  "figma": "5191:21922",
- "height": 3977,
+ "height": 3892,
  "titleWidth": 440.5,
  "blocks": [
   {
    "img": "images/projects/print-creative-ads/01.webp",
    "x": 200,
-   "y": 573,
+   "y": 488,
    "w": 1520,
    "h": 365.8
   },
   {
    "img": "images/projects/print-creative-ads/02.webp",
    "x": 200,
-   "y": 1028.8,
+   "y": 943.8,
    "w": 1520,
    "h": 764.2
   },
   {
    "img": "images/projects/print-creative-ads/03.webp",
    "x": 200,
-   "y": 1883,
+   "y": 1798,
    "w": 1520,
    "h": 903.6
   },
   {
    "img": "images/projects/print-creative-ads/04.webp",
    "x": 200,
-   "y": 2876.5,
+   "y": 2791.5,
    "w": 1520,
    "h": 844.4
   }

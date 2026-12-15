@@ -147,6 +147,28 @@
   text-align: justify;
 }
 
+.pband__text--right {
+  text-align: right;
+}
+
+/* "Full Project here" (Figma: Regular 16, black, underlined, right-aligned to x=1720):
+   bold and orange on hover, as the menu and the social links */
+.pband__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--t-hover) var(--ease-soft);
+}
+
+.pband__link .swap {
+  justify-items: end; /* the bold copy is wider: keep the right edge where it is */
+}
+
+.pband__link:hover,
+.pband__link:focus-visible {
+  color: var(--color-accent);
+}
+
 .pblock__mono {
   font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 1em;
@@ -388,6 +410,10 @@
   .pflow__text {
     white-space: normal; /* Figma's line breaks are for the wide layout */
     text-align: left;
+  }
+
+  .pband__text--right {
+    text-align: right; /* "Full Project here" stays on the right */
   }
 
   .more-work__row {

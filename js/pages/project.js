@@ -1,4 +1,4 @@
-import { bootPage, el } from '../ui/shell.js';
+import { bootPage, el, swapText } from '../ui/shell.js';
 import { renderCard, renderArrows } from '../ui/cards.js';
 import { findProject, getCategory, formatMeta, resolveImage, parseEmphasis } from '../core/model.js';
 import { blockKind, groupBands } from '../core/layout.js';
@@ -64,6 +64,7 @@ function textContent(block) {
 
 function textStyle(block) {
   const style = [`font-size:${block.size || 16}px`];
+  if (block.font) style.push(`font-family:"${block.font}", var(--font-body)`); // e.g. "Inter" (Figma Tendoo Mascot key details)
   if (block.color) style.push(`color:${block.color}`);
   if (block.weight) style.push(`font-weight:${block.weight}`);
   return style.join(';');
@@ -111,8 +112,12 @@ function renderBand(band, title, counter) {
   }
   band.texts.forEach((block) => {
     const at = vars({ x: block.x, y: block.y - band.top, w: block.w });
-    const align = block.align === 'left' ? 'left' : 'justify';
-    children.push(el('p', { className: `pband__text pband__text--${align}`, style: `${at};${textStyle(block)}` }, textContent(block)));
+    const align = block.align === 'left' || block.align === 'right' ? block.align : 'justify';
+    // "link": a line that opens a page (Figma "Full Project here", Behance), bold and orange on hover
+    const body = block.link
+      ? el('a', { className: 'pband__link swap-host', href: block.link, target: '_blank', rel: 'noopener' }, swapText(block.text || '', 'bold'))
+      : textContent(block);
+    children.push(el('p', { className: `pband__text pband__text--${align}`, style: `${at};${textStyle(block)}` }, body));
   });
   return el('section', { className: 'pband', style: vars({ top: band.top - HEADER_H, h: band.bottom - band.top }) }, children);
 }

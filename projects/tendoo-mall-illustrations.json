@@ -11,7 +11,7 @@
  "cover": "images/projects/tendoo-mall-illustrations/cover.webp",
  "order": 7,
  "figma": "5225:35875",
- "height": 3312,
+ "height": 3198,
  "titleWidth": 440.5,
  "blocks": [
   {
@@ -32,14 +32,14 @@
   {
    "img": "images/projects/tendoo-mall-illustrations/02.webp",
    "x": 186,
-   "y": 1376,
+   "y": 1262,
    "w": 1551.3,
    "h": 212
   },
   {
    "text": "I designed friendly, easily recognizable visuals for each category—featuring refreshing drinks, a medical kit, and a delicious bowl of noodles—to make navigation instant and intuitive. While developed from Tendoo's core brand palette, the colors were expanded into soft yet prominent gradients (warm yellow, pastel pink, and fresh cyan). This lively, approachable color system perfectly fits an e-commerce vibe, keeping the interface clean while naturally drawing user attention.",
    "x": 316.5,
-   "y": 1687,
+   "y": 1573,
    "w": 1287,
    "h": 59,
    "size": 16
@@ -47,7 +47,7 @@
   {
    "img": "images/projects/tendoo-mall-illustrations/03.webp",
    "x": 200,
-   "y": 1866,
+   "y": 1752,
    "w": 1520,
    "h": 1173
   }
