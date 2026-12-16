@@ -404,7 +404,7 @@
   .home__comp .home__art {
     grid-column: 1 / -1;
     justify-self: center;
-    width: min(70%, calc(30cqh * var(--cqk)));
+    width: min(75%, calc(36cqh * var(--cqk))); /* the eye stays 20px clear of the screen edge */
     transform: translateX(3.8%); /* the girl (17.6% + 57.2% / 2 = 46.2% across) on the centre line */
   }
 }
