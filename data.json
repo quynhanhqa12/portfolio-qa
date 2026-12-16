@@ -93,7 +93,7 @@
     {
       "id": "digital-illustration",
       "name": "Digital Illustration",
-      "name_vi": "Minh họa số"
+      "name_vi": "Vẽ minh họa số"
     },
     {
       "id": "brand-identity",
@@ -103,17 +103,17 @@
     {
       "id": "print-creative-ads",
       "name": "Print & Creative Ads",
-      "name_vi": "Ấn phẩm & Quảng cáo"
+      "name_vi": "In ấn và quảng cáo"
     },
     {
       "id": "digital-social-design",
       "name": "Digital & Social Design",
-      "name_vi": "Thiết kế số & Mạng xã hội"
+      "name_vi": "Thiết kế truyền thông"
     },
     {
       "id": "visual-design",
       "name": "Visual Design",
-      "name_vi": "Thiết kế hình ảnh",
+      "name_vi": "Thiết kế thị giác",
       "filter": false
     }
   ]

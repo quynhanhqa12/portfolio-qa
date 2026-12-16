@@ -143,11 +143,12 @@ function renderContentItem(item, title, counter) {
 /* ---------- shared: heading, next project ---------- */
 
 function renderHead(project, categories) {
-  // the small tags stay in English on both sites (Quỳnh Anh's note, Dec 15)
+  // the small tags in the page language (Quỳnh Anh, Dec 16; English on both sites since Dec 15 before);
+  // a "\n" in a Vietnamese name breaks the tag over two lines on wide screens
   const names = (project.categories || [])
     .map((id) => {
       const cat = getCategory({ categories }, id);
-      return cat ? cat.name_en || cat.name : null;
+      return cat ? cat.name : null;
     })
     .filter(Boolean);
   const meta = formatMeta(project);

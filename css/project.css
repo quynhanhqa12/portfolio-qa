@@ -78,7 +78,8 @@
   font-weight: var(--fw-regular);
   line-height: var(--lh);
   color: var(--color-accent);
-  white-space: nowrap;
+  white-space: pre; /* one line, or the two lines a "\n" in the name asks for (VI, Dec 16) */
+  text-align: right;
 }
 
 /* ---------- bands ---------- */
