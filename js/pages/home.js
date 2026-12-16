@@ -119,8 +119,8 @@ const PHONE = window.matchMedia(
 async function stackPages(data, root) {
   const [{ renderWorks }, { mountAbout }, { glideLinks }] = await Promise.all([
     import('./works.js?v=20261216g'),
-    import('./about.js?v=20261216h'),
-    import('../ui/glide.js'),
+    import('./about.js?v=20261216j'),
+    import('../ui/glide.js?v=20261216b'),
   ]);
   document.body.classList.add('is-stack');
   const header = document.getElementById('site-header');

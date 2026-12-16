@@ -9,6 +9,16 @@
 
 const DURATION_MS = 800;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2); // ease-in-out cubic
+const PHONE = matchMedia('(max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none)');
+
+/** Phones: after landing, keep `target` in place for a moment while late pictures load above. */
+let settleRun = 0;
+function settle(target, n, run = ++settleRun) {
+  if (run !== settleRun) return; // the visitor scrolled: the page is theirs
+  const to = scrollTopFor(target);
+  if (Math.abs(to - window.scrollY) >= 1) window.scrollTo({ top: to, behavior: 'instant' });
+  if (n < 8) setTimeout(() => settle(target, n + 1, run), 120);
+}
 
 /** Scroll units per getBoundingClientRect unit (1 in Chrome, the zoom factor in Safari). */
 function rectToScroll() {
@@ -21,7 +31,11 @@ function rectToScroll() {
 export function scrollTopFor(target) {
   const k = rectToScroll();
   const header = document.getElementById('site-header');
-  const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+  let headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+  // phones: a section's own scroll-margin-top wins (Contact tucks its top padding under the
+  // header, so the title sits right below it and nothing of About shows; Dec 16)
+  const margin = PHONE.matches ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0;
+  if (margin > 0) headerBottom = margin;
   const offset = (target.getBoundingClientRect().top - Math.max(0, headerBottom)) * k;
   const max = document.documentElement.scrollHeight - window.innerHeight;
   return Math.min(max, Math.max(0, window.scrollY + offset));
@@ -38,17 +52,27 @@ export function glideTo(target, { instant = false } = {}) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (instant || reduced || Math.abs(to - from) < 2) {
     window.scrollTo({ top: to, behavior: 'instant' });
+    if (PHONE.matches) settle(target, 0);
     return;
   }
   const start = performance.now();
+  // phones: pictures above load while the page glides and push the target down, so the aim is
+  // measured again every frame and the glide lands on it (Quỳnh Anh's note, Dec 16). Computer unchanged.
+  const track = PHONE.matches;
+  let aim = to;
   const step = (now) => {
     const t = Math.min(1, (now - start) / DURATION_MS);
-    window.scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' });
+    if (track) aim = scrollTopFor(target);
+    window.scrollTo({ top: from + (aim - from) * ease(t), behavior: 'instant' });
     if (t < 1) frame = requestAnimationFrame(step);
+    else if (track) settle(target, 0);
   };
   frame = requestAnimationFrame(step);
   // a wheel / touch from the visitor takes over at once
-  const stop = () => cancelAnimationFrame(frame);
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    settleRun++;
+  };
   window.addEventListener('wheel', stop, { once: true, passive: true });
   window.addEventListener('touchstart', stop, { once: true, passive: true });
 }

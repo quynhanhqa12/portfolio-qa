@@ -3,7 +3,7 @@ import { worksUrl } from '../core/url.js';
 import { t } from '../core/i18n.js?v=20261215m';
 import { parseEmphasis } from '../core/model.js';
 import { renderContactSection } from './contact-section.js?v=20261216c'; // version: browsers fetch the new file
-import { glideLinks, glideTo } from '../ui/glide.js';
+import { glideLinks, glideTo } from '../ui/glide.js?v=20261216b';
 
 const ILLUSTRATIONS = 'assets/illustrations/';
 const PROCESS_TITLE = t('processTitle');
