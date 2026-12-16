@@ -1,7 +1,7 @@
 import { bootPage, el, imageBox, swapText } from '../ui/shell.js?v=20261215m';
 import { worksUrl } from '../core/url.js';
 import { t } from '../core/i18n.js?v=20261215m';
-import { parseEmphasis } from '../core/model.js';
+import { parseEmphasis, resolveImage } from '../core/model.js';
 import { renderContactSection } from './contact-section.js?v=20261216c'; // version: browsers fetch the new file
 import { glideLinks, glideTo } from '../ui/glide.js?v=20261216b';
 
@@ -97,6 +97,28 @@ function glueName(text) {
   return out.replace(/ (&|và|and) /g, ' $1 ');
 }
 
+// Phones: a "Download Resume" pill under the bio, drawn like the Contact social buttons, its arrow
+// pointing down (Quỳnh Anh's note, Dec 16). Same file as the header's Resume link. Computer: none.
+const DOWN_ARROW =
+  '<svg width="10" height="11" viewBox="0 0 10 11" fill="none" aria-hidden="true" focusable="false">' +
+  '<path d="M5 0.5V10M5 10L1 6M5 10L9 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '</svg>';
+function renderResumeButton(site) {
+  if (!PHONE_CARDS.matches) return null;
+  const href = resolveImage(site?.resume);
+  if (!href) return null;
+  const link = el(
+    'a',
+    /^https?:/i.test(href)
+      ? { className: 'about__resume', href, target: '_blank', rel: 'noopener' }
+      : { className: 'about__resume', href, download: true },
+    el('span', null, document.documentElement.lang === 'vi' ? 'Tải Resume' : 'Download Resume'),
+    el('span', { className: 'about__resume-arrow', html: DOWN_ARROW })
+  );
+  link.addEventListener('touchstart', () => {}, { passive: true }); // iOS: :active, the orange tap state
+  return el('div', { className: 'about__resumewrap' }, link);
+}
+
 /** A name like "Nhận diện thương hiệu (Brand Identity)" puts the English part in brackets on its own, smaller line. */
 function renderServiceName(name) {
   const m = String(name || '').match(/^(.*?)\s*(\([^()]+\))$/);
@@ -173,6 +195,7 @@ function render(data, root, embedded = false) {
         { className: 'about__stage' },
         renderTitle(),
         renderBio(about.bio),
+        renderResumeButton(site),
         imageBox(about.photo, site.name ? `${t('photoOf')} ${site.name}` : '', { className: 'about__photo' }),
         el('a', {
           className: 'about__down',

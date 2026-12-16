@@ -793,3 +793,37 @@ html:lang(vi) .service__name {
     hyphens: manual;
   }
 }
+
+/* phones: "Download Resume" under the bio, an outlined pill like the Contact social buttons, its
+   arrow pointing down; orange only while the finger is on it (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .about__resumewrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .about__resume {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 24px;
+    border: 1px solid var(--color-text);
+    border-radius: 999px;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .about__resume-arrow {
+    display: inline-flex;
+  }
+
+  .about__resume:active {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}
