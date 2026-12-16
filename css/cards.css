@@ -165,7 +165,7 @@
   font-size: 20px; /* Quỳnh Anh's note: project name 20 */
   font-weight: var(--fw-bold);
   line-height: 1.25;
-  text-transform: uppercase;
+  text-transform: none; /* as typed, no all-caps (Quỳnh Anh, Dec 16) */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
