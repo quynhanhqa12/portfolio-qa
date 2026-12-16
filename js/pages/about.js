@@ -2,7 +2,7 @@ import { bootPage, el, imageBox, swapText } from '../ui/shell.js?v=20261215m';
 import { worksUrl } from '../core/url.js';
 import { t } from '../core/i18n.js?v=20261215m';
 import { parseEmphasis } from '../core/model.js';
-import { renderContactSection } from './contact-section.js?v=20261215m'; // version: browsers fetch the new file
+import { renderContactSection } from './contact-section.js?v=20261216a'; // version: browsers fetch the new file
 import { glideLinks, glideTo } from '../ui/glide.js';
 
 const ILLUSTRATIONS = 'assets/illustrations/';
@@ -65,9 +65,12 @@ function renderBio(bio) {
   return el(
     'div',
     { className: 'about__bio' },
-    paragraphs.map((text) =>
-      el('p', null, parseEmphasis(text).map((run) => (run.bold ? el('strong', null, run.text) : run.text)))
-    )
+    paragraphs.map((text, i) => [
+      el('p', null, parseEmphasis(text).map((run) => (run.bold ? el('strong', null, run.text) : run.text))),
+      // phones: three illustrations under the first paragraph, three under the second (Quỳnh Anh,
+      // Dec 16); elsewhere they stay around the bio (.about__art)
+      i < 2 ? el('div', { className: 'about__artrow', 'aria-hidden': 'true' }, ART.slice(i * 3, i * 3 + 3).map(deco)) : null,
+    ])
   );
 }
 

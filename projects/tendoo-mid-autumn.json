@@ -119,6 +119,7 @@
   },
   {
    "img": "images/projects/tendoo-mid-autumn/07.webp",
+   "stack": ["images/projects/tendoo-mid-autumn/07-2.webp", "images/projects/tendoo-mid-autumn/07-1.webp"],
    "x": 200,
    "y": 2999.8,
    "w": 1524,

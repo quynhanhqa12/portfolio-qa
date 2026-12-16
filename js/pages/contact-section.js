@@ -112,7 +112,13 @@ function renderTitle() {
 }
 
 function renderStage(site) {
-  const lead = el('span', { className: 'contact__lead' }, t('contactLead'));
+  // "… today. Drop me a line.": on phones the second sentence starts a new line (Dec 16)
+  const [first, ...rest] = t('contactLead').split(/(?<=\.)\s+/);
+  const lead = el(
+    'span',
+    { className: 'contact__lead' },
+    rest.length ? [`${first} `, el('br', { className: 'contact__br' }), rest.join(' ')] : first
+  );
   const email = site.email
     ? el('span', { className: 'contact__email' }, el('span', { className: 'contact__address' }, site.email, copyMark()))
     : null;

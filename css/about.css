@@ -52,6 +52,11 @@
   font-weight: var(--fw-bold);
 }
 
+/* the illustrations between the paragraphs: phones only (below) */
+.about__artrow {
+  display: none;
+}
+
 .about__photo {
   width: max(480px, calc(677 * var(--u)));
   aspect-ratio: 677 / 380; /* Figma 5501:4114 (Dec 15) */
@@ -555,10 +560,105 @@ html:lang(vi) .service__name {
 
   .about__bio {
     text-align: left;
+    font-size: 14px; /* as the Works intro: Regular, black (bold stays bold; Dec 16) */
+    font-weight: var(--fw-regular);
+    color: var(--color-text);
+    line-height: 1.5;
   }
 
   .about__art .deco {
     width: min(88px, calc((100% - 2 * 16px) / 3)); /* three per row */
+  }
+
+  /* the photo first, right under "About"; the bio and the rest follow (Dec 16) */
+  .about__title {
+    order: -2;
+  }
+
+  .about__photo {
+    order: -1;
+    margin-top: 24px;
+  }
+
+  .about__bio {
+    margin-top: 24px;
+  }
+
+  /* the six illustrations: three under the first paragraph, three under the second (Dec 16) */
+  .about__art {
+    display: none;
+  }
+
+  .about__artrow {
+    display: flex;
+    justify-content: space-evenly;
+    margin-block: 8px; /* close to the text (Dec 16) */
+  }
+
+  .about__artrow .deco {
+    display: grid;
+    width: 92px;
+    aspect-ratio: 1;
+    place-items: center;
+  }
+
+  .service__text {
+    font-size: 14px;
+    font-weight: var(--fw-regular);
+    color: var(--color-text);
+  }
+
+  /* the five steps 1 to 5, top to bottom, no sideways scrolling (Dec 16) */
+  .process__steps {
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+    padding-right: 0;
+    overflow: visible;
+    font-size: 14px;
+    mask-image: none;
+  }
+
+  html:lang(vi) .process__steps {
+    font-size: 14px;
+  }
+
+  .process__step {
+    gap: 14px;
+    white-space: normal;
+  }
+
+  .process__num {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* slim cards: the drawing on the left, the title on its right, the text under both (Dec 16) */
+  .service {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 16px;
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .service__icon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .service__body {
+    display: contents;
+  }
+
+  .service__name {
+    font-size: 17px;
+    white-space: normal;
+  }
+
+  .service__text {
+    grid-column: 1 / -1;
   }
 
   .about__art {

@@ -481,6 +481,10 @@
     white-space: pre-line;
   }
 
+  .pm__cap::first-letter {
+    text-transform: uppercase; /* a caption cut from a sentence (Vinpearl Safari) */
+  }
+
   /* a row with captions ("Default Version") and the pictures under it: a little more air,
      so the captions do not sit on the next pictures (Dec 16) */
   .pm > :has(.pm__cap) + * {
@@ -531,6 +535,16 @@
 
   .pm > .pm__text--para {
     color: var(--color-text) !important;
+  }
+
+  /* Vinpearl Safari's short notes read better as even blocks ("phoneJustify", Dec 16) */
+  .project--justify .pm .pm__text--para {
+    text-align: justify;
+  }
+
+  /* no hover on phones: "Full Project here" is orange from the start (Dec 16) */
+  .pm .pband__link {
+    color: var(--color-accent);
   }
 
   .pm__panel .pm__text--para {

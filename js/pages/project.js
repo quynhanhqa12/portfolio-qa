@@ -183,16 +183,20 @@ function renderPhone(band, title) {
       for (let p = parent.get(b); p; p = parent.get(p)) if (p === c) return true;
       return false;
     });
-  const top = blocks.filter((b) => !parent.get(b)).sort((a, b) => a.y - b.y || a.x - b.x);
+  // "py": where a block comes in the phone column, when its Figma y would misplace it (a caption
+  // written beside the picture it belongs to)
+  const at = (b) => (typeof b.py === 'number' ? b.py : b.y);
+  const top = blocks.filter((b) => !parent.get(b)).sort((a, b) => at(a) - at(b) || a.x - b.x);
 
   // captions ("Default Version") go under the picture right above them
   const captions = new Map();
   const used = new Set();
   for (const label of top) {
-    if (isFrame(label) || isPara(label)) continue;
+    // ("phoneCaption": a longer text that is the caption of the picture above it on phones)
+    if (isFrame(label) || (isPara(label) && !label.phoneCaption)) continue;
     const mid = label.x + label.w / 2;
     const above = top
-      .filter((p) => p.img && p.y + p.h <= label.y + 12 && p.x - 20 <= mid && mid <= p.x + p.w + 20)
+      .filter((p) => p.img && p.y + p.h <= at(label) + 12 && p.x - 20 <= mid && mid <= p.x + p.w + 20)
       .sort((a, b) => b.y + b.h - (a.y + a.h))[0];
     if (above) {
       captions.set(above, [...(captions.get(above) || []), label]);
@@ -210,6 +214,11 @@ function renderPhone(band, title) {
     }
     const inner = under(b);
     if (b.box && !inner.length) continue; // a plain colour panel: nothing to show on its own
+    if (b.img && !inner.length && Array.isArray(b.stack) && b.stack.length) {
+      // "stack": pictures shown side by side in one image, one per row on phones (Mid-Autumn, Dec 16)
+      b.stack.forEach((src, i) => units.push({ node: picture(src, i ? '' : alt(), 'pm__img'), full: true }));
+      continue;
+    }
     if (b.img && !inner.length && Array.isArray(b.split) && b.split.length === 3) {
       // the row of three cut apart: the big one first, the two squares side by side
       units.push({ node: picture(b.split[0], alt(), 'pm__img'), full: true });
@@ -384,7 +393,7 @@ function render(data, root) {
   const article = exact
     ? el(
         'article',
-        { className: 'project', style: vars({ ph: (project.height || 0) - HEADER_H }) },
+        { className: `project${project.phoneJustify ? ' project--justify' : ''}`, style: vars({ ph: (project.height || 0) - HEADER_H }) },
         renderWorksTitle(),
         renderHead(project, data.categories || []),
         groupBands(project.blocks).map((band) => renderBand(band, project.project, counter))

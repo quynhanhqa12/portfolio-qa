@@ -333,7 +333,12 @@
   }
 
   .contact__box {
-    padding: 32px 16px;
+    gap: 8px; /* closer together (Dec 16) */
+    padding: 22px 16px;
+  }
+
+  .contact__lead {
+    line-height: 1.4;
   }
 
   .contact__email {
@@ -359,11 +364,115 @@
   .contact__footer {
     padding-bottom: 32px;
   }
+
+  /* "Drop me a line." on a line of its own (Dec 16) */
+  br.contact__br { /* br.: wins over the base rule further down */
+    display: inline;
+  }
+
+  /* one girl only: the thinking girl, the envelope and the arrow towards the box (Dec 16) */
+  .contact__art .deco--point-girl,
+  .contact__art .deco--bubble {
+    display: none;
+  }
+
+  .contact__art {
+    gap: 20px;
+    margin-top: 20px; /* closer to the phone line (Dec 16) */
+  }
+
+  .contact__art .deco {
+    width: calc(var(--s) * 0.55px);
+  }
+
+  /* envelope on the left, the girl in the middle, the arrow on the right (Dec 16) */
+  .contact__art .deco--envelope {
+    order: 1;
+  }
+
+  .contact__art .deco--think-girl {
+    order: 2;
+  }
+
+  .contact__art .deco--click {
+    order: 3;
+  }
+
+  /* both copy icons bigger, one size (Dec 16) */
+  .contact .copy-mark {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* the address and its icon centred together, inside the box */
+  .contact .contact__email .copy-mark {
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: 0 3px;
+    margin-left: 8px;
+  }
+
+  /* tighter around the drawings: 20px above, 20px to the links, 32px to the footer (Dec 16) */
+  .contact__main {
+    padding-bottom: 44px;
+  }
+
+  .contact__links {
+    margin-bottom: 32px;
+  }
+
+  /* the three social links: one row of outlined pills, 14px, 44px tall for a thumb; the small
+     arrow says the link opens another site (Dec 16) */
+  .contact__links {
+    padding-inline: var(--gutter);
+  }
+
+  ul.contact__social {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 360px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .contact__social li,
+  .contact__social .social {
+    display: flex;
+    grid-column: auto;
+  }
+
+  .contact__social .social {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--color-text);
+    border-radius: 999px;
+  }
+
+  .contact__social .social__name {
+    min-width: 0;
+  }
+
+  .contact__social .social:active {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
 }
 
 /* ---------- copy email / phone (Quỳnh Anh's note, Dec 15) ----------
    The whole email box copies the address (to paste into Gmail or Zalo); a copy icon follows the
    address and the phone number. A click turns the icon into a tick and shows "Copied!" above it. */
+/* the line break in the email box lead: phones only (above) */
+.contact__br {
+  display: none;
+}
+
 button.contact__box {
   width: 100%;
   background: none;

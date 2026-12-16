@@ -1,4 +1,5 @@
 {
+ "phoneJustify": true,
  "name": "Vinpearl Safari Mascot Design",
  "name_vi": "Linh vật Vinpearl Safari",
  "title": "Vinpearl Safari\nMascot Design",
@@ -76,6 +77,8 @@
   {
    "text": "the bright yellow and deep green from the Vinpearl Safari logo. ",
    "text_vi": "sắc vàng tươi và xanh lá từ logo Safari.",
+   "py": 2520,
+   "phoneCaption": true,
    "x": 1281,
    "y": 2226.2,
    "w": 377,
