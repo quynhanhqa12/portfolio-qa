@@ -10,7 +10,7 @@
  "cover": "images/projects/print-creative-ads/cover.webp",
  "order": 9,
  "figma": "5191:21922",
- "height": 3892,
+ "height": 5981,
  "titleWidth": 440.5,
  "blocks": [
   {
@@ -28,18 +28,32 @@
    "h": 764.2
   },
   {
-   "img": "images/projects/print-creative-ads/03.webp",
+   "img": "images/projects/print-creative-ads/14.webp",
    "x": 200,
    "y": 1798,
+   "w": 1520,
+   "h": 1317.4
+  },
+  {
+   "img": "images/projects/print-creative-ads/03.webp",
+   "x": 200,
+   "y": 3205.4,
    "w": 1520,
    "h": 903.6
   },
   {
    "img": "images/projects/print-creative-ads/04.webp",
    "x": 200,
-   "y": 2791.5,
+   "y": 4199,
    "w": 1520,
    "h": 844.4
+  },
+  {
+   "img": "images/projects/print-creative-ads/15.webp",
+   "x": 200,
+   "y": 5133.4,
+   "w": 1520,
+   "h": 387.9
   }
  ]
 }
