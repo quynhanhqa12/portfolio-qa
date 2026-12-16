@@ -393,3 +393,18 @@
     animation: none;
   }
 }
+
+/* phones: no portrait photo on the home screen, the drawings (girl, cube, eye) alone, centred
+   (Quỳnh Anh's note, Dec 16). Computer unchanged. */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .home__portrait {
+    display: none;
+  }
+
+  .home__comp .home__art {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(70%, calc(30cqh * var(--cqk)));
+    transform: translateX(3.8%); /* the girl (17.6% + 57.2% / 2 = 46.2% across) on the centre line */
+  }
+}
