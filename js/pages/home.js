@@ -106,7 +106,48 @@ function render(data, root) {
     )
   );
   playIntro();
+  if (PHONE) stackPages(data, root);
+}
+
+// Phones (Quỳnh Anh's note, Dec 16): Home, then Works, About and Contact under it, one page to
+// scroll to the end. Computers keep the one-screen Home, Works and About pages as they were.
+// The query is the phone query of works.css / about.css; index.html loads their CSS with it.
+const PHONE = window.matchMedia(
+  '(max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none)'
+).matches;
+
+async function stackPages(data, root) {
+  const [{ renderWorks }, { mountAbout }, { glideLinks }] = await Promise.all([
+    import('./works.js?v=20261216d'),
+    import('./about.js?v=20261216e'),
+    import('../ui/glide.js'),
+  ]);
+  document.body.classList.add('is-stack');
+  const header = document.getElementById('site-header');
+  const setHeader = () => document.documentElement.style.setProperty('--stack-hdr', `${header?.offsetHeight || 0}px`);
+  setHeader();
+  window.addEventListener('resize', setHeader);
+
+  const worksRoot = el('div');
+  const about = el('section', { className: 'stack__about', id: 'about' });
+  root.append(el('section', { className: 'page-works stack__works', id: 'works' }, worksRoot), about);
+  renderWorks(data, worksRoot, { embedded: true });
+  mountAbout(data, about, { embedded: true });
+
+  // the arrow under the name and the menu go down this page instead of to the other pages
+  root.querySelector('.hero__go')?.setAttribute('href', '#works');
+  const targets = { 'works.html': '#works', 'about.html': '#about', 'about.html#contact': '#contact' };
+  header?.querySelectorAll('.site-header__nav a').forEach((link) => {
+    const to = targets[link.getAttribute('href')];
+    if (!to) return;
+    link.setAttribute('href', to);
+    link.addEventListener('click', () => {
+      header.classList.remove('is-menu-open');
+      header.querySelector('.site-header__toggle')?.setAttribute('aria-expanded', 'false');
+    });
+  });
+  glideLinks('a[href^="#"]');
 }
 
 // the intro overlay must never outlive a failed boot (fatal panel instead of a page)
-bootPage('home', render).finally(skipIntro);
+bootPage('home', render, { projects: PHONE }).finally(skipIntro);

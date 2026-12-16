@@ -44,7 +44,7 @@
   text-align: justify;
 }
 
-.about__bio p + p {
+.about__bio p:not(:first-child) { /* not "p + p": the phone-only icon rows sit between them */
   margin-top: 1lh; /* Figma separates paragraphs with an empty line */
 }
 
@@ -595,6 +595,10 @@ html:lang(vi) .service__name {
     margin-block: 8px; /* close to the text (Dec 16) */
   }
 
+  .about__bio .about__artrow + p {
+    margin-top: 0; /* the icon row is the gap */
+  }
+
   .about__artrow .deco {
     display: grid;
     width: 92px;
@@ -687,5 +691,64 @@ html:lang(vi) .service__name {
 
   .about__ticker {
     font-size: 16px;
+  }
+
+  /* ---- less empty space between the parts (Quỳnh Anh's note, Dec 16) ---- */
+  .about__artrow {
+    margin-block: -6px; /* the drawings have air of their own */
+  }
+
+  .about__artrow .deco {
+    width: 84px;
+  }
+
+  .about__down {
+    margin-top: 16px;
+  }
+
+  .about__more {
+    margin-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .about__services {
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .about__col {
+    gap: 16px;
+  }
+
+  .about__col + .about__mid + .about__col {
+    margin-top: 0; /* 16px between the two columns, as between cards */
+  }
+
+  .service {
+    gap: 8px 14px;
+    padding: 14px 20px 18px;
+  }
+
+  .service__icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .service .service__name {
+    font-size: 16px;
+  }
+
+  .about__mid {
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .about__hi {
+    width: 150px;
+    height: auto;
+  }
+
+  .about__ticker {
+    margin-top: 32px;
   }
 }

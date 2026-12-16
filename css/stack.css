@@ -1,0 +1,34 @@
+/* Phones only (index.html loads this file with the phone media query): Home, then Works, About
+   and Contact as one page that scrolls to the end (Quỳnh Anh's note, Dec 16). home.js adds
+   .is-stack and the sections; --stack-hdr is the header's height. */
+.page-home.is-stack {
+  display: block;
+  height: auto;
+}
+
+.page-home.is-stack #app {
+  flex: none;
+}
+
+/* Home keeps its first screen under the header */
+.page-home.is-stack .home {
+  height: calc(100 * var(--vh) - var(--stack-hdr, 75px));
+}
+
+.stack__works {
+  margin-top: 24px;
+}
+
+/* Home on phones: no Resume icon, only EN / VI in the header's right corner (Dec 16) */
+.page-home .site-header .resume {
+  display: none;
+}
+
+/* the Works email button: Contact, with the same address, follows on this page */
+.stack__works .works__contact {
+  display: none;
+}
+
+.stack__works .works {
+  padding-bottom: 24px;
+}

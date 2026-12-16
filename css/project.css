@@ -537,8 +537,8 @@
     color: var(--color-text) !important;
   }
 
-  /* Vinpearl Safari's short notes read better as even blocks ("phoneJustify", Dec 16) */
-  .project--justify .pm .pm__text--para {
+  /* body text in even blocks, both edges straight, on every project (Dec 16) */
+  .pm .pm__text--para {
     text-align: justify;
   }
 

@@ -124,11 +124,12 @@ function renderFilter(options, onSelect) {
   };
 }
 
-function render(data, root) {
+/** The Works page; `embedded`: a section of the phone home page (Home, Works, About, Contact). */
+export function renderWorks(data, root, { embedded = false } = {}) {
   const site = data.site || {};
   const categories = data.categories || [];
   const projects = data.projects || [];
-  document.title = `Works — ${site.name || 'Portfolio'}`;
+  if (!embedded) document.title = `Works — ${site.name || 'Portfolio'}`;
 
   let current = normalizeCategory(data, getParam(location.search, 'category')); // null = All
   if (categories.some((c) => c.id === current && c.filter === false)) current = null; // not in the filter: show All
@@ -173,7 +174,7 @@ function render(data, root) {
   function select(id, pushUrl) {
     current = id;
     filter.setCurrent(current);
-    if (pushUrl) history.replaceState(null, '', worksUrl(current));
+    if (pushUrl && !embedded) history.replaceState(null, '', worksUrl(current));
     renderGrid();
   }
 
@@ -195,4 +196,5 @@ function render(data, root) {
   select(current, false);
 }
 
-bootPage('works', render, { projects: true });
+// works.html only: the phone home page imports renderWorks without booting this page
+if (document.body.classList.contains('page-works')) bootPage('works', renderWorks, { projects: true });

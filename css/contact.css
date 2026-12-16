@@ -459,9 +459,132 @@
     min-width: 0;
   }
 
+  /* orange (name, arrow and outline) only while the finger is on the button; back on the page
+     it is black again. iOS keeps :hover / focus on a tapped link, so those are undone here, and
+     contact-section.js adds the touch listener iOS needs for :active (Dec 16) */
+  .contact__social .social:hover,
+  .contact__social .social:focus,
+  .contact__social .social:focus-visible {
+    border-color: var(--color-text);
+    color: var(--color-text);
+    transform: none;
+  }
+
+  .contact__social .social:hover .swap__rest,
+  .contact__social .social:focus-visible .swap__rest {
+    opacity: 1;
+  }
+
+  .contact__social .social:hover .swap__hover,
+  .contact__social .social:focus-visible .swap__hover {
+    opacity: 0;
+  }
+
   .contact__social .social:active {
     border-color: var(--color-accent);
     color: var(--color-accent);
+  }
+
+  /* ---- from "Contact" to the footer's last line on one screen (Dec 16) ----
+     The section lands with the title 24px under the 75px header; the drawings take the height
+     that is left (100svh: the screen with Safari's bars shown), from 0.3 to 0.55 of Figma size. */
+  .contact {
+    padding-top: 16px;
+    scroll-margin-top: 35px; /* the C clear of the 75px header (16 + 24 above the title) */
+  }
+
+  .contact__main {
+    margin-top: 24px;
+    padding-bottom: 16px;
+  }
+
+  .contact__down {
+    display: none;
+  }
+
+  .contact__stage {
+    margin-top: 16px;
+  }
+
+  .contact__box {
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  /* Safari shrinks the lead to its first line inside the button: stretch it, centre the text */
+  .contact__lead,
+  .contact__email {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  .contact__lead {
+    line-height: 1.35;
+  }
+
+  .contact__phone {
+    margin-top: 14px;
+    line-height: 26px;
+  }
+
+  .contact__art {
+    --k: 0.52px; /* the drawings near their earlier size (0.55) (Quỳnh Anh's note, Dec 16) */
+    margin-top: 12px;
+  }
+
+  .contact__art .deco {
+    width: calc(var(--s) * var(--k));
+  }
+
+  .contact__links {
+    margin: 0 0 20px;
+  }
+
+  /* the three footer lines at one size, 2.5px under the copyright's 13px (Dec 16) */
+  .contact__footer {
+    gap: 4px;
+    padding-bottom: 24px;
+  }
+
+  .contact__clock,
+  .contact__copy,
+  .contact__available {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+
+  /* the address and the phone number at the lead's size (Quỳnh Anh's note, Dec 16) */
+  .contact .contact__email,
+  .contact .contact__phone-lead,
+  .contact .contact__tel {
+    font-size: 16px;
+  }
+
+  .contact .contact__lead {
+    font-size: 16px;
+  }
+
+  /* "Or send me a quick message" on its own line, the number and its icon under it */
+  .contact__phone-lead {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  /* room for the drawings at full size: everything else a little closer (Dec 16) */
+  .contact .contact__stage {
+    margin-top: 10px;
+  }
+
+  .contact .contact__phone {
+    margin-top: 10px;
+  }
+
+  .contact .contact__art {
+    margin-top: 4px;
+  }
+
+  .contact .contact__links {
+    margin-bottom: 12px;
   }
 }
 

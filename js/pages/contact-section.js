@@ -117,7 +117,7 @@ function renderStage(site) {
   const lead = el(
     'span',
     { className: 'contact__lead' },
-    rest.length ? [`${first} `, el('br', { className: 'contact__br' }), rest.join(' ')] : first
+    rest.length ? [first, el("br", { className: "contact__br" }), ` ${rest.join(" ")}`] : first
   );
   const email = site.email
     ? el('span', { className: 'contact__email' }, el('span', { className: 'contact__address' }, site.email, copyMark()))
@@ -199,6 +199,9 @@ function renderFooter(site) {
 /** The whole contact section; id="contact" so the menu's Contact link lands here. */
 export function renderContactSection(site) {
   const social = renderSocial(site.social, 'contact__social');
+  // iOS Safari applies :active (the orange tap state of the social buttons, contact.css) only
+  // when the element listens to touches
+  social?.addEventListener('touchstart', () => {}, { passive: true });
   return el(
     'section',
     { className: 'contact', id: 'contact', 'aria-label': 'Contact' },

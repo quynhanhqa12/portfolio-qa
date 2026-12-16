@@ -2,7 +2,7 @@ import { bootPage, el, imageBox, swapText } from '../ui/shell.js?v=20261215m';
 import { worksUrl } from '../core/url.js';
 import { t } from '../core/i18n.js?v=20261215m';
 import { parseEmphasis } from '../core/model.js';
-import { renderContactSection } from './contact-section.js?v=20261216a'; // version: browsers fetch the new file
+import { renderContactSection } from './contact-section.js?v=20261216c'; // version: browsers fetch the new file
 import { glideLinks, glideTo } from '../ui/glide.js';
 
 const ILLUSTRATIONS = 'assets/illustrations/';
@@ -133,10 +133,10 @@ function renderTicker() {
   );
 }
 
-function render(data, root) {
+function render(data, root, embedded = false) {
   const site = data.site || {};
   const about = data.about || {};
-  document.title = `About — ${site.name || 'Portfolio'}`;
+  if (!embedded) document.title = `About — ${site.name || 'Portfolio'}`;
 
   const services = (Array.isArray(about.services) ? about.services : []).filter((s) => s && s.name);
   const half = Math.ceil(services.length / 2);
@@ -178,7 +178,7 @@ function render(data, root) {
                 picture('about-say-hi.svg', 'about__hi'),
                 el(
                   'a',
-                  { className: 'about__works swap-host', href: worksUrl() },
+                  { className: 'about__works swap-host', href: embedded ? '#works' : worksUrl() },
                   swapText(WORKS_LINK_TEXT, 'bold', 'about__works-text'),
                   el('span', { className: 'about__works-arrow', 'aria-hidden': 'true', html: WORKS_ARROW })
                 )
@@ -230,10 +230,16 @@ function trackContactInMenu() {
   update();
 }
 
-bootPage('about', (data, root) => {
-  render(data, root);
+/** About + Contact into `root`; `embedded`: sections of the phone home page (Dec 16). */
+export function mountAbout(data, root, { embedded = false } = {}) {
+  render(data, root, embedded);
   root.append(renderContactSection(data.site || {}));
   measureBio();
+}
+
+// about.html only: the phone home page imports mountAbout without booting this page
+if (document.body.classList.contains('page-about')) bootPage('about', (data, root) => {
+  mountAbout(data, root);
   // arriving from another page's Contact link: the section exists only now, so scroll to it
   // (straight there: gliding down the whole page on arrival would only make the visitor wait)
   if (location.hash === '#contact') glideTo(document.getElementById('contact'), { instant: true });
