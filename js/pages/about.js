@@ -74,14 +74,37 @@ function renderBio(bio) {
   );
 }
 
+// Phones: a service name or text never leaves one word alone on its last line (Quỳnh Anh's note,
+// Dec 16): its last two words, three after "&" / "và" / "and", stay together. Computer unchanged.
+const PHONE_CARDS = matchMedia('(max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none)');
+function glueTail(text) {
+  if (!PHONE_CARDS.matches || !text) return text;
+  const words = String(text).split(' ');
+  if (words.length < 3) return text;
+  const n = ['&', 'và', 'and'].includes(words[words.length - 3]) ? 3 : 2;
+  if (words.slice(-n).join(' ').length > 14) return text; // a long tail would stretch the justified line above
+  return [...words.slice(0, -n), words.slice(-n).join(' ')].join(' ');
+}
+
+// Vietnamese words of two syllables (and phrases) a service name never breaks inside, on phones.
+const NAME_PHRASES = ['kỹ thuật số', 'mạng xã hội', 'thiết kế', 'in ấn', 'quảng cáo', 'thương hiệu', 'nhận diện', 'minh họa'];
+function glueName(text) {
+  if (!PHONE_CARDS.matches || !text) return text;
+  let out = String(text);
+  for (const p of NAME_PHRASES) {
+    out = out.replace(new RegExp(p, 'gi'), (m) => m.replace(/ /g, ' '));
+  }
+  return out.replace(/ (&|và|and) /g, ' $1 ');
+}
+
 /** A name like "Nhận diện thương hiệu (Brand Identity)" puts the English part in brackets on its own, smaller line. */
 function renderServiceName(name) {
   const m = String(name || '').match(/^(.*?)\s*(\([^()]+\))$/);
-  if (!m) return el('h2', { className: 'service__name' }, name);
+  if (!m) return el('h2', { className: 'service__name' }, glueName(name));
   return el(
     'h2',
     { className: 'service__name service__name--split' },
-    el('span', null, m[1]),
+    el('span', null, glueName(m[1])),
     el('span', { className: 'service__name-en' }, m[2])
   );
 }
@@ -97,7 +120,7 @@ function renderService(service) {
       'div',
       { className: 'service__body' },
       renderServiceName(service.name),
-      service.description ? el('p', { className: 'service__text' }, service.description) : null
+      service.description ? el('p', { className: 'service__text' }, glueTail(service.description)) : null
     )
   );
 }

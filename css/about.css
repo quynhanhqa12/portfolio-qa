@@ -761,3 +761,35 @@ html:lang(vi) .service__name {
     text-align: justify;
   }
 }
+
+/* phones: the service name closer to its drawing (icon column 60px, was 72, gap 10, was 14), and
+   names break evenly (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .about__services .service {
+    grid-template-columns: 60px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .about__services .service__name {
+    text-wrap: balance;
+  }
+}
+
+/* phones, English: long words hyphenate, so justified lines keep even spacing (Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  html:lang(en) .about__services .service__text,
+  html:lang(en) .about__bio p {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+}
+
+/* phones: the service cards' text left-aligned, no hyphenation (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .about__services .service__text,
+  html:lang(en) .about__services .service__text {
+    text-align: left;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+}

@@ -119,6 +119,7 @@
   },
   {
    "img": "images/projects/vinpearl-safari-mascot/08.webp",
+   "stack": ["images/projects/vinpearl-safari-mascot/08-1.webp", "images/projects/vinpearl-safari-mascot/08-2.webp", "images/projects/vinpearl-safari-mascot/08-3.webp"],
    "x": 200,
    "y": 4474.9,
    "w": 1520,
