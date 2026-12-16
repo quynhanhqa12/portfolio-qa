@@ -827,3 +827,10 @@ html:lang(vi) .service__name {
     color: var(--color-accent);
   }
 }
+
+/* phones: no big round down arrow under "Download Resume" (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .about__stage .about__down {
+    display: none;
+  }
+}
