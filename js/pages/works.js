@@ -11,6 +11,29 @@ const EMPTY_TEXT = t('emptyCategory');
 const MOBILE_FIRST = 3;
 const SEE_MORE = LANG === 'vi' ? 'Xem thêm' : 'See more';
 
+/** Keeps the last three words of a paragraph together (non-breaking spaces), so a line never
+ *  ends with one or two words alone under it (Quỳnh Anh, Dec 16: Vietnamese texts on phones). */
+function glueTail(node, words = 3) {
+  const texts = [];
+  const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) texts.push(walk.currentNode);
+  let left = words - 1;
+  let word = false; // a word seen since the last space
+  for (let i = texts.length - 1; i >= 0 && left > 0; i--) {
+    const chars = [...texts[i].data];
+    for (let j = chars.length - 1; j >= 0 && left > 0; j--) {
+      if ((chars[j] === ' ' || chars[j] === '\n') && word) {
+        // (a line break is only a space on phones)
+        chars[j] = '\u00a0';
+        left--;
+        word = false;
+      } else if (chars[j].trim()) word = true;
+    }
+    texts[i].data = chars.join('');
+  }
+  return node;
+}
+
 function renderTitle() {
   return el(
     'h1',
@@ -159,7 +182,7 @@ function render(data, root) {
     el(
       'div',
       { className: 'works' },
-      el('div', { className: 'works__head page' }, renderTitle(), intro ? el('p', { className: 'works__intro' }, intro) : null),
+      el('div', { className: 'works__head page' }, renderTitle(), intro ? glueTail(el('p', { className: 'works__intro' }, intro)) : null),
       el('div', { className: 'works__toolbar' }, filter.node),
       rowWrap,
       el('div', { className: 'works__morewrap' }, more),

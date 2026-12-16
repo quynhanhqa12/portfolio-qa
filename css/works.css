@@ -234,7 +234,8 @@
 
   .works__intro {
     text-align: left;
-    font-size: 13px;
+    font-size: 14px; /* as "2026 . Viettel Telecom" under the projects, Regular (Dec 16) */
+    font-weight: var(--fw-regular);
     line-height: 1.5; /* "normal" crowded the Vietnamese accents (Dec 16) */
     text-wrap: pretty; /* no one-word last line */
   }

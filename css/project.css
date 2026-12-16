@@ -481,6 +481,12 @@
     white-space: pre-line;
   }
 
+  /* a row with captions ("Default Version") and the pictures under it: a little more air,
+     so the captions do not sit on the next pictures (Dec 16) */
+  .pm > :has(.pm__cap) + * {
+    margin-top: 12px;
+  }
+
   .pm__comp {
     position: relative;
     overflow: hidden;

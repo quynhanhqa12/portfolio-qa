@@ -121,6 +121,29 @@ function renderBand(band, title, counter) {
   return el('section', { className: 'pband', style: vars({ top: band.top - HEADER_H, h: band.bottom - band.top }) }, children);
 }
 
+/** Keeps the last three words of a paragraph together (non-breaking spaces), so a line never
+ *  ends with one or two words alone under it (Quỳnh Anh, Dec 16: Vietnamese texts on phones). */
+function glueTail(node, words = 3) {
+  const texts = [];
+  const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) texts.push(walk.currentNode);
+  let left = words - 1;
+  let word = false; // a word seen since the last space
+  for (let i = texts.length - 1; i >= 0 && left > 0; i--) {
+    const chars = [...texts[i].data];
+    for (let j = chars.length - 1; j >= 0 && left > 0; j--) {
+      if ((chars[j] === ' ' || chars[j] === '\n') && word) {
+        // (a line break is only a space on phones)
+        chars[j] = '\u00a0';
+        left--;
+        word = false;
+      } else if (chars[j].trim()) word = true;
+    }
+    texts[i].data = chars.join('');
+  }
+  return node;
+}
+
 function renderText(block, style, extraClass = '') {
   const align = ['left', 'right', 'center'].includes(block.align) ? block.align : 'justify';
   // "link": a line that opens a page (Figma "Full Project here", Behance), bold and orange on hover
@@ -220,7 +243,8 @@ function renderPhone(band, title) {
   for (const u of units) {
     if (u.text) {
       flush();
-      out.push(renderText(u.text, u.plain ? textStyle({ ...u.text, color: null }) : textStyle(u.text), isBody(u.text) ? ' pm__text pm__text--para' : ' pm__text'));
+      const node = renderText(u.text, u.plain ? textStyle({ ...u.text, color: null }) : textStyle(u.text), isBody(u.text) ? ' pm__text pm__text--para' : ' pm__text');
+      out.push(isBody(u.text) ? glueTail(node) : node);
     } else if (!u.full && u.ratio <= 1.34) {
       if (waiting) {
         out.push(el('div', { className: 'pm__pair' }, waiting.node, u.node));
@@ -269,7 +293,7 @@ function panel(box, inner, alt) {
           pics.sort((a, b) => a.x - b.x).map((p) => picture(p.img, alt(), 'pm__img', { style: `flex:${p.w} 1 0;max-width:${Math.round(p.w)}px` }))
         )
       : null,
-    texts.map((t) => renderText(t, textStyle(t), isBody(t) ? ' pm__text pm__text--para' : ' pm__text'))
+    texts.map((t) => (isBody(t) ? glueTail(renderText(t, textStyle(t), ' pm__text pm__text--para')) : renderText(t, textStyle(t), ' pm__text')))
   );
 }
 const parent2 = (a, b) => area(b) > area(a) && within(a, b);
