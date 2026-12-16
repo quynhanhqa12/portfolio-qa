@@ -340,6 +340,10 @@
     font-size: 17px; /* keeps the address on one line down to 375 */
   }
 
+  button.contact__copy-tel { /* button.: wins over the base rule further down */
+    font-size: 17px; /* as the address, so both copy icons stay one size */
+  }
+
   .contact__email .copy-mark {
     left: calc(100% + 6px);
   }
@@ -445,7 +449,7 @@ button.contact__box {
   padding: 4px;
   border: 0;
   background: none;
-  font-size: 20px;
+  font-size: 28px; /* as .contact__email: the icon is as big as the one after the address (Dec 16) */
   line-height: 0;
   color: var(--color-text);
   cursor: pointer;
@@ -456,4 +460,17 @@ button.contact__box {
 .contact__copy-tel:focus-visible,
 .contact__copy-tel.is-copied {
   color: var(--color-accent);
+}
+
+/* hover (or focus) thickens the copy icon's line and turns it orange, on the email box and on the
+   phone icon alike (Quỳnh Anh's note, Dec 16) */
+.copy-mark__icon--copy svg {
+  transition: stroke-width var(--t-hover) var(--ease-soft);
+}
+
+.contact__box:hover .copy-mark__icon--copy svg,
+.contact__box:focus-visible .copy-mark__icon--copy svg,
+.contact__copy-tel:hover .copy-mark__icon--copy svg,
+.contact__copy-tel:focus-visible .copy-mark__icon--copy svg {
+  stroke-width: 2.25;
 }
