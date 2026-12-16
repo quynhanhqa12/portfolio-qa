@@ -43,6 +43,7 @@
   },
   {
    "img": "images/projects/vinpearl-safari-mascot/04.webp",
+   "phone": false,
    "x": 292.7,
    "y": 2235.7,
    "w": 493.7,
@@ -50,6 +51,7 @@
   },
   {
    "img": "images/projects/vinpearl-safari-mascot/06.webp",
+   "phone": false,
    "x": 1028.7,
    "y": 2547.8,
    "w": 224.7,

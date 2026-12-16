@@ -95,8 +95,8 @@
   display: contents; /* only phones and tablets use it (below) */
 }
 
-/* the cut-apart row of three ("split", project.js): phones only (below) */
-.pband__split {
+/* the phone column (project.js renderPhone): phones only (below) */
+.pm {
   display: none;
 }
 
@@ -440,29 +440,107 @@
     text-align: right; /* "Full Project here" stays on the right */
   }
 
-  /* a row of three pictures (small, big, small): the big one first at full width, then the two
-     squares side by side (Quỳnh Anh, Dec 16) */
-  .pband__art--has-split {
+  /* one column, no sideways scrolling (Quỳnh Anh, Dec 16): js/pages/project.js renderPhone */
+  .pband > :not(.pm) {
     display: none;
   }
 
-  .pband__split {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+  .pm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
-  .pband__split-img {
+  .pm__img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
   }
 
-  .pband__split-img--lead {
-    grid-column: 1 / -1;
+  .pm__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
   }
+
+  .pm__solo--tall {
+    width: 64%;
+    margin-inline: auto;
+  }
+
+  .pm__fig {
+    margin: 0;
+  }
+
+  .pm__cap {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    white-space: pre-line;
+  }
+
+  .pm__comp {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: var(--aw) / var(--ah);
+    container-type: inline-size;
+  }
+
+  .pm__comp .pblock--label {
+    font-size: max(9px, calc(var(--fs) / var(--aw) * 100cqw)) !important;
+  }
+
+  .pm__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+
+  .pm__row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .pm__row > .pm__img {
+    width: 0;
+    min-width: 0;
+  }
+
+  /* body text: 14px (Quỳnh Anh, Dec 16), Regular, black, left-aligned; a text on a
+     coloured panel keeps its colour; "Full Project here" keeps its size, centred (Dec 16) */
+  .pm .pband__text {
+    text-align: center; /* headings and "Full Project here": size as they are */
+  }
+
+  .pm .pm__text--para {
+    font-size: 14px !important;
+    font-weight: var(--fw-regular) !important;
+    text-align: left;
+  }
+
+  .pm > .pm__text--para {
+    color: var(--color-text) !important;
+  }
+
+  .pm__panel .pm__text--para {
+    font-size: 13px !important; /* the texts on the brown panel (Tendoo Mascot) */
+  }
+
+  /* title, year . client, categories: centred (Dec 16) */
+  .project__head {
+    text-align: center;
+  }
+
+  /* no category tags on phones: title, year . client and the texts only (Dec 16) */
+  .project__cats {
+    display: none;
+  }
+
 
   .more-work__row {
     --gap: 16px;

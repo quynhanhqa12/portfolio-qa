@@ -112,32 +112,167 @@ function renderBand(band, title, counter) {
       { className: 'pband__art', style: vars({ x: art.x, y: art.y - band.top, aw: art.w, ah: art.h }) },
       art.blocks.map((block) => renderArtBlock(block, art, block.img ? `${title} — ${++counter.n}` : ''))
     );
-    // pictures with captions: on phones they keep a readable size and scroll sideways (project.css)
+    // pictures with captions: on tablets they keep a readable size and scroll sideways (project.css)
     const captioned = art.blocks.some((block) => blockKind(block) === 'label');
     children.push(captioned ? el('div', { className: 'pband__scroll' }, area) : area);
-    // "split": the three pictures of a one-image row (small, big, small), cut apart. Phones show
-    // the big one first at full width, the two squares side by side under it (Quỳnh Anh, Dec 16);
-    // computers keep the row as one image
-    const lone = art.blocks.length === 1 ? art.blocks[0] : null;
-    if (lone && Array.isArray(lone.split) && lone.split.length === 3) {
-      area.classList.add('pband__art--has-split');
-      const alt = `${title} — ${counter.n}`;
-      children.push(
-        el('div', { className: 'pband__split' }, lone.split.map((src, i) => picture(src, i ? '' : alt, `pband__split-img pband__split-img--${i ? 'side' : 'lead'}`)))
-      );
-    }
   }
-  band.texts.forEach((block) => {
-    const at = vars({ x: block.x, y: block.y - band.top, w: block.w });
-    const align = ['left', 'right', 'center'].includes(block.align) ? block.align : 'justify';
-    // "link": a line that opens a page (Figma "Full Project here", Behance), bold and orange on hover
-    const body = block.link
-      ? el('a', { className: 'pband__link swap-host', href: block.link, target: '_blank', rel: 'noopener' }, swapText(block.text || '', 'bold'), el('span', { className: 'pband__arrow', 'aria-hidden': 'true', html: LINK_ARROW }))
-      : textContent(block);
-    children.push(el('p', { className: `pband__text pband__text--${align}`, style: `${at};${textStyle(block)}` }, body));
-  });
+  band.texts.forEach((block) => children.push(renderText(block, `${vars({ x: block.x, y: block.y - band.top, w: block.w })};${textStyle(block)}`)));
+  children.push(renderPhone(band, title));
   return el('section', { className: 'pband', style: vars({ top: band.top - HEADER_H, h: band.bottom - band.top }) }, children);
 }
+
+function renderText(block, style, extraClass = '') {
+  const align = ['left', 'right', 'center'].includes(block.align) ? block.align : 'justify';
+  // "link": a line that opens a page (Figma "Full Project here", Behance), bold and orange on hover
+  const body = block.link
+    ? el('a', { className: 'pband__link swap-host', href: block.link, target: '_blank', rel: 'noopener' }, swapText(block.text || '', 'bold'), el('span', { className: 'pband__arrow', 'aria-hidden': 'true', html: LINK_ARROW }))
+    : textContent(block);
+  return el('p', { className: `pband__text pband__text--${align}${extraClass}`, style }, body);
+}
+
+/* ---------- phones: the same band, one column (Quỳnh Anh, Dec 16) ----------
+   No sideways scrolling: a wide picture takes a row of its own, square and tall pictures go two
+   side by side; texts are centred. A picture or box with things drawn on it stays one picture
+   ("composite"), unless it carries paragraphs: then the paragraphs come under it (in the box's
+   colours for a box), so no white text ends up on the page background. */
+const SHORT = 40; // characters: FRONT / SIDE / BACK stay on their picture, paragraphs do not
+const blockText = (b) => (Array.isArray(b.runs) ? b.runs.map((r) => (typeof r === 'string' ? r : r.text || '')).join('') : b.text || '');
+const isFrame = (b) => Boolean(b.img || b.box);
+const isPara = (b) => !isFrame(b) && blockKind(b) === 'text' && blockText(b).trim().length > SHORT;
+const isBody = (b) => blockKind(b) === 'text' && !b.link; // body text, whatever its length (not headings, not "Full Project here")
+const area = (b) => b.w * b.h;
+const within = (a, b, tol = 4) =>
+  a.x >= b.x - tol && a.y >= b.y - tol && a.x + a.w <= b.x + b.w + tol && a.y + a.h <= b.y + b.h + tol;
+
+function renderPhone(band, title) {
+  // "phone": false hides a block on phones (Vinpearl's callout lines, empty without their notes)
+  const blocks = [...(band.art ? band.art.blocks : []), ...band.texts].filter((b) => b.phone !== false);
+  const parent = new Map();
+  for (const b of blocks) {
+    let best = null;
+    for (const c of blocks) {
+      if (c !== b && isFrame(c) && area(c) > area(b) && within(b, c) && (!best || area(c) < area(best))) best = c;
+    }
+    parent.set(b, best);
+  }
+  const under = (c) =>
+    blocks.filter((b) => {
+      for (let p = parent.get(b); p; p = parent.get(p)) if (p === c) return true;
+      return false;
+    });
+  const top = blocks.filter((b) => !parent.get(b)).sort((a, b) => a.y - b.y || a.x - b.x);
+
+  // captions ("Default Version") go under the picture right above them
+  const captions = new Map();
+  const used = new Set();
+  for (const label of top) {
+    if (isFrame(label) || isPara(label)) continue;
+    const mid = label.x + label.w / 2;
+    const above = top
+      .filter((p) => p.img && p.y + p.h <= label.y + 12 && p.x - 20 <= mid && mid <= p.x + p.w + 20)
+      .sort((a, b) => b.y + b.h - (a.y + a.h))[0];
+    if (above) {
+      captions.set(above, [...(captions.get(above) || []), label]);
+      used.add(label);
+    }
+  }
+
+  const alt = () => `${title} — ${++renderPhone.n}`;
+  const units = [];
+  for (const b of top) {
+    if (used.has(b)) continue;
+    if (!isFrame(b)) {
+      units.push({ text: b });
+      continue;
+    }
+    const inner = under(b);
+    if (b.box && !inner.length) continue; // a plain colour panel: nothing to show on its own
+    if (b.img && !inner.length && Array.isArray(b.split) && b.split.length === 3) {
+      // the row of three cut apart: the big one first, the two squares side by side
+      units.push({ node: picture(b.split[0], alt(), 'pm__img'), full: true });
+      b.split.slice(1).forEach((src) => units.push({ node: picture(src, '', 'pm__img'), ratio: 1 }));
+      continue;
+    }
+    const paras = inner.filter(isPara);
+    let node;
+    if (!inner.length) node = picture(b.img, alt(), 'pm__img');
+    else if (!paras.length) node = composite(b, inner, alt);
+    else if (b.img) {
+      // a picture with notes on it: the picture alone, the notes under it in the page colours
+      node = composite(b, inner.filter((x) => x.img), alt);
+      units.push({ node, ratio: b.w / b.h }, ...paras.sort((x, y) => x.y - y.y || x.x - y.x).map((p) => ({ text: p, plain: true })));
+      continue;
+    } else node = panel(b, inner, alt);
+    const caps = captions.get(b);
+    if (caps) {
+      node = el('figure', { className: 'pm__fig' }, node, caps.map((c) => el('figcaption', { className: 'pm__cap' }, textContent(c))));
+    }
+    units.push({ node, ratio: b.w / b.h, full: Boolean(b.box) });
+  }
+
+  // two square or tall pictures in a row; wide ones (and a picture left alone) on their own
+  const out = [];
+  let waiting = null;
+  const flush = () => {
+    if (waiting) out.push(el('div', { className: `pm__solo${waiting.ratio < 0.9 ? ' pm__solo--tall' : ''}` }, waiting.node));
+    waiting = null;
+  };
+  for (const u of units) {
+    if (u.text) {
+      flush();
+      out.push(renderText(u.text, u.plain ? textStyle({ ...u.text, color: null }) : textStyle(u.text), isBody(u.text) ? ' pm__text pm__text--para' : ' pm__text'));
+    } else if (!u.full && u.ratio <= 1.34) {
+      if (waiting) {
+        out.push(el('div', { className: 'pm__pair' }, waiting.node, u.node));
+        waiting = null;
+      } else waiting = u;
+    } else {
+      flush();
+      out.push(u.node);
+    }
+  }
+  flush();
+  return el('div', { className: 'pm' }, out);
+}
+renderPhone.n = 0;
+
+/** A picture or box with what is drawn on it, kept together and scaled to the column. */
+function composite(frame, inner, alt) {
+  let rect = { x: frame.x, y: frame.y, w: frame.w, h: frame.h };
+  if (frame.box && inner.length) {
+    // a colour panel: only the part with something on it (the turnaround figures get bigger)
+    const pad = 48;
+    const x = Math.max(frame.x, Math.min(...inner.map((b) => b.x)) - pad);
+    const y = Math.max(frame.y, Math.min(...inner.map((b) => b.y)) - pad);
+    const r = Math.min(frame.x + frame.w, Math.max(...inner.map((b) => b.x + b.w)) + pad);
+    const btm = Math.min(frame.y + frame.h, Math.max(...inner.map((b) => b.y + b.h)) + pad);
+    rect = { x, y, w: r - x, h: btm - y };
+  }
+  return el(
+    'div',
+    { className: 'pm__comp', style: vars({ aw: rect.w, ah: rect.h }) },
+    [frame, ...inner].map((b) => renderArtBlock(b, rect, b.img ? alt() : ''))
+  );
+}
+
+/** A coloured box with paragraphs: its pictures side by side, then its texts, on its colour. */
+function panel(box, inner, alt) {
+  const pics = inner.filter((b) => b.img && !inner.some((c) => c !== b && c.img && parent2(b, c)));
+  const texts = inner.filter((b) => !isFrame(b)).sort((a, b) => a.y - b.y || a.x - b.x);
+  return el(
+    'div',
+    { className: 'pm__panel', style: `background:${box.box}` },
+    pics.length
+      ? el(
+          'div',
+          { className: 'pm__row' },
+          pics.sort((a, b) => a.x - b.x).map((p) => picture(p.img, alt(), 'pm__img', { style: `flex:${p.w} 1 0;max-width:${Math.round(p.w)}px` }))
+        )
+      : null,
+    texts.map((t) => renderText(t, textStyle(t), isBody(t) ? ' pm__text pm__text--para' : ' pm__text'))
+  );
+}
+const parent2 = (a, b) => area(b) > area(a) && within(a, b);
 
 /* ---------- "content": a simple list, top to bottom ---------- */
 
