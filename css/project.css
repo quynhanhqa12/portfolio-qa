@@ -95,6 +95,11 @@
   display: contents; /* only phones and tablets use it (below) */
 }
 
+/* the cut-apart row of three ("split", project.js): phones only (below) */
+.pband__split {
+  display: none;
+}
+
 .pband__art {
   position: absolute;
   left: calc(var(--x) * 1px);
@@ -413,6 +418,7 @@
 @media (max-width: 767px) and (hover: none), (max-width: 767px) and (pointer: coarse), (max-width: 767px) and (pointer: none) {
   .project {
     gap: 24px;
+    padding-bottom: 40px; /* + More work's 16: 56px down to "More work", not 96 (Dec 16) */
   }
 
   .project__name {
@@ -432,6 +438,30 @@
 
   .pband__text--right {
     text-align: right; /* "Full Project here" stays on the right */
+  }
+
+  /* a row of three pictures (small, big, small): the big one first at full width, then the two
+     squares side by side (Quỳnh Anh, Dec 16) */
+  .pband__art--has-split {
+    display: none;
+  }
+
+  .pband__split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pband__split-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .pband__split-img--lead {
+    grid-column: 1 / -1;
   }
 
   .more-work__row {

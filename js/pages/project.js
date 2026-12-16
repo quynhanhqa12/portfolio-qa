@@ -115,6 +115,17 @@ function renderBand(band, title, counter) {
     // pictures with captions: on phones they keep a readable size and scroll sideways (project.css)
     const captioned = art.blocks.some((block) => blockKind(block) === 'label');
     children.push(captioned ? el('div', { className: 'pband__scroll' }, area) : area);
+    // "split": the three pictures of a one-image row (small, big, small), cut apart. Phones show
+    // the big one first at full width, the two squares side by side under it (Quỳnh Anh, Dec 16);
+    // computers keep the row as one image
+    const lone = art.blocks.length === 1 ? art.blocks[0] : null;
+    if (lone && Array.isArray(lone.split) && lone.split.length === 3) {
+      area.classList.add('pband__art--has-split');
+      const alt = `${title} — ${counter.n}`;
+      children.push(
+        el('div', { className: 'pband__split' }, lone.split.map((src, i) => picture(src, i ? '' : alt, `pband__split-img pband__split-img--${i ? 'side' : 'lead'}`)))
+      );
+    }
   }
   band.texts.forEach((block) => {
     const at = vars({ x: block.x, y: block.y - band.top, w: block.w });

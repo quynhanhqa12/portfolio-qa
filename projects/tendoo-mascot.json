@@ -109,6 +109,7 @@
   },
   {
    "img": "images/projects/tendoo-mascot/01.webp",
+   "split": ["images/projects/tendoo-mascot/01-1.webp", "images/projects/tendoo-mascot/01-2.webp", "images/projects/tendoo-mascot/01-3.webp"],
    "x": 200,
    "y": 408,
    "w": 1520,

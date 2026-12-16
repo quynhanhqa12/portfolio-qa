@@ -19,6 +19,7 @@
  "blocks": [
   {
    "img": "images/projects/vinpearl-safari-mascot/01.webp",
+   "split": ["images/projects/vinpearl-safari-mascot/01-1.webp", "images/projects/vinpearl-safari-mascot/01-2.webp", "images/projects/vinpearl-safari-mascot/01-3.webp"],
    "x": 187.4,
    "y": 408,
    "w": 1533.1,

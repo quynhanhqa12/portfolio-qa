@@ -18,6 +18,7 @@
  "blocks": [
   {
    "img": "images/projects/tendoo-ai/01.webp",
+   "split": ["images/projects/tendoo-ai/01-1.webp", "images/projects/tendoo-ai/01-2.webp", "images/projects/tendoo-ai/01-3.webp"],
    "x": 190.9,
    "y": 401,
    "w": 1544,

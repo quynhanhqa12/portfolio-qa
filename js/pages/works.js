@@ -1,10 +1,15 @@
-import { t } from '../core/i18n.js?v=20261215m';
+import { t, LANG } from '../core/i18n.js?v=20261215m';
 import { bootPage, el } from '../ui/shell.js?v=20261215m';
 import { renderCard, renderArrows, scrollSidewaysOnWheel } from '../ui/cards.js?v=20261215m';
 import { filterProjects, normalizeCategory, worksOrder, projectCategories } from '../core/model.js';
 import { getParam, worksUrl } from '../core/url.js';
 
 const EMPTY_TEXT = t('emptyCategory');
+
+// phones list the projects one under another, 3 at first; "See more" shows the rest (works.css,
+// Quỳnh Anh's note, Dec 16). On a computer the button stays hidden and every card is in the row.
+const MOBILE_FIRST = 3;
+const SEE_MORE = LANG === 'vi' ? 'Xem thêm' : 'See more';
 
 function renderTitle() {
   return el(
@@ -117,6 +122,13 @@ function render(data, root) {
     (id) => select(id, true)
   );
   const rowWrap = el('div', { className: 'works__rowwrap cardrow' }, grid);
+  const more = el('button', { className: 'works__more', type: 'button' }, SEE_MORE);
+  more.addEventListener('click', (event) => {
+    grid.classList.add('is-expanded');
+    more.hidden = true;
+    // from the keyboard (detail 0) carry on at the 4th project; a tap leaves no highlight
+    if (event.detail === 0) grid.children[MOBILE_FIRST]?.focus({ preventScroll: true });
+  });
   const arrows = renderArrows(grid, rowWrap);
   rowWrap.append(arrows.node);
 
@@ -129,6 +141,8 @@ function render(data, root) {
     } else {
       grid.replaceChildren(...list.map((p, i) => renderCard(p, i)));
     }
+    grid.classList.remove('is-expanded');
+    more.hidden = list.length <= MOBILE_FIRST;
     grid.scrollLeft = 0;
     arrows.update();
   }
@@ -148,6 +162,7 @@ function render(data, root) {
       el('div', { className: 'works__head page' }, renderTitle(), intro ? el('p', { className: 'works__intro' }, intro) : null),
       el('div', { className: 'works__toolbar' }, filter.node),
       rowWrap,
+      el('div', { className: 'works__morewrap' }, more),
       // Quỳnh Anh's note (Nov 7): the email button opens a new mail straight away
       site.email
         ? el('div', { className: 'works__contact page' }, el('a', { className: 'email-box', href: `mailto:${site.email}` }, site.email))

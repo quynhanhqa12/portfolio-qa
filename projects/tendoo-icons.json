@@ -18,6 +18,7 @@
  "blocks": [
   {
    "img": "images/projects/tendoo-icons/01.webp",
+   "split": ["images/projects/tendoo-icons/01-1.webp", "images/projects/tendoo-icons/01-2.webp", "images/projects/tendoo-icons/01-3.webp"],
    "x": 190.9,
    "y": 397.5,
    "w": 1539,

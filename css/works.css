@@ -198,6 +198,11 @@
   background: var(--color-accent-hover);
 }
 
+/* "See more" under the list: phones only (mobile rules below) */
+.works__morewrap {
+  display: none;
+}
+
 /* ---------- tablet ---------- */
 @media (max-width: 1279px) and (hover: none), (max-width: 1279px) and (pointer: coarse), (max-width: 1279px) and (pointer: none) {
   .page-works {
@@ -246,5 +251,113 @@
   .email-box {
     padding-inline: 20px;
     font-size: min(14px, calc(3.8 * var(--vw))); /* keeps the address on one line */
+  }
+}
+
+/* ---------- mobile: a list instead of the sideways row (Quỳnh Anh's note, Dec 16) ----------
+   One project per line: square thumbnail on the left, name and year . company on the right, so
+   both are seen at once. 3 projects first, "See more" opens the rest; the page scrolls. */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .page-works {
+    height: auto;
+  }
+
+  .works {
+    height: auto;
+    padding-bottom: 56px;
+  }
+
+  .works__rowwrap {
+    flex: none;
+    margin: 24px var(--gutter) 0;
+  }
+
+  .works__rowwrap::after,
+  .works__rowwrap .row-nav__btn {
+    display: none; /* no fade, no arrows: nothing scrolls sideways */
+  }
+
+  .works__row {
+    --card-w: auto;
+    --thumb: 120px;
+    flex-direction: column;
+    gap: 20px;
+    padding-right: 0;
+    overflow: visible;
+    container-type: normal;
+    scroll-snap-type: none;
+  }
+
+  .works__row > .card {
+    display: grid;
+    grid-template-columns: var(--thumb) minmax(0, 1fr);
+    grid-template-rows: auto auto; /* the picture spans both: its height splits between them, so
+                                     name (at the foot of row 1) and meta (at the top of row 2) sit
+                                     centred beside it */
+    column-gap: 20px;
+    width: auto;
+  }
+
+  .works__row .card__image {
+    grid-row: 1 / -1;
+    width: var(--thumb);
+    height: var(--thumb);
+    margin: 0;
+  }
+
+  .works__row .card__name {
+    grid-area: 1 / 2;
+    align-self: end;
+    margin-bottom: 6px;
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .works__row .card__meta {
+    grid-area: 2 / 2;
+    align-self: start;
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .works__row .swap--line > * {
+    white-space: normal; /* long names wrap instead of "Tendoo Mi…" */
+  }
+
+  .works__row:not(.is-expanded) > .card:nth-child(n + 4) {
+    display: none;
+  }
+
+  .works__morewrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+  }
+
+  .works__more {
+    padding: 10px 28px;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: var(--fw-regular);
+    line-height: 1.25;
+    cursor: pointer;
+    transition: color var(--t-hover) var(--ease-soft);
+  }
+
+  .works__more:hover,
+  .works__more:focus-visible {
+    color: var(--color-accent);
+  }
+
+  .works__more[hidden] {
+    display: none;
+  }
+
+  .works__contact {
+    margin-top: 40px;
   }
 }

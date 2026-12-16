@@ -18,6 +18,7 @@
  "blocks": [
   {
    "img": "images/projects/tendoo-mall-illustrations/01.webp",
+   "split": ["images/projects/tendoo-mall-illustrations/01-1.webp", "images/projects/tendoo-mall-illustrations/01-2.webp", "images/projects/tendoo-mall-illustrations/01-3.webp"],
    "x": 186,
    "y": 408,
    "w": 1544,

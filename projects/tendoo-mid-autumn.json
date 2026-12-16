@@ -18,6 +18,7 @@
  "blocks": [
   {
    "img": "images/projects/tendoo-mid-autumn/01.webp",
+   "split": ["images/projects/tendoo-mid-autumn/01-1.webp", "images/projects/tendoo-mid-autumn/01-2.webp", "images/projects/tendoo-mid-autumn/01-3.webp"],
    "x": 194,
    "y": 408,
    "w": 1526,

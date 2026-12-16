@@ -18,6 +18,7 @@
  "blocks": [
   {
    "img": "images/projects/cat-collection-nft/01.webp",
+   "split": ["images/projects/cat-collection-nft/01-1.webp", "images/projects/cat-collection-nft/01-2.webp", "images/projects/cat-collection-nft/01-3.webp"],
    "x": 200,
    "y": 408,
    "w": 1520,
