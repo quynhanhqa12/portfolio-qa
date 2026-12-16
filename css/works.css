@@ -362,3 +362,41 @@
     margin-top: 40px;
   }
 }
+
+/* phones: the WORKS title centred, as ABOUT and CONTACT (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .works__title {
+    align-self: center;
+    margin-left: 0;
+  }
+}
+
+/* phones: bigger, sharper thumbnails (170px, was 120); the name and meta take the narrower
+   column on their right (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .works__row {
+    --thumb: min(170px, 46vw);
+  }
+
+  .works__row > .card {
+    column-gap: 16px;
+  }
+
+  .works__row .card__name {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .works__row .card__meta {
+    font-size: 13px;
+  }
+}
+
+/* phones: project names break into even, meaningful lines, never one word alone on the second
+   line (Quỳnh Anh's note, Dec 16); works.js also keeps the last two words together */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .works__row .card__name,
+  .works__row .card__name .swap > * {
+    text-wrap: balance;
+  }
+}

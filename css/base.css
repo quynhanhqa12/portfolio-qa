@@ -807,3 +807,16 @@ a.social:focus-visible {
   padding-inline: var(--gutter);
   text-align: center;
 }
+
+/* phones: EN / VI (and the Resume icon where it shows) on the menu icon's line: the right group
+   is as tall as the 44px menu button and centres its content (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .site-header__right {
+    height: 44px;
+    align-items: center;
+  }
+
+  .site-header__right .lang-switch {
+    align-items: center;
+  }
+}

@@ -10,6 +10,29 @@ const EMPTY_TEXT = t('emptyCategory');
 // Quỳnh Anh's note, Dec 16). On a computer the button stays hidden and every card is in the row.
 const MOBILE_FIRST = 3;
 const SEE_MORE = LANG === 'vi' ? 'Xem thêm' : 'See more';
+const PHONE_LIST = matchMedia('(max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none)');
+
+// Phrases a project name never breaks inside (phones list the names on two lines; Quỳnh Anh's
+// note, Dec 16: break where the meaning breaks, no word alone on the next line). The browser
+// cannot know Vietnamese compound words, so they are listed here. Longest first.
+const KEEP_TOGETHER = [
+  'Splash & App Icon', '& Creative Ads', '& Social Design', 'Tet Holiday 2026', 'truyền thông số', 'và quảng cáo', 'ngày Quốc khánh', 'Bộ sưu tập',
+  'Mascot Design', 'Creative Ads', 'Social Design', 'National Day', 'Vinpearl Safari', 'Nami Innovation',
+  'Cat Collection NFT', 'Cat Collection', 'Minh họa', 'Thiết kế', 'Linh vật', 'In ấn', 'quảng cáo', 'Trung thu', 'Tết 2026',
+  'Tendoo AI', 'Tendoo Mall', 'NFT mèo',
+];
+
+/** Joins the words of each KEEP_TOGETHER phrase in `node` with non-breaking spaces. */
+function keepPhrases(node) {
+  const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    let text = walk.currentNode.data;
+    for (const phrase of KEEP_TOGETHER) text = text.split(phrase).join(phrase.replace(/ /g, ' '));
+    text = text.replace(/(\w)-(\w)/g, '$1‑$2'); // no break at a hyphen (Mid-Autumn)
+    walk.currentNode.data = text;
+  }
+  return node;
+}
 
 /** Keeps the last three words of a paragraph together (non-breaking spaces), so a line never
  *  ends with one or two words alone under it (Quỳnh Anh, Dec 16: Vietnamese texts on phones). */
@@ -164,6 +187,7 @@ export function renderWorks(data, root, { embedded = false } = {}) {
       grid.replaceChildren(el('p', { className: 'works__empty', role: 'status' }, EMPTY_TEXT));
     } else {
       grid.replaceChildren(...list.map((p, i) => renderCard(p, i)));
+      if (PHONE_LIST.matches) grid.querySelectorAll('.card__name').forEach(keepPhrases); // phones only
     }
     grid.classList.remove('is-expanded');
     more.hidden = list.length <= MOBILE_FIRST;

@@ -706,3 +706,46 @@ button.contact__box {
 .contact__copy-tel:focus-visible .copy-mark__icon--copy svg {
   stroke-width: 2.25;
 }
+
+/* phones: the girl exactly in the middle, the envelope centred in the left column, the arrow in
+   the right one (equal side columns, so the girl stays centred whatever their widths) (Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .contact .contact__art {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    column-gap: 8px;
+    width: 100%;
+  }
+
+  .contact__art .deco--envelope {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .contact__art .deco--think-girl {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .contact__art .deco--click {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* phones, Vietnamese: the box's two lines ("Liên hệ qua email…" and the address) closer (Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  html:lang(vi) .contact .contact__box {
+    gap: 2px;
+  }
+
+  html:lang(vi) .contact .contact__lead {
+    line-height: 1.3;
+  }
+
+  html:lang(vi) .contact .contact__email {
+    line-height: 1.3;
+  }
+}
