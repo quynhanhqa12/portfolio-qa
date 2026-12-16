@@ -10,6 +10,7 @@ test('blockKind tells images, boxes, labels and paragraphs apart', () => {
   assert.equal(blockKind(img(0, 0, 1, 1)), 'img');
   assert.equal(blockKind({ box: '#fff', x: 0, y: 0, w: 1, h: 1 }), 'box');
   assert.equal(blockKind(label(0, 0, 1, 1)), 'label');
+  assert.equal(blockKind({ ...label(0, 0, 1, 1), text: 'x'.repeat(81) }), 'text'); // a centred paragraph
   assert.equal(blockKind(para(0, 0, 1, 1)), 'text');
   assert.equal(blockKind({ runs: ['a'], x: 0, y: 0, w: 1, h: 1, size: 16 }), 'text');
 });

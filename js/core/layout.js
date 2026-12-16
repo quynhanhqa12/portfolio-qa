@@ -7,12 +7,18 @@
 // Figma position; on phones and tablets each band shows its picture area at full width with the
 // paragraphs below it (css/project.css).
 
-/** 'img' | 'box' | 'label' (centred caption, part of the picture) | 'text' (paragraph) */
+/** 'img' | 'box' | 'label' (centred caption, part of the picture) | 'text' (paragraph).
+ *  A centred block longer than a caption (Tendoo Tet 2026's descriptions) is a paragraph: it
+ *  wraps in its Figma width, and on phones it reads at full size under the pictures (Dec 16). */
 export function blockKind(block) {
   if (block.img) return 'img';
   if (block.box) return 'box';
-  return block.align === 'center' ? 'label' : 'text';
+  return block.align === 'center' && plainText(block).length <= LABEL_MAX ? 'label' : 'text';
 }
+
+const LABEL_MAX = 80; // characters: captions are short ("Special Version\nTet Holiday")
+const plainText = (block) =>
+  Array.isArray(block.runs) ? block.runs.map((run) => (typeof run === 'string' ? run : run.text || '')).join('') : block.text || '';
 
 /** Group blocks into bands, top to bottom. Each band: { top, bottom, art, texts } where art is
  *  { x, y, w, h, blocks } (the bounding box of its pictures, boxes and labels, blocks in the

@@ -582,6 +582,7 @@ html:lang(vi) .service__name {
 
   .about__col + .about__mid + .about__col {
     order: 2;
+    margin-top: -16px; /* 24px between the two service columns, as between their cards (40 - 16; Dec 16) */
   }
 
   .about__ticker {

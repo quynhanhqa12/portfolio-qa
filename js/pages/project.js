@@ -1,7 +1,7 @@
 import { bootPage, el, swapText } from '../ui/shell.js?v=20261215m';
 import { renderCard, renderArrows } from '../ui/cards.js?v=20261215m';
 import { findProject, getCategory, formatMeta, resolveImage, parseEmphasis } from '../core/model.js';
-import { blockKind, groupBands } from '../core/layout.js';
+import { blockKind, groupBands } from '../core/layout.js?v=20261216a';
 import { projectsAfter } from '../core/projects.js?v=20261215m';
 import { getParam } from '../core/url.js';
 
@@ -118,7 +118,7 @@ function renderBand(band, title, counter) {
   }
   band.texts.forEach((block) => {
     const at = vars({ x: block.x, y: block.y - band.top, w: block.w });
-    const align = block.align === 'left' || block.align === 'right' ? block.align : 'justify';
+    const align = ['left', 'right', 'center'].includes(block.align) ? block.align : 'justify';
     // "link": a line that opens a page (Figma "Full Project here", Behance), bold and orange on hover
     const body = block.link
       ? el('a', { className: 'pband__link swap-host', href: block.link, target: '_blank', rel: 'noopener' }, swapText(block.text || '', 'bold'), el('span', { className: 'pband__arrow', 'aria-hidden': 'true', html: LINK_ARROW }))

@@ -153,6 +153,10 @@
   text-align: right;
 }
 
+.pband__text--center {
+  text-align: center; /* Tendoo Tet 2026's descriptions, centred under the pictures as in Figma */
+}
+
 /* "Full Project here" (Figma: Regular 16, black, underlined, right-aligned to x=1720):
    bold and orange on hover, as the menu and the social links */
 .pband__link {
