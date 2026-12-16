@@ -400,3 +400,10 @@
     text-wrap: balance;
   }
 }
+
+/* phones: the intro justified, both edges straight, as on the computer (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .works__intro {
+    text-align: justify;
+  }
+}

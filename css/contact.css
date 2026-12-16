@@ -749,3 +749,29 @@ button.contact__box {
     line-height: 1.3;
   }
 }
+
+/* phones: more air between the phone number, the drawings and the social links, still one screen
+   from the title to the footer: the section is a screen tall (less the 35px it stops below the
+   top, scroll-margin-top) and the free height splits evenly above and below the drawings
+   (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .contact {
+    min-height: calc(100vh - 35px);
+    min-height: calc(100svh - 35px);
+  }
+
+  .contact .contact__main {
+    flex: 1 0 auto;
+  }
+
+  .contact .contact__stage {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .contact .contact__art {
+    margin-block: auto;
+    padding-block: 6px;
+  }
+}

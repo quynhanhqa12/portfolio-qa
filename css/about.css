@@ -752,3 +752,12 @@ html:lang(vi) .service__name {
     margin-top: 32px;
   }
 }
+
+/* phones: body text justified, both edges straight, as on the computer (Quỳnh Anh's note, Dec 16) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .about__bio,
+  .about__bio p,
+  .service__text {
+    text-align: justify;
+  }
+}
