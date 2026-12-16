@@ -63,7 +63,7 @@ function textContent(block) {
 }
 
 function textStyle(block) {
-  const style = [`font-size:${block.size || 16}px`];
+  const style = [`font-size:${block.size || 17}px`];
   if (block.font) style.push(`font-family:"${block.font}", var(--font-body)`); // e.g. "Inter" (Figma Tendoo Mascot key details)
   if (block.color) style.push(`color:${block.color}`);
   if (block.weight) style.push(`font-weight:${block.weight}`);

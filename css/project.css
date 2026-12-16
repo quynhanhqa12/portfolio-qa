@@ -141,6 +141,7 @@
   font-weight: var(--fw-regular);
   line-height: var(--lh);
   white-space: pre-line;
+  text-wrap: pretty; /* no one-word last lines */
 }
 
 .pband__text--justify {
@@ -204,11 +205,12 @@
   width: min(100%, 1287px);
   align-self: center;
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: 17px; /* all project text: Be Vietnam Pro Regular 17 */
   font-weight: var(--fw-regular);
   line-height: var(--lh);
   text-align: justify;
   white-space: pre-line;
+  text-wrap: pretty;
 }
 
 .pflow__images {

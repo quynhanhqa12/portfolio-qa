@@ -28,7 +28,7 @@
    "y": 1331,
    "w": 971,
    "h": 127,
-   "size": 16
+   "size": 17
   },
   {
    "img": "images/projects/habitify/02.webp",
@@ -87,7 +87,7 @@
    "y": 7618.5,
    "w": 1520,
    "h": 20,
-   "size": 16,
+   "size": 17,
    "align": "right",
    "color": "#000000"
   }
