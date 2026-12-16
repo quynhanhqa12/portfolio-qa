@@ -8,6 +8,12 @@ import { getParam } from '../core/url.js';
 const NOT_FOUND_TEXT = 'Không tìm thấy dự án.';
 const BACK_TEXT = '← Quay lại Works';
 
+// the diagonal arrow of the social links (shell.js, Contact header), after "Full Project here" (Quỳnh Anh, Dec 16)
+const LINK_ARROW =
+  '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" focusable="false">' +
+  '<path d="M0.146447 9.14645C-0.0488155 9.34171 -0.0488155 9.65829 0.146447 9.85355C0.341709 10.0488 0.658291 10.0488 0.853553 9.85355L0.5 9.5L0.146447 9.14645ZM0.5 9.5L0.853553 9.85355L9.85355 0.853554L9.5 0.5L9.14645 0.146447L0.146447 9.14645L0.5 9.5ZM10 0.5C10 0.223858 9.77614 1.13817e-07 9.5 -1.2624e-08L5 3.87771e-07C4.72386 2.19184e-07 4.5 0.223858 4.5 0.5C4.5 0.776143 4.72386 1 5 1L9 1L9 5C9 5.27614 9.22386 5.5 9.5 5.5C9.77614 5.5 10 5.27614 10 5L10 0.5Z" fill="currentColor"/>' +
+  '</svg>';
+
 // A project file (projects/<id>.json) describes its page in one of two ways:
 //  - "blocks": the page exactly as designed in Figma (every picture and text at its Figma
 //    position, 1920-wide frame; the header takes the top 139px);
@@ -115,7 +121,7 @@ function renderBand(band, title, counter) {
     const align = block.align === 'left' || block.align === 'right' ? block.align : 'justify';
     // "link": a line that opens a page (Figma "Full Project here", Behance), bold and orange on hover
     const body = block.link
-      ? el('a', { className: 'pband__link swap-host', href: block.link, target: '_blank', rel: 'noopener' }, swapText(block.text || '', 'bold'))
+      ? el('a', { className: 'pband__link swap-host', href: block.link, target: '_blank', rel: 'noopener' }, swapText(block.text || '', 'bold'), el('span', { className: 'pband__arrow', 'aria-hidden': 'true', html: LINK_ARROW }))
       : textContent(block);
     children.push(el('p', { className: `pband__text pband__text--${align}`, style: `${at};${textStyle(block)}` }, body));
   });

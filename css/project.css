@@ -156,14 +156,25 @@
 /* "Full Project here" (Figma: Regular 16, black, underlined, right-aligned to x=1720):
    bold and orange on hover, as the menu and the social links */
 .pband__link {
+  display: inline-flex; /* text + the social links' diagonal arrow, 8px apart (Dec 16) */
+  align-items: center;
+  gap: 8px;
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none; /* never showed (the swap text is a grid); with the flex box it would: keep it off */
   transition: color var(--t-hover) var(--ease-soft);
 }
 
 .pband__link .swap {
   justify-items: end; /* the bold copy is wider: keep the right edge where it is */
+}
+
+.pband__arrow {
+  display: inline-flex;
+}
+
+.pband__arrow svg {
+  width: 11px; /* as .social__arrow (base.css) */
+  height: 11px;
 }
 
 .pband__link:hover,
