@@ -16,10 +16,6 @@ let state = 'idle'; // idle → playing → done
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-// phones (the same query as css/home.css and home.js)
-const PHONE = window.matchMedia(
-  '(max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none)'
-);
 
 function finish() {
   state = 'done';
@@ -108,15 +104,13 @@ function revealPage() {
     );
   });
 
-  // computer (Dec 17): the glows and the four tags fade in with the rest instead of being there
-  // at once. Opacity only: the tags float on `translate` (css/home.css), which a moving fade
-  // would hold still and then let jump. Phones keep their reveal as it was.
-  if (!PHONE.matches) {
-    const fadeOnly = (node, delay) =>
-      node?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_IN_MS, delay, easing: EASE_SOFT, fill: 'backwards' });
-    fadeOnly(document.querySelector('.home__glow'), 150);
-    document.querySelectorAll('.home__tags .tag').forEach((node, i) => fadeOnly(node, 400 + i * 200));
-  }
+  // the glows and the four tags fade in with the rest instead of being there at once (computer
+  // and phone, Dec 17). Opacity only: the tags float on `translate` (css/home.css), which a
+  // moving fade would hold still and then let jump.
+  const fadeOnly = (node, delay) =>
+    node?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_IN_MS, delay, easing: EASE_SOFT, fill: 'backwards' });
+  fadeOnly(document.querySelector('.home__glow'), 150);
+  document.querySelectorAll('.home__tags .tag').forEach((node, i) => fadeOnly(node, 400 + i * 200));
 
   // timers keep going when a background tab stops painting, so never wait on frames alone
   return Promise.race([Promise.all(heroIn.map((a) => a.finished)), wait(150 + 4 * LINE_STAGGER_MS + FADE_IN_MS + 200)]);
