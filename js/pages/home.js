@@ -1,5 +1,6 @@
 import { t } from '../core/i18n.js?v=20261215m';
-import { bootPage, el, imageBox } from '../ui/shell.js?v=20261215m';
+import { bootPage, el, imageBox, swapText } from '../ui/shell.js?v=20261215m';
+import { worksUrl } from '../core/url.js';
 import { playIntro, skipIntro } from './home-intro.js?v=20261215g';
 
 const ARROW_ICON =
@@ -72,6 +73,45 @@ function renderArt() {
   return el('div', { className: 'home__art art', 'aria-hidden': 'true' }, piece('cube'), piece('girl'), piece('eye'));
 }
 
+// Figma 5570-4109 (Dec 17), computer only: the four round tags around the drawing. Each floats
+// gently on its own beat; on hover the pill fills with its own colour and the text turns white.
+// Positions, colours and the motion live in css/home.css (.tag--brand / --illus / --social / --print).
+const TAGS = [
+  { key: 'brand', text: 'Brand Identity', category: 'brand-identity' },
+  { key: 'illus', text: 'Digital Illustration', category: 'digital-illustration' },
+  { key: 'social', text: 'Social Design', category: 'digital-social-design' },
+  { key: 'print', text: 'Print & Creative Ads', category: 'print-creative-ads' },
+];
+
+function renderTags() {
+  return el(
+    'nav',
+    { className: 'home__tags', 'aria-label': 'Services' },
+    TAGS.map((tag) =>
+      el('a', { className: `tag tag--${tag.key}`, href: worksUrl(tag.category) }, el('span', { className: 'tag__text' }, tag.text))
+    )
+  );
+}
+
+// Figma 5571-4336: "Take a look at my work" and a diagonal arrow under the name (drawn as on About)
+const WORKS_ARROW =
+  '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">' +
+  '<path d="M1 13L13 1M13 1H4.5M13 1V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderWorksLink() {
+  return el(
+    'a',
+    { className: 'home__works swap-host', href: worksUrl() },
+    swapText(t('worksLink'), 'bold', 'home__works-text'),
+    el('span', { className: 'home__works-arrow', 'aria-hidden': 'true', html: WORKS_ARROW })
+  );
+}
+
+// Figma Ellipse 2 / 4 / 3: soft orange and pink glows behind the page (css/home.css .glow--*)
+function renderGlow() {
+  return el('div', { className: 'home__glow', 'aria-hidden': 'true' }, ['a', 'b', 'c'].map((k) => el('span', { className: `glow glow--${k}` })));
+}
+
 function renderTitles(site) {
   const titles = Array.isArray(site.titles) ? site.titles.filter(Boolean) : [];
   if (!titles.length) return null;
@@ -94,12 +134,19 @@ function render(data, root) {
       el(
         'div',
         { className: 'home__stage' },
+        PHONE ? null : renderGlow(),
         el(
           'div',
           { className: 'home__comp' },
-          imageBox(data.home?.photo, site.name ? `Portrait of ${site.name}` : '', { className: 'home__portrait', loading: 'eager' }),
+          // computer: the round avatar of Figma 5570-4146 (400px circle, Dec 17); phones hide the photo
+          imageBox(PHONE ? data.home?.photo : 'images/home-avatar.jpg?v=1', site.name ? `Portrait of ${site.name}` : '', {
+            className: 'home__portrait',
+            loading: 'eager',
+          }),
           renderHero(site),
-          renderArt()
+          renderArt(),
+          PHONE ? null : renderTags(),
+          PHONE ? null : renderWorksLink()
         ),
         renderTitles(site)
       )

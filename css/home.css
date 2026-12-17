@@ -223,12 +223,190 @@
     position: absolute;
   }
 
+  /* Figma 5570-4146 (Dec 17): a 400px circle at x=193, y=349 (same centre as the old square) */
   .home__portrait {
+    top: calc(var(--y0) - 7 * var(--u));
+    left: calc(var(--x0) + 193 * var(--u));
+    width: calc(400 * var(--u));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  /* ---------- glows (Figma Ellipse 2 / 3 / 4) ----------
+     Each ellipse is placed by its centre (the Figma box is the turned ellipse's bounding box) and
+     turned the other way round (Figma turns counter-clockwise). The layer reaches up under the
+     header (transparent on this page) and is clipped at the screen edges, so nothing scrolls. */
+  .home__glow {
+    position: absolute;
+    top: -320px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    left: calc(var(--x0) + (var(--cx) - var(--w) / 2) * var(--u));
+    top: calc(320px + var(--y0) + (var(--cy) - 356 - var(--h) / 2) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    border-radius: 50%;
+    background: linear-gradient(var(--ga, 180deg), var(--g1), var(--g2));
+    transform: rotate(var(--r));
+    filter: blur(calc(var(--b) * var(--u)));
+  }
+
+  /* Ellipse 2: 436.28 x 577.75, 12.46deg, #FFD5BD -> #FF8B48, progressive blur 30 -> 100 in Figma
+     (one even blur here, matched by eye; the orange end leans to the lower left) */
+  .glow--a {
+    --w: 436.28;
+    --h: 577.75;
+    --cx: 247.3;
+    --cy: 574.8;
+    --r: -12.46deg;
+    --g1: #ffd5bd;
+    --g2: #ff8b48;
+    --b: 40;
+    --ga: 210deg;
+  }
+
+  /* Ellipse 3: 412.06 x 423.22, -18.08deg, #FFC996 -> #FFB1FC, blur 188.4 */
+  .glow--b {
+    --w: 412.06;
+    --h: 423.22;
+    --cx: 1816.8;
+    --cy: 926;
+    --r: 18.08deg;
+    --g1: #ffc996;
+    --g2: #ffb1fc;
+    --b: 94.2;
+  }
+
+  /* Ellipse 4: 505.39 x 519.07, 10.11deg, #FFC996 -> #FFB1FC, blur 234.13 */
+  .glow--c {
+    --w: 505.39;
+    --h: 519.07;
+    --cx: 403.3;
+    --cy: 431.9;
+    --r: -10.11deg;
+    --g1: #ffc996;
+    --g2: #ffb1fc;
+    --b: 117.1;
+  }
+
+  /* ---------- the four tags around the drawing (Figma 5570-4232 / 4225 / 4235 / 2147227403) ----------
+     Pills 71.24px high, 28px side padding, 1.6px border, Be Vietnam Pro Bold 18px uppercase.
+     A slow float all the time, each on its own beat; hover fills the pill, white text. */
+  .home__tags {
     top: var(--y0);
-    left: calc(var(--x0) + 200 * var(--u));
-    width: calc(386 * var(--u));
-    aspect-ratio: 1; /* Figma 5501:4109: 386x386, corners 32 (Dec 15) */
-    border-radius: calc(32 * var(--u));
+    left: var(--x0);
+    z-index: 2;
+  }
+
+  .tag {
+    --c: var(--color-accent);
+    position: absolute;
+    display: flex;
+    align-items: center;
+    height: calc(71.24 * var(--u));
+    padding: 0 calc(28 * var(--u));
+    border: max(1px, calc(1.6 * var(--u))) solid var(--c);
+    border-radius: 999px;
+    background: #fffbf5;
+    color: var(--c);
+    font-family: var(--font-body);
+    font-size: calc(18 * var(--uf));
+    font-weight: var(--fw-bold);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: tag-float var(--float, 3.6s) ease-in-out var(--delay, 0s) infinite;
+    transition: background-color var(--t-hover) var(--ease-soft), color var(--t-hover) var(--ease-soft);
+    will-change: translate;
+  }
+
+  .tag:hover,
+  .tag:focus-visible {
+    background: var(--c);
+    color: #fff;
+  }
+
+  .tag--brand {
+    left: calc(1357.83 * var(--u));
+    top: calc(-88 * var(--u)); /* y=268 */
+    --float: 3.6s;
+    --delay: 0s;
+  }
+
+  .tag--illus {
+    --c: #fb7898;
+    left: calc(1479.83 * var(--u));
+    top: calc(-1 * var(--u)); /* y=355 */
+    --float: 4.1s;
+    --delay: -1.3s;
+  }
+
+  .tag--social {
+    --c: #fb7898;
+    left: calc(1261.83 * var(--u));
+    top: calc(383 * var(--u)); /* y=739 */
+    --float: 3.8s;
+    --delay: -2.4s;
+  }
+
+  .tag--print {
+    left: calc(1479.83 * var(--u));
+    top: calc(383 * var(--u)); /* y=739 */
+    --float: 4.3s;
+    --delay: -0.7s;
+  }
+
+  /* ---------- "Take a look at my work" (Figma 5571-4336: x=833, y=785, Light 20px, gap 20) ---------- */
+  .home__works {
+    top: calc(var(--y0) + 429 * var(--u));
+    left: calc(var(--x0) + 833 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(20 * var(--u));
+    color: var(--color-text);
+    font-size: max(12px, calc(20 * var(--uf)));
+    font-weight: var(--fw-light);
+    line-height: 1.25;
+    transition: color var(--t-hover) var(--ease-soft);
+  }
+
+  .home__works .swap {
+    display: inline-block;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .home__works .swap__hover {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .home__works-arrow {
+    display: block;
+    width: calc(14 * var(--u));
+    height: calc(14 * var(--u));
+  }
+
+  .home__works-arrow svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .home__works:hover,
+  .home__works:focus-visible {
+    color: var(--color-accent);
   }
 
   /* the text block is centred on the page (Figma 715 + 489.6 / 2 = 960), under the QA logo */
@@ -250,11 +428,25 @@
     width: calc(500 * var(--u));
   }
 
-  /* bottom line sits on the bottom edge, 78px up as in Figma (never closer than 28px) */
+  /* Figma 5570-4144 (Dec 17): the eye moved in, its 229.35px box now at x=1532.12 (270.65 / 500) */
+  .home__art .art__eye {
+    left: 54.13%;
+  }
+
+  /* bottom line sits on the bottom edge, 78px up as in Figma (never closer than 28px).
+     Figma 5570-4218 (Dec 17): letters 16% apart, the two titles 120px apart (632 -> 1288),
+     the "&" at x=1011 */
   .home__titles {
     bottom: max(28px, calc(78 * var(--u)));
     left: 0;
     right: 0;
+    gap: 6em;
+    letter-spacing: 0.16em;
+  }
+
+  .home__titles .home__amp {
+    left: calc(50% + 0.4076em);
+    letter-spacing: 0.02em;
   }
 }
 
@@ -290,7 +482,14 @@
     width: min(100%, calc(38cqh * var(--cqk)));
     justify-self: end;
     aspect-ratio: 1;
-    border-radius: 24px;
+    border-radius: 50%; /* the round avatar (Dec 17); phones hide it */
+  }
+
+  /* the glows, tags and works link belong to the wide composition only */
+  .home__glow,
+  .home__tags,
+  .home__works {
+    display: none;
   }
 
   .home__art {
@@ -391,6 +590,36 @@
   .is-intro #app {
     opacity: 1;
     animation: none;
+  }
+}
+
+/* the tags' slow float (the hover fill does not stop it) */
+@keyframes tag-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 calc(-7 * var(--u, 1px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag {
+    animation: none;
+  }
+}
+
+/* computer (everything but the phone query): Figma 5570-4109 background FFFBF5, and the header
+   lets the glows show through it; its menu, logo and buttons stay as they were */
+@media (min-width: 481px), (hover: hover) and (pointer: fine) {
+  .page-home {
+    --color-bg: #fffbf5;
+  }
+
+  .page-home .site-header {
+    background: transparent;
   }
 }
 
