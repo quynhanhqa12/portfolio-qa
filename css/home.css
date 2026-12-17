@@ -671,8 +671,9 @@
   height: 100%;
   object-fit: contain;
   opacity: 0;
-  transform: translateY(10px) scale(0.7) rotate(-8deg);
-  transition: opacity 0.18s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateY(8px) scale(0.8) rotate(-6deg);
+  /* a soft rise, no overshoot: the short splash reads calm, not jumpy (Dec 17) */
+  transition: opacity 0.3s ease-out, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .intro__thought img.is-on {

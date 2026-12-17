@@ -2,10 +2,11 @@
 // illustration and cycling thought icons (no "Loading…" text, per Quỳnh Anh's note); the scene fades out, then the page fades in
 // with the same character appearing together with the hero lines.
 
-const MIN_LOADING_MS = 1800;
-const MAX_LOADING_MS = 4000;
-const THOUGHT_EVERY_MS = 380;
-const FADE_OUT_MS = 900;
+// shorter splash (Quỳnh Anh, Dec 17): two thought icons, each shown once, no loop
+const MIN_LOADING_MS = 950;
+const MAX_LOADING_MS = 2500;
+const THOUGHT_EVERY_MS = 420;
+const FADE_OUT_MS = 550;
 const FADE_IN_MS = 1400;
 const LINE_STAGGER_MS = 260;
 // gentle ease-in-out: no snap at the start, long soft landing
@@ -15,6 +16,10 @@ let state = 'idle'; // idle → playing → done
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// phones (the same query as css/home.css and home.js)
+const PHONE = window.matchMedia(
+  '(max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none)'
+);
 
 function finish() {
   state = 'done';
@@ -31,9 +36,11 @@ function startLoadingScene(intro) {
   const icons = [...intro.querySelectorAll('.intro__thought img')];
   let icon = 0;
   icons[0]?.classList.add('is-on');
+  // one pass: the last icon stays until the scene fades, so nothing pops back in mid-fade
   const cycle = setInterval(() => {
+    if (icon >= icons.length - 1) return clearInterval(cycle);
     icons[icon]?.classList.remove('is-on');
-    icon = (icon + 1) % icons.length;
+    icon += 1;
     icons[icon]?.classList.add('is-on');
   }, THOUGHT_EVERY_MS);
 
@@ -81,6 +88,7 @@ function revealPage() {
     '.hero__welcome',
     '.hero__art',
     '.hero__name',
+    '.home__intro', // computer: the three lines under the name, the next beat (Dec 17)
   ]
     .map((sel) => document.querySelector(sel))
     .filter(Boolean);
@@ -100,8 +108,18 @@ function revealPage() {
     );
   });
 
+  // computer (Dec 17): the glows and the four tags fade in with the rest instead of being there
+  // at once. Opacity only: the tags float on `translate` (css/home.css), which a moving fade
+  // would hold still and then let jump. Phones keep their reveal as it was.
+  if (!PHONE.matches) {
+    const fadeOnly = (node, delay) =>
+      node?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_IN_MS, delay, easing: EASE_SOFT, fill: 'backwards' });
+    fadeOnly(document.querySelector('.home__glow'), 150);
+    document.querySelectorAll('.home__tags .tag').forEach((node, i) => fadeOnly(node, 400 + i * 200));
+  }
+
   // timers keep going when a background tab stops painting, so never wait on frames alone
-  return Promise.race([Promise.all(heroIn.map((a) => a.finished)), wait(150 + 3 * LINE_STAGGER_MS + FADE_IN_MS + 200)]);
+  return Promise.race([Promise.all(heroIn.map((a) => a.finished)), wait(150 + 4 * LINE_STAGGER_MS + FADE_IN_MS + 200)]);
 }
 
 /** Run the intro once the page is rendered. Called on every visit to Home. */
