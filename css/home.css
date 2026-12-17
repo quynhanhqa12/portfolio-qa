@@ -322,8 +322,10 @@
     filter: blur(calc(var(--b) * var(--u)));
   }
 
-  /* Ellipse 2: 436.28 x 577.75, 12.46deg, #FFD5BD -> #FF8B48, progressive blur 30 -> 100 in Figma
-     (one even blur here, matched by eye; the orange end leans to the lower left) */
+  /* Ellipse 2: 436.28 x 577.75, 12.46deg, #FFD5BD -> #FF8B48, progressive blur in Figma: 30 at
+     (82.71%, -16.44%) of the ellipse, 100 at (50%, 100%), i.e. CSS 15 -> 50 along 192deg. Drawn as
+     two copies (Dec 17): each layer is a box 150 larger all round that holds the blurred ellipse
+     (::before) and fades it along that line, the sharp one out, the soft one in. */
   .glow--a {
     --w: 436.28;
     --h: 577.75;
@@ -332,16 +334,43 @@
     --r: -12.46deg;
     --g1: #ffd5bd;
     --g2: #ff8b48;
-    --b: 40;
     --ga: 210deg;
+    background: none;
+    filter: none;
   }
 
-  /* Ellipse 3: 412.06 x 423.22, -18.08deg, #FFC996 -> #FFB1FC, blur 188.4 */
+  .glow__layer {
+    position: absolute;
+    inset: calc(-150 * var(--u));
+    -webkit-mask-image: var(--m);
+    mask-image: var(--m);
+  }
+
+  .glow__layer::before {
+    content: "";
+    position: absolute;
+    inset: calc(150 * var(--u));
+    border-radius: 50%;
+    background: linear-gradient(var(--ga), var(--g1), var(--g2));
+    filter: blur(calc(var(--lb) * var(--u)));
+  }
+
+  .glow__layer--sharp {
+    --lb: 15;
+    --m: linear-gradient(192deg, #000 20%, transparent 80%);
+  }
+
+  .glow__layer--soft {
+    --lb: 50;
+    --m: linear-gradient(192deg, transparent 20%, #000 80%);
+  }
+
+  /* Ellipse 3 (Dec 17): 522.6 x 473.22, -18.08deg, box left 1416 top 624, #FFC996 -> #FFB1FC, blur 188.4 */
   .glow--b {
-    --w: 412.06;
-    --h: 423.22;
-    --cx: 1816.8;
-    --cy: 926;
+    --w: 522.6;
+    --h: 473.22;
+    --cx: 1737.8;
+    --cy: 930;
     --r: 18.08deg;
     --g1: #ffc996;
     --g2: #ffb1fc;
@@ -398,7 +427,7 @@
   /* ---------- "Take a look at my work" (Figma 5571-4336: x=833, Light 20px, gap 20) ----------
      y=785 in Figma; 80px higher with the name since the round arrow went (Dec 17) */
   .home__works {
-    top: calc(var(--y0) + 349 * var(--u));
+    top: calc(var(--y0) + 494 * var(--u)); /* under the three lines (Dec 17) */
     left: calc(var(--x0) + 833 * var(--u));
     display: flex;
     align-items: center;
@@ -448,15 +477,53 @@
     display: none;
   }
 
-  .hero__name {
-    top: 2.815em; /* 4.092em - 1.277em */
+  /* Figma 5570-4110 (Dec 17): the title group at x=724, y=329 (503.66 wide), in em of the hero
+     size (62.553): WELCOME TO at 43.13, the "A" of ART at 12 (its "RT SPACE OF" follows), and the
+     name 1.0489x larger (65.61 / 131.22), left-aligned, the "A" of Anh 143.5 below the group top. */
+  .home__hero {
+    top: calc(var(--y0) - 27 * var(--u));
+    left: calc(var(--x0) + 724 * var(--u));
   }
 
-  /* the text block is centred on the page (Figma 715 + 489.6 / 2 = 960), under the QA logo */
-  .home__hero {
-    top: var(--y0);
-    left: calc(var(--x0) + 960 * var(--u));
-    transform: translateX(-50%);
+  .hero__welcome {
+    left: 0.6895em; /* 43.13 */
+  }
+
+  .hero__art {
+    left: 0.1918em; /* 12 */
+  }
+
+  .hero__name {
+    top: 2.187em; /* 143.5 / 65.61, in the name's own size */
+    right: auto;
+    font-size: 1.0489em;
+    justify-content: flex-start;
+  }
+
+  .hero__name .title-initial {
+    --ti-cap: 2em; /* 131.22 */
+    --ti-rest: 1em; /* 65.61 */
+  }
+
+  /* Figma 5570-4259: Be Vietnam Pro Medium 22, 3% apart, 28 between lines, centred at x=959.5,
+     y=726 */
+  .home__intro {
+    top: calc(var(--y0) + 370 * var(--u));
+    left: calc(var(--x0) + 697 * var(--u));
+    width: calc(525 * var(--u));
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: calc(22 * var(--uf));
+    font-weight: 500;
+    line-height: calc(28 * var(--u));
+    letter-spacing: 0.03em;
+    text-align: center;
+    color: #1c1a17;
+    white-space: nowrap;
+  }
+
+  .home__intro-line {
+    display: block;
   }
 
   /* the "&" in em of its own size (-69 / 125.106, 38 / 125.106), so it stays on the titles */
@@ -531,7 +598,8 @@
   /* the glows, tags and works link belong to the wide composition only */
   .home__glow,
   .home__tags,
-  .home__works {
+  .home__works,
+  .home__intro {
     display: none;
   }
 

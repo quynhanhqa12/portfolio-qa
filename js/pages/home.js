@@ -1,5 +1,5 @@
-import { t } from '../core/i18n.js?v=20261215m';
-import { bootPage, el, imageBox, swapText } from '../ui/shell.js?v=20261215m';
+import { t, LANG } from '../core/i18n.js?v=20261215m';
+import { bootPage, el, imageBox } from '../ui/shell.js?v=20261215m';
 import { worksUrl, projectUrl } from '../core/url.js';
 import { playIntro, skipIntro } from './home-intro.js?v=20261215g';
 
@@ -119,7 +119,7 @@ function hintTags(root) {
   });
 }
 
-// Figma 5571-4336: "Take a look at my work" and a diagonal arrow under the name (drawn as on About)
+// the diagonal arrow of About's "Take a look at my work" (the Home link was dropped on Dec 17)
 const WORKS_ARROW =
   '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">' +
   '<path d="M1 13L13 1M13 1H4.5M13 1V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -127,18 +127,24 @@ const WORKS_ARROW =
 // the same arrow, drawn bolder to stand beside the bold capitals of a tag
 const TAG_ARROW = WORKS_ARROW.replace('stroke-width="1.5"', 'stroke-width="2.2"');
 
-function renderWorksLink() {
-  return el(
-    'a',
-    { className: 'home__works swap-host', href: worksUrl() },
-    swapText(t('worksLink'), 'bold', 'home__works-text'),
-    el('span', { className: 'home__works-arrow', 'aria-hidden': 'true', html: WORKS_ARROW })
-  );
+// Figma 5570-4259 (Dec 17): three centred lines under the name, computer only; the line breaks
+// are the design's own
+const INTRO_LINES = {
+  en: ['I create distinctive brand', 'by blending strategic thinking with', 'bold visuals, playful illustrations and patterns'],
+  vi: ['Tôi tạo nên những thương hiệu riêng biệt', 'bằng cách kết hợp tư duy chiến lược với', 'hình ảnh táo bạo, minh hoạ vui nhộn và hoạ tiết'],
+};
+
+function renderIntro() {
+  const lines = INTRO_LINES[LANG] || INTRO_LINES.en;
+  return el('p', { className: 'home__intro' }, lines.map((line) => el('span', { className: 'home__intro-line' }, line)));
 }
 
 // Figma Ellipse 2 / 4 / 3: soft orange and pink glows behind the page (css/home.css .glow--*)
 function renderGlow() {
-  return el('div', { className: 'home__glow', 'aria-hidden': 'true' }, ['a', 'b', 'c'].map((k) => el('span', { className: `glow glow--${k}` })));
+  // Ellipse 2 has a progressive blur in Figma (30 at its upper right, 100 at its bottom): two
+  // copies, a sharp one and a soft one, each faded out where the other takes over
+  const layers = (k) => (k === 'a' ? ['sharp', 'soft'].map((s) => el('span', { className: `glow__layer glow__layer--${s}` })) : null);
+  return el('div', { className: 'home__glow', 'aria-hidden': 'true' }, ['a', 'b', 'c'].map((k) => el('span', { className: `glow glow--${k}` }, layers(k))));
 }
 
 function renderTitles(site) {
@@ -175,7 +181,7 @@ function render(data, root) {
           renderHero(site),
           renderArt(),
           renderTags(), // phones too (Dec 17), round the drawing
-          PHONE ? null : renderWorksLink()
+          PHONE ? null : renderIntro() // replaces "Take a look at my work" (Quỳnh Anh, Dec 17)
         ),
         renderTitles(site)
       )
