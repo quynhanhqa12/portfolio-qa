@@ -392,9 +392,10 @@
     --delay: -1.6s;
   }
 
-  /* ---------- "Take a look at my work" (Figma 5571-4336: x=833, y=785, Light 20px, gap 20) ---------- */
+  /* ---------- "Take a look at my work" (Figma 5571-4336: x=833, Light 20px, gap 20) ----------
+     y=785 in Figma; 80px higher with the name since the round arrow went (Dec 17) */
   .home__works {
-    top: calc(var(--y0) + 429 * var(--u));
+    top: calc(var(--y0) + 349 * var(--u));
     left: calc(var(--x0) + 833 * var(--u));
     display: flex;
     align-items: center;
@@ -434,6 +435,18 @@
   .home__works:hover,
   .home__works:focus-visible {
     color: var(--color-accent);
+  }
+
+  /* Computer (Quỳnh Anh, Dec 17): no round arrow under the title, "Take a look at my work" is the one
+     way to Works here. The name moves up 80px (1.277em) into its place: the top of the script "A"
+     of Anh now sits as far under "ART SPACE OF" (49px) as that line sits under "WELCOME TO", and the
+     text block is centred on the portrait. Phones keep the arrow and the old spacing. */
+  .hero__go {
+    display: none;
+  }
+
+  .hero__name {
+    top: 2.815em; /* 4.092em - 1.277em */
   }
 
   /* the text block is centred on the page (Figma 715 + 489.6 / 2 = 960), under the QA logo */
