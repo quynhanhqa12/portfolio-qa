@@ -300,7 +300,7 @@
 
   /* ---------- the four tags around the drawing (Figma 5570-4232 / 4225 / 4235 / 2147227403) ----------
      Pills 71.24px high, 28px side padding, 1.6px border, Be Vietnam Pro Bold 18px uppercase.
-     A slow float all the time, each on its own beat; hover fills the pill, white text. */
+     A slow float, top pair and bottom pair each on one beat; hover fills the pill, white text. */
   .home__tags {
     top: var(--y0);
     left: var(--x0);
@@ -324,45 +324,72 @@
     line-height: 1;
     text-transform: uppercase;
     white-space: nowrap;
-    animation: tag-float var(--float, 3.6s) ease-in-out var(--delay, 0s) infinite;
+    animation: tag-float 3.2s cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite;
     transition: background-color var(--t-hover) var(--ease-soft), color var(--t-hover) var(--ease-soft);
     will-change: translate;
   }
 
   .tag:hover,
-  .tag:focus-visible {
+  .tag:focus-visible,
+  .tag.is-hint {
     background: var(--c);
     color: #fff;
+  }
+
+  /* the arrow (same as "Take a look at my work") slides out beside the text: the pill grows to the
+     right, its left edge stays on the Figma position */
+  .tag__arrow {
+    display: block;
+    flex: none;
+    width: 0;
+    height: calc(14 * var(--u));
+    margin-left: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      width var(--t-hover) var(--ease-soft),
+      margin-left var(--t-hover) var(--ease-soft),
+      opacity var(--t-hover) var(--ease-soft);
+  }
+
+  .tag__arrow svg {
+    display: block;
+    width: calc(14 * var(--u));
+    height: calc(14 * var(--u));
+  }
+
+  .tag:hover .tag__arrow,
+  .tag:focus-visible .tag__arrow,
+  .tag.is-hint .tag__arrow {
+    width: calc(14 * var(--u));
+    margin-left: calc(10 * var(--u));
+    opacity: 1;
   }
 
   .tag--brand {
     left: calc(1357.83 * var(--u));
     top: calc(-88 * var(--u)); /* y=268 */
-    --float: 3.6s;
-    --delay: 0s;
+    --delay: 0s; /* top pair: one beat */
   }
 
   .tag--illus {
     --c: #fb7898;
     left: calc(1479.83 * var(--u));
     top: calc(-1 * var(--u)); /* y=355 */
-    --float: 4.1s;
-    --delay: -1.3s;
+    --delay: 0s;
   }
 
   .tag--social {
     --c: #fb7898;
-    left: calc(1261.83 * var(--u));
+    left: calc(1233.83 * var(--u)); /* Figma 1261.83, 28px further left so the hover arrow never runs into Print & Creative Ads */
     top: calc(383 * var(--u)); /* y=739 */
-    --float: 3.8s;
-    --delay: -2.4s;
+    --delay: -1.6s; /* bottom pair: the same beat, half a beat later */
   }
 
   .tag--print {
     left: calc(1479.83 * var(--u));
     top: calc(383 * var(--u)); /* y=739 */
-    --float: 4.3s;
-    --delay: -0.7s;
+    --delay: -1.6s;
   }
 
   /* ---------- "Take a look at my work" (Figma 5571-4336: x=833, y=785, Light 20px, gap 20) ---------- */
@@ -593,15 +620,18 @@
   }
 }
 
-/* the tags' slow float (the hover fill does not stop it) */
+/* the tags float as two pairs (Quỳnh Anh, Dec 17): the top pair on one beat, the bottom pair on the
+   same beat half a beat later, a soft coloured shadow growing as each pill rises. Hover keeps it. */
 @keyframes tag-float {
   0%,
   100% {
     translate: 0 0;
+    box-shadow: 0 calc(3 * var(--u, 1px)) calc(10 * var(--u, 1px)) calc(-6 * var(--u, 1px)) color-mix(in srgb, var(--c) 6%, transparent);
   }
 
   50% {
-    translate: 0 calc(-7 * var(--u, 1px));
+    translate: 0 calc(-12 * var(--u, 1px));
+    box-shadow: 0 calc(12 * var(--u, 1px)) calc(24 * var(--u, 1px)) calc(-12 * var(--u, 1px)) color-mix(in srgb, var(--c) 13%, transparent);
   }
 }
 

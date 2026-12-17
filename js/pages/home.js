@@ -1,6 +1,6 @@
 import { t } from '../core/i18n.js?v=20261215m';
 import { bootPage, el, imageBox, swapText } from '../ui/shell.js?v=20261215m';
-import { worksUrl } from '../core/url.js';
+import { worksUrl, projectUrl } from '../core/url.js';
 import { playIntro, skipIntro } from './home-intro.js?v=20261215g';
 
 const ARROW_ICON =
@@ -79,24 +79,53 @@ function renderArt() {
 const TAGS = [
   { key: 'brand', text: 'Brand Identity', category: 'brand-identity' },
   { key: 'illus', text: 'Digital Illustration', category: 'digital-illustration' },
-  { key: 'social', text: 'Social Design', category: 'digital-social-design' },
-  { key: 'print', text: 'Print & Creative Ads', category: 'print-creative-ads' },
+  { key: 'social', text: 'Social Design', project: 'digital-social-design' },
+  { key: 'print', text: 'Print & Creative Ads', project: 'print-creative-ads' },
 ];
 
+// Brand Identity and Digital Illustration open Works on their category; Social Design and Print &
+// Creative Ads open their project page straight away (Quỳnh Anh's note, Dec 17).
+// So people see they are links (Quỳnh Anh's choice, Dec 17):
+// a small arrow slides out beside the text on hover, and once the intro is over the four tags
+// fill one after another, a single time, as a hint (hintTags).
 function renderTags() {
   return el(
     'nav',
     { className: 'home__tags', 'aria-label': 'Services' },
     TAGS.map((tag) =>
-      el('a', { className: `tag tag--${tag.key}`, href: worksUrl(tag.category) }, el('span', { className: 'tag__text' }, tag.text))
+      el(
+        'a',
+        { className: `tag tag--${tag.key}`, href: tag.project ? projectUrl(tag.project) : worksUrl(tag.category) },
+        el('span', { className: 'tag__text' }, tag.text),
+        el('span', { className: 'tag__arrow', 'aria-hidden': 'true', html: TAG_ARROW })
+      )
     )
   );
+}
+
+const HINT_ORDER = ['brand', 'illus', 'print', 'social']; // clockwise round the drawing
+const HINT_ON_MS = 750;
+const HINT_STEP_MS = 380;
+
+function hintTags(root) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  HINT_ORDER.forEach((key, i) => {
+    const tag = root.querySelector(`.tag--${key}`);
+    if (!tag) return;
+    setTimeout(() => {
+      tag.classList.add('is-hint');
+      setTimeout(() => tag.classList.remove('is-hint'), HINT_ON_MS);
+    }, 400 + i * HINT_STEP_MS);
+  });
 }
 
 // Figma 5571-4336: "Take a look at my work" and a diagonal arrow under the name (drawn as on About)
 const WORKS_ARROW =
   '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">' +
   '<path d="M1 13L13 1M13 1H4.5M13 1V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// the same arrow, drawn bolder to stand beside the bold capitals of a tag
+const TAG_ARROW = WORKS_ARROW.replace('stroke-width="1.5"', 'stroke-width="2.2"');
 
 function renderWorksLink() {
   return el(
@@ -152,7 +181,8 @@ function render(data, root) {
       )
     )
   );
-  playIntro();
+  const intro = playIntro();
+  if (!PHONE) intro.then(() => hintTags(root));
   if (PHONE) stackPages(data, root);
 }
 
