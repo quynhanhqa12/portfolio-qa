@@ -194,6 +194,66 @@
     top: calc(var(--y) * var(--v));
     width: calc(var(--s) * var(--v));
   }
+
+  /* ---------- glows (Figma 4007:2450 Ellipse 2 / Ellipse 4, Dec 17) ----------
+     The layer starts at the header's lower edge (Figma y=139) and fades in over the first 80px, so
+     the opaque sticky header never cuts a glow with a hard line. Each ellipse is placed by its
+     centre (Figma Left/Top are the turned ellipse's bounding box) and turned the other way round
+     (Figma turns counter-clockwise); Figma blur / 2 = CSS blur. */
+  .about .about__glow {
+    display: block;
+    position: absolute;
+    top: calc(-94 * var(--v));
+    left: 0;
+    right: 0;
+    height: calc(1500 * var(--v));
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 calc(80 * var(--v)));
+    mask-image: linear-gradient(to bottom, transparent, #000 calc(80 * var(--v)));
+  }
+
+  .about__glow .glow {
+    position: absolute;
+    left: calc(var(--cx) * var(--u) - var(--w) * var(--u) / 2);
+    top: calc((var(--cy) - 139) * var(--v) - var(--h) * var(--u) / 2);
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    border-radius: 50%;
+    background: linear-gradient(var(--ga, 180deg), var(--g1), var(--g2));
+    transform: rotate(var(--r));
+    filter: blur(calc(var(--b) * var(--u)));
+  }
+
+  /* Ellipse 2: 446.76 x 407.55, turned 135.37deg, box left -317.94 top 159.1, #FF7829 -> #FFD5BD, blur 240 */
+  .about__glow .glow--a {
+    --w: 446.76;
+    --h: 407.55;
+    --cx: -15.8;
+    --cy: 461.1;
+    --r: -135.37deg;
+    --ga: 0deg; /* the strong orange end turned toward the page (it faces up-right) */
+    --g1: #ff7829;
+    --g2: #ffd5bd;
+    --b: 120;
+  }
+
+  /* Ellipse 4: 431.72 x 573.98, turned 10.11deg, box left 1542 top 383, #FFC996 -> #FFB1FC, blur 232.22 */
+  .about__glow .glow--b {
+    --w: 431.72;
+    --h: 573.98;
+    --cx: 1804.9;
+    --cy: 703.4;
+    --r: -10.11deg;
+    --g1: #ffc996;
+    --g2: #ffb1fc;
+    --b: 116.1;
+  }
+}
+
+/* the glows belong to the computer layout only */
+.about__glow {
+  display: none;
 }
 
 /* ---------- second screen: process, service cards, ticker ----------
