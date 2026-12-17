@@ -845,3 +845,52 @@ button.contact__box {
     bottom: calc((1079.8 - 1080 - 358.03 / 2) * var(--u));
   }
 }
+
+/* ---------- phones, Dec 17 (Quỳnh Anh): two small glows, the rest as before ----------
+   A small pink one at the left middle and a smaller orange one in the bottom right corner (the
+   web's colours). Clipped by the section, so nothing scrolls sideways. */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .contact .contact__glow {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .contact__glow .glow {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(var(--ga, 180deg), var(--g1), var(--g2));
+  }
+
+  /* pink (web Ellipse 4), small, left middle */
+  .contact__glow .glow--a {
+    --g1: #ffc996;
+    --g2: #ffb1fc;
+    left: -120px;
+    top: 50%;
+    width: 210px;
+    height: 230px;
+    transform: translateY(-50%) rotate(-12deg);
+    filter: blur(50px);
+  }
+
+  /* orange (web Ellipse 2), smaller, bottom right corner */
+  .contact__glow .glow--b {
+    --ga: 0deg;
+    --g1: #ff7829;
+    --g2: #ffd5bd;
+    right: -90px;
+    bottom: -60px;
+    width: 180px;
+    height: 190px;
+    transform: rotate(-40.81deg);
+    filter: blur(45px);
+  }
+
+  .contact__glow .glow--c {
+    display: none;
+  }
+}
