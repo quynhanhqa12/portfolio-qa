@@ -196,8 +196,70 @@
   font-size: var(--fs-hero-initial);
   letter-spacing: var(--ls-script);
   line-height: 1.175;
-  color: var(--color-muted);
+  color: #c5c1bb; /* Figma 5570-4223 (Dec 17) */
   pointer-events: none;
+}
+
+/* ---------- the four tags (computer and phone; sizes in --u / --uf of each layout) ----------
+   Figma 5570-4232 / 4225 / 4235 / 2147227403: pills 71.24 high, 28 side padding, 1.6 border, Be Vietnam
+   Pro Bold 18 uppercase. Hover (and the one-time hint) fills the pill, white text, arrow slides out. */
+.tag {
+  --c: var(--color-accent);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: calc(71.24 * var(--u));
+  padding: 0 calc(28 * var(--u));
+  border: max(1px, calc(1.6 * var(--u))) solid var(--c);
+  border-radius: 999px;
+  background: #fffbf5;
+  color: var(--c);
+  font-family: var(--font-body);
+  font-size: calc(18 * var(--uf));
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: tag-float 3.2s cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite;
+  transition: background-color var(--t-hover) var(--ease-soft), color var(--t-hover) var(--ease-soft);
+  will-change: translate;
+}
+
+.tag:hover,
+.tag:focus-visible,
+.tag.is-hint {
+  background: var(--c);
+  color: #fff;
+}
+
+/* the arrow (same as "Take a look at my work") slides out beside the text: the pill grows to the
+   right, its left edge stays on the Figma position */
+.tag__arrow {
+  display: block;
+  flex: none;
+  width: 0;
+  height: calc(14 * var(--u));
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    width var(--t-hover) var(--ease-soft),
+    margin-left var(--t-hover) var(--ease-soft),
+    opacity var(--t-hover) var(--ease-soft);
+}
+
+.tag__arrow svg {
+  display: block;
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+}
+
+.tag:hover .tag__arrow,
+.tag:focus-visible .tag__arrow,
+.tag.is-hint .tag__arrow {
+  width: calc(14 * var(--u));
+  margin-left: calc(10 * var(--u));
+  opacity: 1;
 }
 
 /* ---------- landscape: Figma composition scaled by --u ---------- */
@@ -305,65 +367,6 @@
     top: var(--y0);
     left: var(--x0);
     z-index: 2;
-  }
-
-  .tag {
-    --c: var(--color-accent);
-    position: absolute;
-    display: flex;
-    align-items: center;
-    height: calc(71.24 * var(--u));
-    padding: 0 calc(28 * var(--u));
-    border: max(1px, calc(1.6 * var(--u))) solid var(--c);
-    border-radius: 999px;
-    background: #fffbf5;
-    color: var(--c);
-    font-family: var(--font-body);
-    font-size: calc(18 * var(--uf));
-    font-weight: var(--fw-bold);
-    line-height: 1;
-    text-transform: uppercase;
-    white-space: nowrap;
-    animation: tag-float 3.2s cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite;
-    transition: background-color var(--t-hover) var(--ease-soft), color var(--t-hover) var(--ease-soft);
-    will-change: translate;
-  }
-
-  .tag:hover,
-  .tag:focus-visible,
-  .tag.is-hint {
-    background: var(--c);
-    color: #fff;
-  }
-
-  /* the arrow (same as "Take a look at my work") slides out beside the text: the pill grows to the
-     right, its left edge stays on the Figma position */
-  .tag__arrow {
-    display: block;
-    flex: none;
-    width: 0;
-    height: calc(14 * var(--u));
-    margin-left: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition:
-      width var(--t-hover) var(--ease-soft),
-      margin-left var(--t-hover) var(--ease-soft),
-      opacity var(--t-hover) var(--ease-soft);
-  }
-
-  .tag__arrow svg {
-    display: block;
-    width: calc(14 * var(--u));
-    height: calc(14 * var(--u));
-  }
-
-  .tag:hover .tag__arrow,
-  .tag:focus-visible .tag__arrow,
-  .tag.is-hint .tag__arrow {
-    width: calc(14 * var(--u));
-    margin-left: calc(10 * var(--u));
-    opacity: 1;
   }
 
   .tag--brand {
@@ -648,6 +651,22 @@
   }
 }
 
+@keyframes tag-fill {
+  0%,
+  15%,
+  85%,
+  100% {
+    background-color: #fffbf5;
+    color: var(--c);
+  }
+
+  40%,
+  60% {
+    background-color: var(--c);
+    color: #fff;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tag {
     animation: none;
@@ -676,7 +695,152 @@
   .home__comp .home__art {
     grid-column: 1 / -1;
     justify-self: center;
+    grid-row: 2; /* the tags share this cell (below) */
     width: min(75%, calc(36cqh * var(--cqk))); /* the eye stays 20px clear of the screen edge */
     transform: translateX(3.8%); /* the girl (17.6% + 57.2% / 2 = 46.2% across) on the centre line */
+  }
+
+  .home__comp .home__hero {
+    grid-row: 1;
+  }
+
+  /* the whole block (Welcome … name, drawing and tags) a little higher, spacing inside unchanged; the
+     two lines at the bottom stay where they are (Dec 17) */
+  .home__comp {
+    translate: 0 calc(-3cqh * var(--cqk));
+  }
+
+  /* ---------- phones, Dec 17 (Quỳnh Anh): the web's glows and tags, layout unchanged ----------
+     Orange glow at the left middle, a small pink one at the bottom right of the first screen. Clipped
+     at the sides only, so the pink fades on into the next section instead of ending on a line. */
+  .home__glow {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(var(--ga, 180deg), var(--g1), var(--g2));
+  }
+
+  /* web Ellipse 2 (orange), 0.6 of its web size; Ellipse 4 (the big peach-pink haze) stays off */
+  .glow--a {
+    --ga: 210deg;
+    --g1: #ffd5bd;
+    --g2: #ff8b48;
+    left: -150px; /* 15% smaller, same centre (Dec 17) */
+    top: 20%; /* level with "Welcome to" (Dec 17) */
+    width: 223px;
+    height: 295px;
+    transform: translateY(-50%) rotate(-12.46deg);
+    filter: blur(22px);
+  }
+
+  .glow--c {
+    display: none;
+  }
+
+  /* web Ellipse 3, small, in the bottom right corner */
+  .glow--b {
+    --g1: #ffc996;
+    --g2: #ffb1fc;
+    right: -98px; /* 8% larger, same centre (Dec 17) */
+    bottom: -78px;
+    width: 216px;
+    height: 221px;
+    transform: rotate(18.08deg);
+    filter: blur(59px);
+  }
+
+  /* The tags lie over the drawing, in the same grid cell and the same box (width, ratio and nudge
+     of .home__art). --q is one px at the 375px reference screen (drawing 251.25px wide); the pills
+     are 10px type there, a little larger than the web's scale so they stay readable. */
+  .home__comp .home__tags {
+    --aw: min(calc((100cqw * var(--cqk) - 2 * var(--gutter)) * 0.75), calc(36cqh * var(--cqk)));
+    --q: calc(var(--aw) / 251.25);
+    --u: calc(var(--q) * 0.5556); /* 18 * 0.5556 = 10px type, 39.6px pills */
+    --uf: var(--u);
+    display: block;
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    width: var(--aw);
+    aspect-ratio: 500 / 418;
+    transform: translateX(3.8%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .home__tags .tag {
+    pointer-events: auto;
+  }
+
+  /* no hover on a phone: a tag only fills with its colour (tap, or the hint after the intro), no
+     arrow, so the pills never change width here */
+  .home__tags .tag__arrow {
+    display: none;
+  }
+
+  /* each tag fills with its colour while it floats up and empties on the way down (Dec 17): the top
+     pair and the bottom pair take turns, as their floats are half a beat apart */
+  @media (prefers-reduced-motion: no-preference) {
+    .home__tags .tag {
+      animation:
+        tag-float 3.2s cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite,
+        tag-fill 3.2s ease-in-out var(--delay, 0s) infinite;
+    }
+  }
+
+  /* the round arrow tucked under "Art space of", the name just under it (Dec 17): more air between
+     the name and the drawing */
+  .hero__go {
+    top: 3.2em;
+  }
+
+  .hero__name {
+    top: 3.2em;
+  }
+
+  /* between the name and the girl's head / either side of her hands, clear of each other with the
+     arrow out */
+  .tag--brand {
+    left: calc(-11 * var(--q));
+    top: calc(-28 * var(--q));
+    --delay: 0s;
+  }
+
+  .tag--illus {
+    --c: #fb7898;
+    left: calc(115 * var(--q));
+    top: calc(10.5 * var(--q));
+    --delay: -1.6s; /* phones: float and fill crosswise, orange top + pink bottom, then pink top + orange bottom (Dec 17) */
+  }
+
+  .tag--social {
+    --c: #fb7898;
+    left: calc(-22 * var(--q));
+    top: calc(192.5 * var(--q));
+    --delay: 0s;
+  }
+
+  .tag--print {
+    left: calc(105 * var(--q));
+    top: calc(192.5 * var(--q));
+    --delay: -1.6s;
+  }
+
+  /* the bottom line as on the web: letters 16% apart, the "&" in the web's grey (base rule) */
+  .home__titles {
+    letter-spacing: 0.16em;
+  }
+
+  .home__amp {
+    letter-spacing: var(--ls-script);
   }
 }

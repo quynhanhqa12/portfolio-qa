@@ -163,7 +163,7 @@ function render(data, root) {
       el(
         'div',
         { className: 'home__stage' },
-        PHONE ? null : renderGlow(),
+        renderGlow(), // phones too (Dec 17): orange on the left, a small pink one bottom right
         el(
           'div',
           { className: 'home__comp' },
@@ -174,7 +174,7 @@ function render(data, root) {
           }),
           renderHero(site),
           renderArt(),
-          PHONE ? null : renderTags(),
+          renderTags(), // phones too (Dec 17), round the drawing
           PHONE ? null : renderWorksLink()
         ),
         renderTitles(site)
@@ -182,7 +182,7 @@ function render(data, root) {
     )
   );
   const intro = playIntro();
-  if (!PHONE) intro.then(() => hintTags(root));
+  if (!PHONE) intro.then(() => hintTags(root)); // phones: the tags fill on their own as they float (CSS)
   if (PHONE) stackPages(data, root);
 }
 
