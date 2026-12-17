@@ -205,6 +205,8 @@ export function renderContactSection(site) {
   return el(
     'section',
     { className: 'contact', id: 'contact', 'aria-label': 'Contact' },
+    // computer: the three soft glows of Figma 4007:2348 (Dec 17); hidden on phones and tablets
+    el('div', { className: 'contact__glow', 'aria-hidden': 'true' }, ['a', 'b', 'c'].map((k) => el('span', { className: `glow glow--${k}` }))),
     social ? el('div', { className: 'contact__links page' }, social) : null,
     el('div', { className: 'contact__main' }, renderTitle(), renderStage(site)),
     renderFooter(site)

@@ -1,4 +1,4 @@
-import { t, LANG } from '../core/i18n.js?v=20261215m';
+import { t } from '../core/i18n.js?v=20261215m';
 import { bootPage, el, imageBox } from '../ui/shell.js?v=20261215m';
 import { worksUrl, projectUrl } from '../core/url.js';
 import { playIntro, skipIntro } from './home-intro.js?v=20261215g';
@@ -128,15 +128,11 @@ const WORKS_ARROW =
 const TAG_ARROW = WORKS_ARROW.replace('stroke-width="1.5"', 'stroke-width="2.2"');
 
 // Figma 5570-4259 (Dec 17): three centred lines under the name, computer only; the line breaks
-// are the design's own
-const INTRO_LINES = {
-  en: ['I create distinctive brand', 'by blending strategic thinking with', 'bold visuals, playful illustrations and patterns'],
-  vi: ['Tôi tạo nên những thương hiệu riêng biệt', 'bằng cách kết hợp tư duy chiến lược với', 'hình ảnh táo bạo, minh hoạ vui nhộn và hoạ tiết'],
-};
+// are the design's own. English on the Vietnamese site too (Quỳnh Anh, Dec 17), like the title.
+const INTRO_LINES = ['I create distinctive brand', 'by blending strategic thinking with', 'bold visuals, playful illustrations and patterns'];
 
 function renderIntro() {
-  const lines = INTRO_LINES[LANG] || INTRO_LINES.en;
-  return el('p', { className: 'home__intro' }, lines.map((line) => el('span', { className: 'home__intro-line' }, line)));
+  return el('p', { className: 'home__intro', lang: 'en' }, INTRO_LINES.map((line) => el('span', { className: 'home__intro-line' }, line)));
 }
 
 // Figma Ellipse 2 / 4 / 3: soft orange and pink glows behind the page (css/home.css .glow--*)

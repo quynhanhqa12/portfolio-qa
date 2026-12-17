@@ -513,9 +513,9 @@
     width: calc(525 * var(--u));
     margin: 0;
     font-family: var(--font-body);
-    font-size: calc(22 * var(--uf));
+    font-size: calc(20 * var(--uf)); /* Figma 22, 2px smaller (Quỳnh Anh, Dec 17) */
     font-weight: 500;
-    line-height: calc(28 * var(--u));
+    line-height: calc(26 * var(--u)); /* 28 in Figma, kept in step with the type */
     letter-spacing: 0.03em;
     text-align: center;
     color: #1c1a17;

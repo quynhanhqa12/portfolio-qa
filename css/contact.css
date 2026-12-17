@@ -775,3 +775,73 @@ button.contact__box {
     padding-block: 6px;
   }
 }
+
+/* ---------- glows (Figma 4007:2348 Ellipse 4 / 2 / 5, Dec 17), computer only ----------
+   The layer covers the section (it starts at the header's lower edge, Figma y=139) and clips the
+   glows there, fading in over the first 80px so the opaque sticky header never cuts one with a
+   hard line. Each ellipse is placed by its centre (Figma Left/Top are the turned ellipse's
+   bounding box) and turned the other way round (Figma turns counter-clockwise); Figma blur / 2 =
+   CSS blur. The bottom glow is placed from the section's lower edge (the frame's, y=1080). */
+.contact__glow {
+  display: none;
+}
+
+@media (min-width: 1280px), (hover: hover) and (pointer: fine) {
+  .contact .contact__glow {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 calc(80 * var(--u)));
+    mask-image: linear-gradient(to bottom, transparent, #000 calc(80 * var(--u)));
+  }
+
+  .contact__glow .glow {
+    position: absolute;
+    left: calc(var(--cx) * var(--u) - var(--w) * var(--u) / 2);
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    border-radius: 50%;
+    background: linear-gradient(var(--ga, 180deg), var(--g1), var(--g2));
+    transform: rotate(var(--r));
+    filter: blur(calc(var(--b) * var(--u)));
+  }
+
+  /* Ellipse 4: 422.62 x 573.98, turned 167.05deg, box left -180.8 top 329, #FFC996 -> #FFB1FC, blur 232.22 */
+  .contact__glow .glow--a {
+    --w: 422.62;
+    --h: 573.98;
+    --cx: 89.4;
+    --r: -167.05deg;
+    --g1: #ffc996;
+    --g2: #ffb1fc;
+    --b: 116.1;
+    top: calc((656 - 139 - 573.98 / 2) * var(--u));
+  }
+
+  /* Ellipse 2: 450.86 x 477.77, turned 40.81deg, box left 1608 top 82, #FF7829 -> #FFD5BD, blur 280 */
+  .contact__glow .glow--b {
+    --w: 450.86;
+    --h: 477.77;
+    --cx: 1934.7;
+    --r: -40.81deg;
+    --g1: #ff7829;
+    --g2: #ffd5bd;
+    --b: 140;
+    top: calc((410.1 - 139 - 477.77 / 2) * var(--u));
+  }
+
+  /* Ellipse 5: 422.62 x 358.03, turned 15.57deg, box left 1040.44 top 850.65, #FFC996 -> #FFB1FC, blur 232.22 */
+  .contact__glow .glow--c {
+    --w: 422.62;
+    --h: 358.03;
+    --cx: 1292;
+    --r: -15.57deg;
+    --g1: #ffc996;
+    --g2: #ffb1fc;
+    --b: 116.1;
+    bottom: calc((1079.8 - 1080 - 358.03 / 2) * var(--u));
+  }
+}
