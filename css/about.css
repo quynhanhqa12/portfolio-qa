@@ -894,3 +894,17 @@ html:lang(vi) .service__name {
     display: none;
   }
 }
+
+/* one body size on every page (Quỳnh Anh, Dec 18): the bio and the service texts in Be Vietnam Pro
+   Regular at --fs-para (css/base.css: 18, 14 on phones); bold words stay bold */
+.about .about__bio,
+.about .service__text,
+.about__bio,
+.service__text {
+  font-size: var(--fs-para);
+  font-weight: var(--fw-regular);
+}
+
+.about__bio strong {
+  font-weight: var(--fw-bold);
+}

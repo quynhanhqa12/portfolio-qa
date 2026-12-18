@@ -52,6 +52,7 @@
   --fs-h4: 20px;                /* tags, meta, section labels */
   --fs-menu: 18px;              /* nav + Resume: 18 (Quỳnh Anh's note, Nov 7); 14 on phones */
   --fs-body: 16px;              /* paragraphs */
+  --fs-para: 18px;              /* every body paragraph, all pages: Be Vietnam Pro Regular (Dec 18); 14 on phones */
   --fs-small: 14px;             /* footer copyright, social links */
   --fs-logo-initial: 65.813px;  /* "Q" of the QA logo (Rouge Script) */
   --fs-logo: 52.606px;          /* "A" of the QA logo (Gilda Display) */
@@ -103,6 +104,8 @@
     --fs-h4: 16px;
     --fs-menu: 14px;
     --fs-small: 13px;
+    --fs-para: 14px;              /* the phone size Quỳnh Anh found comfortable (Dec 18) */
+    --fw-light: 400;              /* phones: every text Regular, bold stays bold (Dec 18) */
     --fs-logo-initial: 44px;
     --fs-logo: 36px;
   }

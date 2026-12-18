@@ -407,3 +407,11 @@
     text-align: justify;
   }
 }
+
+/* one body size on every page (Quỳnh Anh, Dec 18): Be Vietnam Pro Regular at --fs-para
+   (css/base.css: 18, 14 on phones) */
+.page-works .works__intro,
+.works__intro {
+  font-size: var(--fs-para);
+  font-weight: var(--fw-regular);
+}

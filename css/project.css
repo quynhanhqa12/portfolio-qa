@@ -575,3 +575,23 @@
     padding-top: 64px;
   }
 }
+
+/* one body size on every page (Quỳnh Anh, Dec 18): project paragraphs in Be Vietnam Pro Regular at
+   --fs-para (css/base.css: 18, 14 on phones); headings, captions and "Full Project here" keep theirs */
+.pband__text--para,
+.pflow__text {
+  font-size: var(--fs-para) !important;
+  font-weight: var(--fw-regular) !important;
+}
+
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .pm .pm__text--para {
+    font-size: var(--fs-para) !important;
+    font-weight: var(--fw-regular) !important;
+  }
+
+  /* text on a picture or a coloured panel keeps its size (Dec 18) */
+  .pm .pm__panel .pm__text--para {
+    font-size: 13px !important;
+  }
+}

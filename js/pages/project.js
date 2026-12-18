@@ -116,7 +116,8 @@ function renderBand(band, title, counter) {
     const captioned = art.blocks.some((block) => blockKind(block) === 'label');
     children.push(captioned ? el('div', { className: 'pband__scroll' }, area) : area);
   }
-  band.texts.forEach((block) => children.push(renderText(block, `${vars({ x: block.x, y: block.y - band.top, w: block.w })};${textStyle(block)}`)));
+  // body paragraphs take the one body size of the site (css/project.css .pband__text--para, Dec 18)
+  band.texts.forEach((block) => children.push(renderText(block, `${vars({ x: block.x, y: block.y - band.top, w: block.w })};${textStyle(block)}`, isBandPara(block, band) ? ' pband__text--para' : '')));
   children.push(renderPhone(band, title));
   return el('section', { className: 'pband', style: vars({ top: band.top - HEADER_H, h: band.bottom - band.top }) }, children);
 }
@@ -163,6 +164,10 @@ const blockText = (b) => (Array.isArray(b.runs) ? b.runs.map((r) => (typeof r ==
 const isFrame = (b) => Boolean(b.img || b.box);
 const isPara = (b) => !isFrame(b) && blockKind(b) === 'text' && blockText(b).trim().length > SHORT;
 const isBody = (b) => blockKind(b) === 'text' && !b.link; // body text, whatever its length (not headings, not "Full Project here")
+// a paragraph on the computer layout: not a short label (FRONT), not a link, and not text placed on
+// a picture or a coloured box (Quỳnh Anh, Dec 18: text on pictures keeps its Figma size)
+const isBandPara = (b, band) =>
+  isPara(b) && !b.link && !(band.art ? band.art.blocks : []).some((c) => isFrame(c) && within(b, c));
 const area = (b) => b.w * b.h;
 const within = (a, b, tol = 4) =>
   a.x >= b.x - tol && a.y >= b.y - tol && a.x + a.w <= b.x + b.w + tol && a.y + a.h <= b.y + b.h + tol;
