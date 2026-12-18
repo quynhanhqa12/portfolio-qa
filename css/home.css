@@ -913,3 +913,44 @@
     letter-spacing: var(--ls-script);
   }
 }
+
+/* ---------- the four tags on the Vietnamese site (Quỳnh Anh, Dec 18) ----------
+   Nhận diện thương hiệu / Vẽ minh hoạ / Thiết kế truyền thông / In ấn & Quảng cáo: longer words
+   than the English ones, so the pills are placed again so that none runs into another, the hover
+   arrow included. Computer: the same 18px type; Thiết kế truyền thông stays clear of the intro
+   text, so In ấn & Quảng cáo moves right. */
+@container home (min-aspect-ratio: 11 / 10) {
+  html[lang='vi'] .tag--print {
+    left: calc(1590 * var(--u)); /* 36px clear of Thiết kế truyền thông with its arrow out */
+  }
+}
+
+/* phones: 11px type instead of 10 so the Vietnamese accents read well; the top pair side by side,
+   Thiết kế truyền thông up on the girl's shoulder, In ấn & Quảng cáo below on the right (two long
+   pills do not fit side by side on a 375px screen; the English pair stays side by side) */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  html[lang='vi'] .home__comp .home__tags {
+    --u: calc(var(--q) * 0.6111); /* 18 * 0.6111 = 11px type, 43.5px pills */
+    --uf: var(--u);
+  }
+
+  html[lang='vi'] .tag--brand {
+    left: calc(-35 * var(--q));
+    top: calc(-28 * var(--q));
+  }
+
+  html[lang='vi'] .tag--illus {
+    left: calc(155 * var(--q));
+    top: calc(10.5 * var(--q));
+  }
+
+  html[lang='vi'] .tag--social {
+    left: calc(-40 * var(--q));
+    top: calc(130 * var(--q)); /* up on the girl's shoulder (Dec 18) */
+  }
+
+  html[lang='vi'] .tag--print {
+    left: calc(124 * var(--q));
+    top: calc(192.5 * var(--q)); /* the same line as the English bottom pair */
+  }
+}

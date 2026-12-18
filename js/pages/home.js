@@ -1,4 +1,4 @@
-import { t } from '../core/i18n.js?v=20261215m';
+import { t, LANG } from '../core/i18n.js?v=20261215m';
 import { bootPage, el, imageBox } from '../ui/shell.js?v=20261215m';
 import { worksUrl, projectUrl } from '../core/url.js';
 import { playIntro, skipIntro } from './home-intro.js?v=20261217b';
@@ -77,10 +77,10 @@ function renderArt() {
 // gently on its own beat; on hover the pill fills with its own colour and the text turns white.
 // Positions, colours and the motion live in css/home.css (.tag--brand / --illus / --social / --print).
 const TAGS = [
-  { key: 'brand', text: 'Brand Identity', category: 'brand-identity' },
-  { key: 'illus', text: 'Digital Illustration', category: 'digital-illustration' },
-  { key: 'social', text: 'Social Design', project: 'digital-social-design' },
-  { key: 'print', text: 'Print & Creative Ads', project: 'print-creative-ads' },
+  { key: 'brand', text: 'Brand Identity', text_vi: 'Nhận diện thương hiệu', category: 'brand-identity' },
+  { key: 'illus', text: 'Digital Illustration', text_vi: 'Vẽ minh hoạ', category: 'digital-illustration' },
+  { key: 'social', text: 'Social Design', text_vi: 'Thiết kế truyền thông', project: 'digital-social-design' },
+  { key: 'print', text: 'Print & Creative Ads', text_vi: 'In ấn & Quảng cáo', project: 'print-creative-ads' },
 ];
 
 // Brand Identity and Digital Illustration open Works on their category; Social Design and Print &
@@ -96,7 +96,7 @@ function renderTags() {
       el(
         'a',
         { className: `tag tag--${tag.key}`, href: tag.project ? projectUrl(tag.project) : worksUrl(tag.category) },
-        el('span', { className: 'tag__text' }, tag.text),
+        el('span', { className: 'tag__text' }, LANG === 'vi' ? tag.text_vi : tag.text),
         el('span', { className: 'tag__arrow', 'aria-hidden': 'true', html: TAG_ARROW })
       )
     )
