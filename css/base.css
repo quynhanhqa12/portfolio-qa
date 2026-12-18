@@ -823,3 +823,16 @@ a.social:focus-visible {
     align-items: center;
   }
 }
+
+/* body paragraphs, every page (Quỳnh Anh, Dec 18): justified, never a word broken with a hyphen
+   (hard to read); js/ui/justify.js keeps the spaces between words even */
+html body :is(.about__bio p, .about__bio, .service__text, .works__intro, .pband__text--para, .pflow__text, .pm__text--para) {
+  -webkit-hyphens: manual !important;
+  hyphens: manual !important;
+}
+
+/* "pretty" wrapping pulls a word down to the last line and stretches the line above it: off for
+   justified paragraphs; js/ui/justify.js keeps the last line from holding a single word */
+html body :is(.about__bio p, .works__intro, .pband__text--para, .pflow__text, .pm__text--para) {
+  text-wrap: wrap !important;
+}
