@@ -65,16 +65,25 @@ export function glideTo(target, { instant = false } = {}) {
     if (track) aim = scrollTopFor(target);
     window.scrollTo({ top: from + (aim - from) * ease(t), behavior: 'instant' });
     if (t < 1) frame = requestAnimationFrame(step);
-    else if (track) settle(target, 0);
+    else {
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      if (track) settle(target, 0);
+    }
   };
   frame = requestAnimationFrame(step);
   // a wheel / touch from the visitor takes over at once
-  const stop = () => {
+  // (a wheel the page has already taken for a glide of its own, the computer home page stepping
+  // between Home and Works, Dec 18, does not)
+  const stop = (event) => {
+    if (event?.defaultPrevented) return;
     cancelAnimationFrame(frame);
     settleRun++;
+    window.removeEventListener('wheel', stop);
+    window.removeEventListener('touchstart', stop);
   };
-  window.addEventListener('wheel', stop, { once: true, passive: true });
-  window.addEventListener('touchstart', stop, { once: true, passive: true });
+  window.addEventListener('wheel', stop, { passive: true });
+  window.addEventListener('touchstart', stop, { passive: true });
 }
 
 /** Make links to `#id` on this page glide instead of jumping. */

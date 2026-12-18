@@ -186,10 +186,64 @@ function render(data, root) {
   const intro = playIntro();
   if (!PHONE) intro.then(() => hintTags(root)); // phones: the tags fill on their own as they float (CSS)
   if (PHONE) stackPages(data, root);
+  else stackWorks(data, root);
+}
+
+// Computers (Quỳnh Anh, Dec 18): Works follows Home on this page, one screen each, so scrolling down
+// from Home goes on into Works. About and Contact stay pages of their own. The header lets the
+// glows of Home show through it until the page scrolls, then takes its colour again.
+async function stackWorks(data, root) {
+  const [{ renderWorks }, { glideLinks, glideTo, scrollTopFor }] = await Promise.all([
+    import('./works.js?v=20261218a'),
+    import('../ui/glide.js?v=20261218b'),
+  ]);
+  document.body.classList.add('is-stack-web');
+  const header = document.getElementById('site-header');
+  const setHeader = () => document.documentElement.style.setProperty('--stack-hdr', `${header?.offsetHeight || 0}px`);
+  setHeader();
+  window.addEventListener('resize', setHeader);
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 2);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const worksRoot = el('div');
+  root.append(el('section', { className: 'page-works stack__works', id: 'works' }, worksRoot));
+  renderWorks(data, worksRoot, { embedded: true });
+
+  // Works in the menu goes down this page instead of to works.html
+  header?.querySelectorAll('a[href="works.html"]').forEach((link) => link.setAttribute('href', '#works'));
+  glideLinks('a[href^="#"]');
+
+  // one turn of the wheel (or one swipe on a trackpad) glides the whole way: down from Home to Works,
+  // up from Works to Home. The rest of that swipe is swallowed while the page glides; once on Works,
+  // the wheel down moves the row of projects sideways as on works.html.
+  const home = root.querySelector('.home');
+  const works = root.querySelector('#works');
+  let busyUntil = 0;
+  document.addEventListener(
+    'wheel',
+    (event) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
+      if (event.target.closest?.('.filter')) return; // the category list scrolls on its own
+      const now = performance.now();
+      if (now < busyUntil) {
+        event.preventDefault();
+        busyUntil = Math.max(busyUntil, now + 200); // until the swipe has died away
+        return;
+      }
+      const worksTop = scrollTopFor(works);
+      if (event.deltaY > 0 && window.scrollY < worksTop - 2) glideTo(works);
+      else if (event.deltaY < 0 && window.scrollY > 2) glideTo(home);
+      else return;
+      event.preventDefault();
+      busyUntil = now + 900;
+    },
+    { capture: true, passive: false }
+  );
 }
 
 // Phones (Quỳnh Anh's note, Dec 16): Home, then Works, About and Contact under it, one page to
-// scroll to the end. Computers keep the one-screen Home, Works and About pages as they were.
+// scroll to the end. Computers: Home and Works only (stackWorks, Dec 18).
 // The query is the phone query of works.css / about.css; index.html loads their CSS with it.
 const PHONE = window.matchMedia(
   '(max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none)'
@@ -197,9 +251,9 @@ const PHONE = window.matchMedia(
 
 async function stackPages(data, root) {
   const [{ renderWorks }, { mountAbout }, { glideLinks }] = await Promise.all([
-    import('./works.js?v=20261216g'),
-    import('./about.js?v=20261218b'),
-    import('../ui/glide.js?v=20261216b'),
+    import('./works.js?v=20261218a'),
+    import('./about.js?v=20261218d'),
+    import('../ui/glide.js?v=20261218b'),
   ]);
   document.body.classList.add('is-stack');
   const header = document.getElementById('site-header');
@@ -229,4 +283,4 @@ async function stackPages(data, root) {
 }
 
 // the intro overlay must never outlive a failed boot (fatal panel instead of a page)
-bootPage('home', render, { projects: PHONE }).finally(skipIntro);
+bootPage('home', render, { projects: true }).finally(skipIntro);

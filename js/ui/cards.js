@@ -27,6 +27,9 @@ export function scrollSidewaysOnWheel(row) {
     (event) => {
       if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return; // pinch, trackpad swipe
       if (row.scrollWidth <= row.clientWidth) return;
+      // computer home page, Works under Home (Dec 18): once the page has scrolled down to Works, a
+      // wheel upward goes back up to Home instead of moving the row
+      if (event.deltaY < 0 && window.scrollY > 0) return;
       event.preventDefault();
       row.scrollLeft += event.deltaY;
     },

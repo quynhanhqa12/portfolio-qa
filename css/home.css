@@ -954,3 +954,41 @@
     top: calc(192.5 * var(--q)); /* the same line as the English bottom pair */
   }
 }
+
+/* ---------- computer: Works under Home (Quỳnh Anh, Dec 18) ----------
+   home.js (stackWorks) adds .is-stack-web and the Works section. Each takes one screen under the
+   sticky header (--stack-hdr: its height), so scrolling down from Home brings Works up whole.
+   The header stays see-through over Home's glows at the top and takes the page colour once the
+   page scrolls, so Works never slides under the menu. */
+@media (min-width: 481px), (hover: hover) and (pointer: fine) {
+  .page-home.is-stack-web {
+    display: block;
+    height: auto;
+  }
+
+  .page-home.is-stack-web .home,
+  .page-home.is-stack-web .stack__works {
+    height: calc(100 * var(--vh) - var(--stack-hdr, 139px));
+  }
+
+  /* the pink glow at the bottom right of Home spills a little way into Works, fading out (Dec 18) */
+  .page-home.is-stack-web .home__glow {
+    bottom: -260px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 300px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 300px), transparent);
+  }
+
+  /* the box Works is drawn in fills the section, as #app does on works.html */
+  .page-home.is-stack-web .stack__works > div {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .page-home.is-stack-web .site-header {
+    transition: background-color var(--t-hover, 0.3s) ease;
+  }
+
+  .page-home.is-stack-web .site-header.is-scrolled {
+    background: var(--color-bg);
+  }
+}
