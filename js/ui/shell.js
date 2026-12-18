@@ -2,7 +2,7 @@
 import { loadData, DataError } from '../core/data.js';
 import { validateData, resolveImage } from '../core/model.js';
 import { loadProjects } from '../core/projects.js?v=20261215m';
-import { LANG, LANGS, localize, t } from '../core/i18n.js?v=20261218a';
+import { LANG, LANGS, localize, t } from '../core/i18n.js?v=20261218b';
 
 const GENERIC_ERROR = 'Đã có lỗi khi hiển thị trang. Mở Console để xem chi tiết.';
 
@@ -102,7 +102,7 @@ const MENU = [
 
 /** EN / VI in the top-right corner, next to Resume (Quỳnh Anh's request, Dec 15): menu size and colour,
  *  the current language bold black, the other one a link to this same page in that language (it is
- *  remembered for the rest of the visit, js/core/i18n.js), bold and orange on hover. */
+ *  remembered for next visits, js/core/i18n.js), bold and orange on hover. */
 function renderLangSwitch() {
   const items = LANGS.map((lang) => {
     const label = lang.toUpperCase();
