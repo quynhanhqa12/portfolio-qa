@@ -1057,7 +1057,7 @@
 @container home (min-aspect-ratio: 11 / 10) {
   @media (min-width: 481px), (hover: hover) and (pointer: fine) {
     .home__titles {
-      bottom: max(56px, calc(112 * var(--u)));
+      bottom: max(64px, calc(134 * var(--u))); /* 22px higher (Dec 18): more air above the cue */
     }
 
     .home__cue {
