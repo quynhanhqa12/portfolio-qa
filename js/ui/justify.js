@@ -25,6 +25,7 @@ function words(p, keepBreaks, scale) {
   let lastNode = null;
   let lastEnd = 0;
   let joined = false; // the next word follows a dash with no space: a place to break, not a space
+  let glued = false;
   while (walk.nextNode()) {
     const node = walk.currentNode;
     const text = node.data;
@@ -38,9 +39,11 @@ function words(p, keepBreaks, scale) {
           cur = null;
         }
         joined = false;
+        glued = ch === '\u00a0'; // a no-break space: the next word stays on this line
         if (ch === '\n' && keepBreaks && out.length) out[out.length - 1].breaks += 1;
       } else {
-        if (!cur) cur = { startNode: node, startOff: i, breaks: 0, joined };
+        if (!cur) cur = { startNode: node, startOff: i, breaks: 0, joined, glued };
+        glued = false;
         joined = false;
         lastNode = node;
         lastEnd = i + 1;
@@ -61,6 +64,9 @@ function words(p, keepBreaks, scale) {
     cur.endOff = lastEnd;
     out.push(cur);
   }
+  // the phone pages keep the last three words together (project.js glueTail): the line breaking
+  // here keeps the last line from holding one word, so those are plain spaces again
+  if (p.closest('.pm')) for (const w of out.slice(-2)) w.glued = false;
   const range = document.createRange();
   for (const w of out) {
     range.setStart(w.startNode, w.startOff);
@@ -68,14 +74,33 @@ function words(p, keepBreaks, scale) {
     let width = 0;
     for (const r of range.getClientRects()) width += r.width;
     w.width = width / scale;
+    w.text = range.toString();
   }
   return out;
+}
+
+// breaks that read well (Quỳnh Anh, Dec 18: "cắt xuống dòng tách phải hợp lí về ý nghĩa"): a line
+// should not end on a word that leads into the next one (an article, a preposition, a conjunction,
+// "của", "và", "các" …); after a comma, a full stop or a dash is the best place to go to the next line
+const LEADS = new Set(
+  ('a an the of to and or but nor with for in on at by from into onto as than that this these those its their our your his her my ' +
+    'is are was were be been who which while so if via per each every both such ' +
+    'của và các những với cho trong một là để mà thì như được có từ theo về khi này nên hay hoặc cùng tại bởi vì do trên dưới sự việc')
+    .split(' ')
+);
+const bare = (text) => text.toLowerCase().replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '');
+function breakCost(last, next) {
+  if (/[,.;:!?\u2014\u2013)”"]$/.test(last.text)) return 0;
+  let c = 2; // in the middle of a phrase
+  if (LEADS.has(bare(last.text))) c += 10; // "… the" \n "app": the reader is left hanging
+  if (next && /^[A-ZĐ]/.test(next.text) && /^[A-ZĐ]/.test(last.text)) c += 10; // a name split in two (Lunar \n New Year)
+  return c;
 }
 
 /** Line breaks for one run of words (between written line breaks): the set whose stretched
  *  spaces stay closest to normal, the widest one counting most; no single word on the last line
  *  when it can be helped. Returns the index of the first word of each line. */
-function breakLines(ws, width, space) {
+function breakLines(ws, width, space, glue = true) {
   const n = ws.length;
   const cost = new Array(n + 1).fill(Infinity);
   const from = new Array(n + 1).fill(0);
@@ -98,6 +123,8 @@ function breakLines(ws, width, space) {
       } else {
         const ratio = (width - sum) / (gaps * space); // how wide each space becomes
         c = (Math.max(ratio, 1 / ratio) - 1) ** 3 * 100;
+        c += breakCost(ws[j - 1], ws[j]);
+        if (glue && ws[j].glued) c += 1000; // inside "app icon", "Lunar New Year" …: only when nothing else will do
       }
       if (cost[i] + c < cost[j]) {
         cost[j] = cost[i] + c;
@@ -116,15 +143,8 @@ function layout(p) {
   if (!p.isConnected) return;
   // start again from the paragraph as written
   if (originals.has(p)) p.replaceChildren(...originals.get(p).map((node) => node.cloneNode(true)));
-  else {
-    // no-break spaces (pasted from Figma, or the phone pages' "keep the last words together")
-    // would glue words into blocks: plain spaces; the line breaking keeps the last line whole
-    const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) {
-      if (walk.currentNode.data.includes(' ')) walk.currentNode.data = walk.currentNode.data.replace(/ /g, ' ');
-    }
-    originals.set(p, [...p.childNodes].map((node) => node.cloneNode(true)));
-  }
+  // no-break spaces stay: they mark words that belong together ("app icon"), see words()
+  else originals.set(p, [...p.childNodes].map((node) => node.cloneNode(true)));
   delete p.dataset.justify;
   if (!p.getClientRects().length) return;
   const cs = getComputedStyle(p);
