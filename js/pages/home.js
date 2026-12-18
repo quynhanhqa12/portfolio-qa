@@ -1,5 +1,5 @@
-import { t, LANG } from '../core/i18n.js?v=20261215m';
-import { bootPage, el, imageBox } from '../ui/shell.js?v=20261215m';
+import { t, LANG } from '../core/i18n.js?v=20261218a';
+import { bootPage, el, imageBox } from '../ui/shell.js?v=20261218a';
 import { worksUrl, projectUrl } from '../core/url.js';
 import { playIntro, skipIntro } from './home-intro.js?v=20261217b';
 
@@ -194,7 +194,7 @@ function render(data, root) {
 // glows of Home show through it until the page scrolls, then takes its colour again.
 async function stackWorks(data, root) {
   const [{ renderWorks }, { glideLinks, glideTo, scrollTopFor }] = await Promise.all([
-    import('./works.js?v=20261218a'),
+    import('./works.js?v=20261218b'),
     import('../ui/glide.js?v=20261218b'),
   ]);
   document.body.classList.add('is-stack-web');
@@ -251,8 +251,8 @@ const PHONE = window.matchMedia(
 
 async function stackPages(data, root) {
   const [{ renderWorks }, { mountAbout }, { glideLinks }] = await Promise.all([
-    import('./works.js?v=20261218a'),
-    import('./about.js?v=20261218d'),
+    import('./works.js?v=20261218b'),
+    import('./about.js?v=20261218e'),
     import('../ui/glide.js?v=20261218b'),
   ]);
   document.body.classList.add('is-stack');

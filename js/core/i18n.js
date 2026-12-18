@@ -10,17 +10,22 @@
 // have no Vietnamese accents, and Quỳnh Anh chose to keep them as in the Figma design.
 //
 // The language comes from ?lang=vi / ?lang=en in the address (that also remembers it), else the
-// last choice on this device, else English. No DOM work here apart from <html lang>.
+// choice made earlier in this visit (this tab), else English: every new visit, phone or computer,
+// starts in English and the visitor can switch to Vietnamese (Quỳnh Anh, Dec 18; until then the
+// choice was kept on the device for good). No DOM work here apart from <html lang>.
 
 const KEY = 'qa-lang';
 export const LANGS = ['en', 'vi'];
+// the visit's choice: sessionStorage, gone once the tab is closed
+const store = () => window.sessionStorage;
 
 function readLang() {
   let lang = null;
   try {
     lang = new URLSearchParams(location.search).get('lang');
-    if (LANGS.includes(lang)) localStorage.setItem(KEY, lang);
-    else lang = localStorage.getItem(KEY);
+    if (LANGS.includes(lang)) store().setItem(KEY, lang);
+    else lang = store().getItem(KEY);
+    localStorage.removeItem(KEY); // the choice kept on the device before Dec 18
   } catch {
     // private mode / no storage: English unless the address says otherwise
   }
@@ -34,7 +39,7 @@ if (typeof document !== 'undefined') document.documentElement.lang = LANG;
 export function setLang(lang) {
   if (!LANGS.includes(lang) || lang === LANG) return;
   try {
-    localStorage.setItem(KEY, lang);
+    store().setItem(KEY, lang);
   } catch {
     // no storage: the address below still carries it
   }
