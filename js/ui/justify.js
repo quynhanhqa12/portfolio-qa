@@ -137,6 +137,14 @@ function breakLines(ws, width, space, glue = true) {
   return starts;
 }
 
+// a desktop paragraph centred on the page (on the pictures around it), not set in a column beside one
+function isCentred(p) {
+  if (!p.classList.contains('pband__text--para') || p.closest('.pm')) return false;
+  const box = p.getBoundingClientRect();
+  const page = p.closest('.pband')?.getBoundingClientRect();
+  return !!page && Math.abs(box.left + box.width / 2 - (page.left + page.width / 2)) < page.width * 0.03;
+}
+
 const originals = new WeakMap();
 
 function layout(p) {
@@ -151,6 +159,7 @@ function layout(p) {
   if (cs.textAlign !== 'justify') return;
 
   p.style.paddingRight = '';
+  p.style.paddingLeft = '';
   const full = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   // a normal space in this paragraph's own font, measured in place ("x x" less "xx")
   const probe = document.createElement('span');
@@ -231,7 +240,16 @@ function layout(p) {
     }
   }
   const { lines, worst } = best;
-  if (bestCut) p.style.paddingRight = `${parseFloat(cs.paddingRight) + full * bestCut}px`;
+  if (bestCut) {
+    // a narrower measure keeps a centred paragraph centred (Quỳnh Anh, Dec 18: the first paragraph of
+    // every project sits on the centre of the picture above it, and so do the Tet 2026 ones below
+    // the pictures): the space is shared by both sides; a paragraph in a column keeps its left edge
+    const cut = full * bestCut;
+    if (isCentred(p)) {
+      p.style.paddingLeft = `${parseFloat(cs.paddingLeft) + cut / 2}px`;
+      p.style.paddingRight = `${parseFloat(cs.paddingRight) + cut / 2}px`;
+    } else p.style.paddingRight = `${parseFloat(cs.paddingRight) + cut}px`;
+  }
 
   // each line in a block of its own, justified edge to edge (the last line of a run left as is);
   // a copy of the words of the line, bold and links included, then the paragraph is rebuilt

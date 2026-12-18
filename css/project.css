@@ -491,6 +491,11 @@
     margin-top: 12px;
   }
 
+  /* a body text after a captioned picture: the same 24px as between every picture and text (Dec 18) */
+  .pm > :has(.pm__cap) + .pm__text--para {
+    margin-top: 8px;
+  }
+
   .pm__comp {
     position: relative;
     overflow: hidden;

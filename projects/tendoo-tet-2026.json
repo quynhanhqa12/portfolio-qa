@@ -13,7 +13,7 @@
  "cover": "images/projects/tendoo-tet-2026/cover.webp",
  "order": 3,
  "figma": "4800:8270",
- "height": 4823,
+ "height": 4754,
  "titleWidth": 440.5,
  "blocks": [
   {
@@ -28,7 +28,7 @@
    "text": "To celebrate the 2026 Lunar New Year (Tet), Tendoo wanted to refresh its mobile and desktop interfaces—including the splash screen, app icon, and navigation bar. The goal was to welcome Vietnamese users into a warm, joyful, and prosperous new year while keeping the app visually engaging.",
    "text_vi": "Đón Tết 2026, Tendoo làm mới giao diện di động và máy tính, gồm màn hình khởi động, icon ứng dụng và thanh điều hướng, mang đến cho người dùng một năm mới ấm áp, vui tươi và sung túc.",
    "align": "justify",
-   "x": 660,
+   "x": 651,
    "y": 1050,
    "w": 608,
    "h": 87,
@@ -120,16 +120,18 @@
    "text": "I designed a festive theme centered around warm, cozy tones that blend Tet’s lucky red with Tendoo’s signature red. The custom app icon features delicate peach blossom motifs to make it stand out vibrantly on phone home screens",
    "text_vi": "Chủ đề Tết dùng tông màu ấm, kết hợp đỏ may mắn của ngày Tết với đỏ đặc trưng của Tendoo. Icon ứng dụng được điểm xuyết hoa đào, nổi bật trên màn hình điện thoại.",
    "align": "justify",
-   "x": 660,
+   "x": 617,
+   "x_vi": 692,
    "y": 2791.8,
-   "w": 608,
+   "w": 684,
+   "w_vi": 534,
    "h": 39,
    "size": 17
   },
   {
    "img": "images/projects/tendoo-tet-2026/08.webp",
    "x": 205.7,
-   "y": 2942.8,
+   "y": 2919.8,
    "w": 1507.3,
    "h": 518.7
   },
@@ -137,16 +139,18 @@
    "text": "Across the mobile and desktop interfaces, subtle \"2026\" typography and fireworks create a celebratory atmosphere without cluttering the workspace. Even the navigation bar was refreshed with brighter, livelier colors and a peach blossom accent on the main button, delivering a cohesive and culturally resonant holiday experience.",
    "text_vi": "Chữ \"2026\" và pháo hoa tạo không khí lễ hội mà không làm rối giao diện. Thanh điều hướng cũng tươi sáng hơn, có điểm nhấn hoa đào trên nút chính, mang lại trải nghiệm Tết đồng bộ và gần gũi.",
    "align": "justify",
-   "x": 660,
-   "y": 3521.4,
-   "w": 608,
+   "x": 419,
+   "x_vi": 632.5,
+   "y": 3498.4,
+   "w": 1080,
+   "w_vi": 653,
    "h": 60,
    "size": 17
   },
   {
    "img": "images/projects/tendoo-tet-2026/09.webp",
    "x": 205.7,
-   "y": 3695.4,
+   "y": 3626.4,
    "w": 1533,
    "h": 753.4
   }
