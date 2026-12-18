@@ -992,3 +992,116 @@
     background: var(--color-bg);
   }
 }
+
+/* ---------- computer: "Scroll to explore my work" and the tags' hover text (Quỳnh Anh, Dec 18) ----------
+   The cue sits under the bottom titles, which move up 34px to leave it room; its arrow bounces 4px
+   down on a 2s beat, like the round arrow of the phone page. home.js shows it once the intro is
+   over (.is-on) and fades it as the page scrolls to Works (--cue-fade). */
+.tag__hover,
+.home__cue {
+  display: none;
+}
+
+@media (min-width: 481px), (hover: hover) and (pointer: fine) {
+  /* the tag's name and "View project ↗" share one cell, centred: the pill keeps one width, the two
+     cross-fade; the arrow comes with the hover text instead of sliding out after it */
+  .tag__arrow {
+    display: none;
+  }
+
+  .tag__hover-arrow {
+    display: block;
+    flex: none;
+    width: calc(14 * var(--u));
+    height: calc(14 * var(--u));
+  }
+
+  .tag__hover-arrow svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tag__label {
+    display: grid;
+    justify-items: center;
+  }
+
+  .tag__text,
+  .tag__hover {
+    display: block;
+    grid-area: 1 / 1;
+    transition: opacity var(--t-hover) var(--ease-soft);
+  }
+
+  .tag__hover {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    opacity: 0;
+  }
+
+  .tag:hover .tag__text,
+  .tag:focus-visible .tag__text,
+  .tag.is-hint .tag__text {
+    opacity: 0;
+  }
+
+  .tag:hover .tag__hover,
+  .tag:focus-visible .tag__hover,
+  .tag.is-hint .tag__hover {
+    opacity: 1;
+  }
+}
+
+@container home (min-aspect-ratio: 11 / 10) {
+  @media (min-width: 481px), (hover: hover) and (pointer: fine) {
+    .home__titles {
+      bottom: max(56px, calc(112 * var(--u)));
+    }
+
+    .home__cue {
+      position: absolute;
+      bottom: max(14px, calc(26 * var(--u)));
+      left: 50%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(8 * var(--u));
+      padding: 4px 12px;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: max(13px, calc(16 * var(--uf)));
+      font-weight: var(--fw-light);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%);
+      transition:
+        opacity 0.5s var(--ease-soft),
+        color var(--t-hover) var(--ease-soft);
+    }
+
+    .home__cue.is-on {
+      opacity: var(--cue-fade, 1);
+      pointer-events: auto;
+    }
+
+    .home__cue:hover,
+    .home__cue:focus-visible {
+      color: var(--color-accent);
+    }
+
+    .home__cue-arrow svg {
+      --lift: -4px; /* 4px down */
+      display: block;
+      width: max(9px, calc(12 * var(--u)));
+      height: max(16px, calc(22 * var(--u)));
+      animation: drift 2s ease-in-out infinite;
+      will-change: translate;
+    }
+  }
+}

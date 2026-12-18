@@ -88,6 +88,12 @@ const TAGS = [
 // So people see they are links (Quỳnh Anh's choice, Dec 17):
 // a small arrow slides out beside the text on hover, and once the intro is over the four tags
 // fill one after another, a single time, as a hint (hintTags).
+// a category tag opens Works on several projects, a project tag one project
+function tagHoverText(tag) {
+  if (LANG === 'vi') return 'Xem dự án';
+  return tag.project ? 'View project' : 'View projects';
+}
+
 function renderTags() {
   return el(
     'nav',
@@ -96,7 +102,18 @@ function renderTags() {
       el(
         'a',
         { className: `tag tag--${tag.key}`, href: tag.project ? projectUrl(tag.project) : worksUrl(tag.category) },
-        el('span', { className: 'tag__text' }, LANG === 'vi' ? tag.text_vi : tag.text),
+        el(
+          'span',
+          { className: 'tag__label' },
+          el('span', { className: 'tag__text' }, LANG === 'vi' ? tag.text_vi : tag.text),
+          // computer hover (Quỳnh Anh, Dec 18): the name gives way to "View project(s)", same colours
+          el(
+            'span',
+            { className: 'tag__hover', 'aria-hidden': 'true' },
+            tagHoverText(tag),
+            el('span', { className: 'tag__hover-arrow', html: TAG_ARROW })
+          )
+        ),
         el('span', { className: 'tag__arrow', 'aria-hidden': 'true', html: TAG_ARROW })
       )
     )
@@ -143,6 +160,22 @@ function renderGlow() {
   return el('div', { className: 'home__glow', 'aria-hidden': 'true' }, ['a', 'b', 'c'].map((k) => el('span', { className: `glow glow--${k}` }, layers(k))));
 }
 
+// computer (Quỳnh Anh, Dec 18): "Scroll to explore my work" under the bottom titles, a thin arrow
+// bouncing under it on the beat of the phone's round arrow. It shows once the intro is over, fades
+// as the page scrolls down to Works (stackWorks) and glides there when clicked.
+const CUE_ARROW =
+  '<svg viewBox="0 0 12 22" fill="none" aria-hidden="true" focusable="false">' +
+  '<path d="M6 1V20M6 20L1.5 15.5M6 20L10.5 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderCue() {
+  return el(
+    'a',
+    { className: 'home__cue', href: '#works' },
+    el('span', { className: 'home__cue-text' }, LANG === 'vi' ? 'Cuộn xuống để xem dự án' : 'Scroll to explore my work'),
+    el('span', { className: 'home__cue-arrow', 'aria-hidden': 'true', html: CUE_ARROW })
+  );
+}
+
 function renderTitles(site) {
   const titles = Array.isArray(site.titles) ? site.titles.filter(Boolean) : [];
   if (!titles.length) return null;
@@ -179,12 +212,14 @@ function render(data, root) {
           renderTags(), // phones too (Dec 17), round the drawing
           PHONE ? null : renderIntro() // replaces "Take a look at my work" (Quỳnh Anh, Dec 17)
         ),
-        renderTitles(site)
+        renderTitles(site),
+        PHONE ? null : renderCue()
       )
     )
   );
   const intro = playIntro();
   if (!PHONE) intro.then(() => hintTags(root)); // phones: the tags fill on their own as they float (CSS)
+  if (!PHONE) intro.then(() => root.querySelector('.home__cue')?.classList.add('is-on'));
   if (PHONE) stackPages(data, root);
   else stackWorks(data, root);
 }
@@ -202,7 +237,12 @@ async function stackWorks(data, root) {
   const setHeader = () => document.documentElement.style.setProperty('--stack-hdr', `${header?.offsetHeight || 0}px`);
   setHeader();
   window.addEventListener('resize', setHeader);
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 2);
+  const cue = root.querySelector('.home__cue');
+  const onScroll = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 2);
+    // the cue fades over the first 160px of the way down to Works
+    cue?.style.setProperty('--cue-fade', String(Math.max(0, 1 - window.scrollY / 160)));
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
