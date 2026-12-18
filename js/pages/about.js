@@ -193,8 +193,14 @@ function render(data, root, embedded = false) {
       el(
         'div',
         { className: 'about__stage' },
-        // computer: the two soft glows of Figma 4007:2450 (Dec 17); hidden on phones and tablets
-        el('div', { className: 'about__glow', 'aria-hidden': 'true' }, el('span', { className: 'glow glow--a' }), el('span', { className: 'glow glow--b' })),
+        // computer: the two soft glows of Figma 4007:2450 (Dec 17); phones: two of their own (Dec 18,
+        // css/about.css); none on tablets
+        el(
+          'div',
+          { className: 'about__glow', 'aria-hidden': 'true' },
+          el('span', { className: 'glow glow--a' }),
+          el('span', { className: 'glow glow--b' })
+        ),
         renderTitle(),
         renderBio(about.bio),
         renderResumeButton(site),

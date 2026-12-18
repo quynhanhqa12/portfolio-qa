@@ -908,3 +908,78 @@ html:lang(vi) .service__name {
 .about__bio strong {
   font-weight: var(--fw-bold);
 }
+
+/* ---------- phones: two soft glows round the first screen (Quỳnh Anh, Dec 18) ----------
+   A pink-orange one down the left edge beside the title and the photo, and an orange one in the
+   top right corner under the header.
+   Each is a blurred ellipse mostly off the screen, so only its soft edge shows. The layer starts at
+   the header's lower edge and fades in over 40px, so the header never cuts a glow with a line. */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .about .about__glow {
+    display: block;
+    position: absolute;
+    top: -32px; /* the stage starts 32px under the header */
+    left: 0;
+    right: 0;
+    height: 900px;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40px);
+    mask-image: linear-gradient(to bottom, transparent, #000 40px);
+  }
+
+  .about__glow .glow {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(var(--ga, 180deg), var(--g1), var(--g2));
+    transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+    filter: blur(var(--b));
+  }
+
+  /* left edge, from the title down past the top of the photo: pink at the top, orange below */
+  .about__glow .glow--a {
+    left: -50px;
+    top: 140px;
+    width: 190px;
+    height: 330px;
+    --r: 14deg;
+    --g1: #ffb1fc;
+    --g2: #ff9a5c;
+    --b: 38px;
+  }
+
+  /* top right corner, just under the header */
+  .about__glow .glow--b {
+    left: calc(100% + 14px);
+    top: 30px;
+    width: 170px;
+    height: 100px;
+    --r: -12deg;
+    --ga: 200deg;
+    --g1: #ffd5bd;
+    --g2: #ff8b48;
+    --b: 26px;
+  }
+}
+
+/* phones, About under Works on the home page (Dec 18): no header right above it here, so the layer
+   reaches 300px up into Works and the glows spill softly over the end of that section */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .stack__about .about .about__glow {
+    top: -332px;
+    height: 1200px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 220px);
+    mask-image: linear-gradient(to bottom, transparent, #000 220px);
+  }
+
+  .stack__about .about__glow .glow--a {
+    top: 420px;
+    left: -50px;
+    height: 460px; /* reaches up into Works */
+  }
+
+  .stack__about .about__glow .glow--b {
+    top: 330px;
+  }
+}
