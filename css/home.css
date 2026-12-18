@@ -508,14 +508,14 @@
   /* Figma 5570-4259: Be Vietnam Pro Medium 22, 3% apart, 28 between lines, centred at x=959.5,
      y=726 */
   .home__intro {
-    top: calc(var(--y0) + 370 * var(--u));
+    top: calc(var(--y0) + 350 * var(--u)); /* 20px higher (Dec 18) */
     left: calc(var(--x0) + 697 * var(--u));
     width: calc(525 * var(--u));
     margin: 0;
     font-family: var(--font-body);
-    font-size: calc(20 * var(--uf)); /* Figma 22, 2px smaller (Quỳnh Anh, Dec 17) */
+    font-size: calc(18 * var(--uf)); /* Figma 22: 20 (Dec 17), then 18 (Quỳnh Anh, Dec 18) */
     font-weight: 500;
-    line-height: calc(26 * var(--u)); /* 28 in Figma, kept in step with the type */
+    line-height: calc(24 * var(--u)); /* 28 in Figma, kept in step with the type */
     letter-spacing: 0.03em;
     text-align: center;
     color: #1c1a17;
