@@ -217,7 +217,15 @@ function chaseCursor(root) {
   const tip = el(
     'div',
     { className: 'home__chaser', 'aria-hidden': 'true' },
-    el('span', { className: 'home__chaser-text' }, LANG === 'vi' ? 'Phần thú vị ở dưới này' : 'The fun part is down here'),
+    // "SCROLL." first, in capitals (Quỳnh Anh, Dec 21)
+    el(
+      'span',
+      { className: 'home__chaser-text' },
+      // Vietnamese: one plain sentence, no capitals (Quỳnh Anh, Dec 21)
+      ...(LANG === 'vi'
+        ? ['Hãy kéo xuống, điều thú vị ở dưới nè!']
+        : [el('b', { className: 'home__chaser-lead' }, 'SCROLL.'), ' The fun part is down here'])
+    ),
     el('span', { className: 'home__chaser-arrow', html: CHASER_ARROW })
   );
   home.append(tip);
