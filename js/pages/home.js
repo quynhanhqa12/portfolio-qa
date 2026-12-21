@@ -203,6 +203,66 @@ function render(data, root) {
   else stackWorks(data, root);
 }
 
+// Computer (Quỳnh Anh, Dec 21): with the mouse in the lower half of Home, a small note follows it,
+// "The fun part is down here" and a bouncing arrow, saying there is more below. It sits under and to
+// the right of the pointer (to its left near the right edge, above it near the bottom edge), never
+// over a link (the tags, the menu), and goes once the page has scrolled down to Works.
+const CHASER_ARROW =
+  '<svg viewBox="0 0 12 20" fill="none" aria-hidden="true" focusable="false">' +
+  '<path d="M6 1V18M6 18L1.5 13.5M6 18L10.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function chaseCursor(root) {
+  const home = root.querySelector('.home');
+  if (!home) return;
+  const tip = el(
+    'div',
+    { className: 'home__chaser', 'aria-hidden': 'true' },
+    el('span', { className: 'home__chaser-text' }, LANG === 'vi' ? 'Phần thú vị ở dưới này' : 'The fun part is down here'),
+    el('span', { className: 'home__chaser-arrow', html: CHASER_ARROW })
+  );
+  home.append(tip);
+
+  let x = 0;
+  let y = 0;
+  let tx = 0;
+  let ty = 0;
+  let frame = 0;
+  let shown = false;
+  const step = () => {
+    // eases after the pointer, a little behind it
+    x += (tx - x) * 0.2;
+    y += (ty - y) * 0.2;
+    tip.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    frame = Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
+  };
+  const show = (on) => {
+    if (on === shown) return;
+    shown = on;
+    tip.classList.toggle('is-on', on);
+  };
+
+  home.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    // the pointer in Home's own (unzoomed) pixels: fit.js zooms the page
+    const box = home.getBoundingClientRect();
+    const k = home.offsetWidth / box.width;
+    const px = (event.clientX - box.left) * k;
+    const py = (event.clientY - box.top) * k;
+    const w = tip.offsetWidth;
+    const h = tip.offsetHeight;
+    tx = px + 20 + w > home.offsetWidth - 16 ? px - 16 - w : px + 20;
+    ty = py + 24 + h > home.offsetHeight - 12 ? py - 16 - h : py + 24;
+    if (!shown) {
+      x = tx;
+      y = ty;
+    }
+    if (!frame) frame = requestAnimationFrame(step);
+    show(py > home.offsetHeight / 2 && !event.target.closest?.('a, button') && window.scrollY < 40);
+  });
+  home.addEventListener('pointerleave', () => show(false));
+  window.addEventListener('scroll', () => window.scrollY >= 40 && show(false), { passive: true });
+}
+
 // Computers (Quỳnh Anh, Dec 18): Works follows Home on this page, one screen each, so scrolling down
 // from Home goes on into Works. About and Contact stay pages of their own. The header lets the
 // glows of Home show through it until the page scrolls, then takes its colour again.
@@ -212,6 +272,7 @@ async function stackWorks(data, root) {
     import('../ui/glide.js?v=20261218b'),
   ]);
   document.body.classList.add('is-stack-web');
+  chaseCursor(root);
   const header = document.getElementById('site-header');
   const setHeader = () => document.documentElement.style.setProperty('--stack-hdr', `${header?.offsetHeight || 0}px`);
   setHeader();
