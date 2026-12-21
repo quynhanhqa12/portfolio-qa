@@ -508,14 +508,14 @@
   /* Figma 5570-4259: Be Vietnam Pro Medium 22, 3% apart, 28 between lines, centred at x=959.5,
      y=726 */
   .home__intro {
-    top: calc(var(--y0) + 350 * var(--u)); /* 20px higher (Dec 18) */
+    top: calc(var(--y0) + 370 * var(--u));
     left: calc(var(--x0) + 697 * var(--u));
     width: calc(525 * var(--u));
     margin: 0;
     font-family: var(--font-body);
-    font-size: calc(18 * var(--uf)); /* Figma 22: 20 (Dec 17), then 18 (Quỳnh Anh, Dec 18) */
+    font-size: calc(20 * var(--uf)); /* Figma 22, 2px smaller (Quỳnh Anh, Dec 17) */
     font-weight: 500;
-    line-height: calc(24 * var(--u)); /* 28 in Figma, kept in step with the type */
+    line-height: calc(26 * var(--u)); /* 28 in Figma, kept in step with the type */
     letter-spacing: 0.03em;
     text-align: center;
     color: #1c1a17;
@@ -993,12 +993,8 @@
   }
 }
 
-/* ---------- computer: "Scroll to explore my work" and the tags' hover text (Quỳnh Anh, Dec 18) ----------
-   The cue sits under the bottom titles, which move up 34px to leave it room; its arrow bounces 4px
-   down on a 2s beat, like the round arrow of the phone page. home.js shows it once the intro is
-   over (.is-on) and fades it as the page scrolls to Works (--cue-fade). */
-.tag__hover,
-.home__cue {
+/* ---------- computer: the tags' hover text (Quỳnh Anh, Dec 18) ---------- */
+.tag__hover {
   display: none;
 }
 
@@ -1054,54 +1050,3 @@
   }
 }
 
-@container home (min-aspect-ratio: 11 / 10) {
-  @media (min-width: 481px), (hover: hover) and (pointer: fine) {
-    .home__titles {
-      bottom: max(64px, calc(134 * var(--u))); /* 22px higher (Dec 18): more air above the cue */
-    }
-
-    .home__cue {
-      position: absolute;
-      bottom: max(14px, calc(26 * var(--u)));
-      left: 50%;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: calc(8 * var(--u));
-      padding: 4px 12px;
-      color: var(--color-text);
-      font-family: var(--font-body);
-      font-size: max(13px, calc(16 * var(--uf)));
-      font-weight: var(--fw-light);
-      line-height: 1.25;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(-50%);
-      transition:
-        opacity 0.5s var(--ease-soft),
-        color var(--t-hover) var(--ease-soft);
-    }
-
-    .home__cue.is-on {
-      opacity: var(--cue-fade, 1);
-      pointer-events: auto;
-    }
-
-    .home__cue:hover,
-    .home__cue:focus-visible {
-      color: var(--color-accent);
-    }
-
-    .home__cue-arrow svg {
-      --lift: -4px; /* 4px down */
-      display: block;
-      width: max(9px, calc(12 * var(--u)));
-      height: max(16px, calc(22 * var(--u)));
-      animation: drift 2s ease-in-out infinite;
-      will-change: translate;
-    }
-  }
-}
