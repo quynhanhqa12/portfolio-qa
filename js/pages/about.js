@@ -119,7 +119,15 @@ function renderResumeButton(site) {
   return el('div', { className: 'about__resumewrap' }, link);
 }
 
-/** A name like "Nhận diện thương hiệu (Brand Identity)" puts the English part in brackets on its own, smaller line. */
+// Computer and tablet: the orange email pill under the photo (Figma 5618:4119, Quỳnh Anh, Dec 21);
+// opens a new mail. Phones: none (they have "Download Resume" and the Contact box).
+function renderMailButton(site) {
+  if (PHONE_CARDS.matches || !site?.email) return null;
+  return el('a', { className: 'about__mail', href: `mailto:${site.email}` }, site.email);
+}
+
+/** A name like
+ "Nhận diện thương hiệu (Brand Identity)" puts the English part in brackets on its own, smaller line. */
 function renderServiceName(name) {
   const m = String(name || '').match(/^(.*?)\s*(\([^()]+\))$/);
   if (!m) return el('h2', { className: 'service__name' }, glueName(name));
@@ -205,6 +213,7 @@ function render(data, root, embedded = false) {
         renderBio(about.bio),
         renderResumeButton(site),
         imageBox(about.photo, site.name ? `${t('photoOf')} ${site.name}` : '', { className: 'about__photo' }),
+        renderMailButton(site),
         el('a', {
           className: 'about__down',
           href: '#about-more',

@@ -161,7 +161,8 @@
    --v = min(1 Figma px across, what fits) -> 1px on a 1920x1080 screen, less on shorter ones. */
 @media (min-width: 1280px), (hover: hover) and (pointer: fine) {
   .about {
-    --v: min(var(--u), (calc(100 * var(--vh)) - 201px - var(--bio-h, 199px)) / 659);
+    /* + the email pill (Dec 21): 58px tall, not scaled; 30 Figma px above it, scaled */
+    --v: min(var(--u), (calc(100 * var(--vh)) - 259px - var(--bio-h, 199px)) / 689);
   }
 
   .about__stage {
@@ -183,7 +184,7 @@
     height: calc(380 * var(--v));
     aspect-ratio: auto;
     margin-top: calc(32 * var(--v));
-    border-radius: calc(42 * var(--v));
+    border-radius: calc(84 * var(--v)); /* Figma 5501:4114: 84 (Dec 21) */
   }
 
   .about__down {
@@ -981,5 +982,41 @@ html:lang(vi) .service__name {
 
   .stack__about .about__glow .glow--b {
     top: 330px;
+  }
+}
+
+/* ---------- the orange email pill under the photo (Figma 5618:4119, Quỳnh Anh, Dec 21) ----------
+   Computer and tablet. Bold, as in Figma; 18px like the bio so it never gets small on short screens. */
+.about__mail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 18px 34px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fffbf5;
+  font-size: 18px;
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about__mail:hover,
+.about__mail:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(242, 92, 5, 0.25);
+}
+
+@media (min-width: 1280px), (hover: hover) and (pointer: fine) {
+  .about__mail {
+    margin-top: calc(30 * var(--v));
+  }
+}
+
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .about__mail {
+    display: none;
   }
 }

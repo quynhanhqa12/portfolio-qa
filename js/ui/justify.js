@@ -263,7 +263,18 @@ function layout(p) {
     box.style.cssText = `display:block;white-space:nowrap;text-align:justify;text-align-last:${line.justify && line.gaps > 0 ? 'justify' : 'auto'}`;
     // justifying only ever widens spaces: a line set a little tight gets them narrowed here
     if (line.ratio < 1) box.style.wordSpacing = `${((line.ratio - 1) * space - 0.1).toFixed(2)}px`;
-    box.append(range.cloneContents());
+    // a line wholly inside one bold run (or link) copies as bare text: the elements round it, up to
+    // the paragraph, are put back round the copy (Dec 21: the Vietnamese About bio lost its bold)
+    let copy = range.cloneContents();
+    let up = range.commonAncestorContainer;
+    if (up.nodeType === Node.TEXT_NODE) up = up.parentNode;
+    while (up && up !== p) {
+      const wrap = up.cloneNode(false);
+      wrap.append(copy);
+      copy = wrap;
+      up = up.parentNode;
+    }
+    box.append(copy);
     // a space at the end (hidden, as at the end of any line) so copied text and screen readers keep
     // the words of two lines apart
     if (line !== lines[lines.length - 1]) box.append(' ');
