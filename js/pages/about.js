@@ -210,7 +210,9 @@ function render(data, root, embedded = false) {
           el('span', { className: 'glow glow--b' })
         ),
         renderTitle(),
-        renderBio(about.bio),
+        // phones, English: the same words, set a little differently so the narrow column justifies
+        // evenly (bio_phone, Quỳnh Anh, Dec 21); Vietnamese and the computer use the bio
+        renderBio(PHONE_CARDS.matches && document.documentElement.lang !== 'vi' && about.bio_phone ? about.bio_phone : about.bio),
         renderResumeButton(site),
         imageBox(about.photo, site.name ? `${t('photoOf')} ${site.name}` : '', { className: 'about__photo' }),
         renderMailButton(site),
