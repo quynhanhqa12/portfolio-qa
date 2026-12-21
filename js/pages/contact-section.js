@@ -183,7 +183,8 @@ function renderFooter(site) {
   return el(
     'footer',
     { className: 'contact__footer page' },
-    el('p', { className: 'contact__copy' }, `${new Date().getFullYear()} ${site.name || ''}. ${t('rights')}`),
+    // short, like taliacollis.com (Quỳnh Anh, Dec 21): "© 2026 Quynh Anh Vu", same type as before
+    el('p', { className: 'contact__copy' }, `© ${new Date().getFullYear()} Quynh Anh Vu`),
     clock,
     site.availableForWork === true
       ? el(
