@@ -1,6 +1,6 @@
-import { el, renderSocial, swapText } from '../ui/shell.js?v=20261218b';
+import { el, renderSocial, swapText } from '../ui/shell.js?v=20261221a';
 import { formatHanoiTime, msUntilNextMinute } from '../core/clock.js';
-import { t } from '../core/i18n.js?v=20261218b';
+import { t } from '../core/i18n.js?v=20261221a';
 
 const ILLUSTRATIONS = 'assets/illustrations/';
 

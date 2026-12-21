@@ -2,7 +2,7 @@
 import { loadData, DataError } from '../core/data.js';
 import { validateData, resolveImage } from '../core/model.js';
 import { loadProjects } from '../core/projects.js?v=20261215m';
-import { LANG, LANGS, localize, t } from '../core/i18n.js?v=20261218b';
+import { LANG, LANGS, localize, t } from '../core/i18n.js?v=20261221a';
 
 const GENERIC_ERROR = 'Đã có lỗi khi hiển thị trang. Mở Console để xem chi tiết.';
 
