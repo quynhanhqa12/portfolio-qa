@@ -1,6 +1,5 @@
 import { t, LANG } from '../core/i18n.js?v=20261218b';
 import { bootPage, el, imageBox } from '../ui/shell.js?v=20261218b';
-import { worksUrl, projectUrl } from '../core/url.js';
 import { playIntro, skipIntro } from './home-intro.js?v=20261217b';
 
 const ARROW_ICON =
@@ -83,15 +82,13 @@ const TAGS = [
   { key: 'print', text: 'Print & Creative Ads', text_vi: 'In ấn & Quảng cáo', project: 'print-creative-ads' },
 ];
 
-// Brand Identity and Digital Illustration open Works on their category; Social Design and Print &
-// Creative Ads open their project page straight away (Quỳnh Anh's note, Dec 17).
+// All four tags go down to Works on this page, on All projects (Quỳnh Anh, Dec 21; until then two
+// opened Works on their category and two their project page).
 // So people see they are links (Quỳnh Anh's choice, Dec 17):
 // a small arrow slides out beside the text on hover, and once the intro is over the four tags
 // fill one after another, a single time, as a hint (hintTags).
-// a category tag opens Works on several projects, a project tag one project
-function tagHoverText(tag) {
-  if (LANG === 'vi') return 'Xem dự án';
-  return tag.project ? 'View project' : 'View projects';
+function tagHoverText() {
+  return LANG === 'vi' ? 'Xem dự án' : 'View projects';
 }
 
 function renderTags() {
@@ -101,7 +98,7 @@ function renderTags() {
     TAGS.map((tag) =>
       el(
         'a',
-        { className: `tag tag--${tag.key}`, href: tag.project ? projectUrl(tag.project) : worksUrl(tag.category) },
+        { className: `tag tag--${tag.key}`, href: '#works' },
         el(
           'span',
           { className: 'tag__label' },
@@ -110,7 +107,7 @@ function renderTags() {
           el(
             'span',
             { className: 'tag__hover', 'aria-hidden': 'true' },
-            tagHoverText(tag),
+            tagHoverText(),
             el('span', { className: 'tag__hover-arrow', html: TAG_ARROW })
           )
         ),
@@ -211,7 +208,7 @@ function render(data, root) {
 // glows of Home show through it until the page scrolls, then takes its colour again.
 async function stackWorks(data, root) {
   const [{ renderWorks }, { glideLinks, glideTo, scrollTopFor }] = await Promise.all([
-    import('./works.js?v=20261218c'),
+    import('./works.js?v=20261221a'),
     import('../ui/glide.js?v=20261218b'),
   ]);
   document.body.classList.add('is-stack-web');
@@ -225,7 +222,9 @@ async function stackWorks(data, root) {
 
   const worksRoot = el('div');
   root.append(el('section', { className: 'page-works stack__works', id: 'works' }, worksRoot));
-  renderWorks(data, worksRoot, { embedded: true });
+  const worksView = renderWorks(data, worksRoot, { embedded: true });
+  // the four tags glide down to Works (glideLinks) and show All projects there
+  root.querySelectorAll('.home__tags .tag').forEach((tag) => tag.addEventListener('click', () => worksView.showAll()));
 
   // Works in the menu goes down this page instead of to works.html
   header?.querySelectorAll('a[href="works.html"]').forEach((link) => link.setAttribute('href', '#works'));
@@ -268,7 +267,7 @@ const PHONE = window.matchMedia(
 
 async function stackPages(data, root) {
   const [{ renderWorks }, { mountAbout }, { glideLinks }] = await Promise.all([
-    import('./works.js?v=20261218c'),
+    import('./works.js?v=20261221a'),
     import('./about.js?v=20261218f'),
     import('../ui/glide.js?v=20261218b'),
   ]);
@@ -281,7 +280,9 @@ async function stackPages(data, root) {
   const worksRoot = el('div');
   const about = el('section', { className: 'stack__about', id: 'about' });
   root.append(el('section', { className: 'page-works stack__works', id: 'works' }, worksRoot), about);
-  renderWorks(data, worksRoot, { embedded: true });
+  const worksView = renderWorks(data, worksRoot, { embedded: true });
+  // the four tags glide down to Works (glideLinks) and show All projects there
+  root.querySelectorAll('.home__tags .tag').forEach((tag) => tag.addEventListener('click', () => worksView.showAll()));
   mountAbout(data, about, { embedded: true });
 
   // the arrow under the name and the menu go down this page instead of to the other pages

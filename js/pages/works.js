@@ -147,7 +147,8 @@ function renderFilter(options, onSelect) {
   };
 }
 
-/** The Works page; `embedded`: a section of the phone home page (Home, Works, About, Contact). */
+/** The Works page; `embedded`: a section of the phone home page (Home, Works, About, Contact).
+ *  Returns { showAll }: back to All projects (the home page's tags, Dec 21). */
 export function renderWorks(data, root, { embedded = false } = {}) {
   const site = data.site || {};
   const categories = data.categories || [];
@@ -218,6 +219,7 @@ export function renderWorks(data, root, { embedded = false } = {}) {
     )
   );
   select(current, false);
+  return { showAll: () => select(null, false) };
 }
 
 // works.html only: the phone home page imports renderWorks without booting this page
