@@ -147,16 +147,16 @@ function isCentred(p) {
 
 const originals = new WeakMap();
 
-function layout(p) {
-  if (!p.isConnected) return;
+function prepare(p) {
+  if (!p.isConnected) return null;
   // start again from the paragraph as written
   if (originals.has(p)) p.replaceChildren(...originals.get(p).map((node) => node.cloneNode(true)));
   // no-break spaces stay: they mark words that belong together ("app icon"), see words()
   else originals.set(p, [...p.childNodes].map((node) => node.cloneNode(true)));
   delete p.dataset.justify;
-  if (!p.getClientRects().length) return;
+  if (!p.getClientRects().length) return null;
   const cs = getComputedStyle(p);
-  if (cs.textAlign !== 'justify') return;
+  if (cs.textAlign !== 'justify') return null;
 
   p.style.paddingRight = '';
   p.style.paddingLeft = '';
@@ -174,7 +174,7 @@ function layout(p) {
   probe.remove();
   const keepBreaks = /pre/.test(cs.whiteSpace);
   const all = words(p, keepBreaks, scale);
-  if (all.length < 2 || full <= 0 || space <= 0) return;
+  if (all.length < 2 || full <= 0 || space <= 0) return null;
 
   // runs of words between written line breaks, each broken into lines; returns the lines and
   // how even they came out: the widest (or tightest) space, in normal spaces
@@ -220,32 +220,45 @@ function layout(p) {
     return { lines, worst, lone };
   };
 
-  // the full width first; when its spaces cannot be kept even, a slightly narrower paragraph
-  // (she allowed scaling the width), the least narrowing that does it;
-  // when none gets there, the most even one, each 1% of narrowing counting as a tenth of a space
-  // so that the paragraph is not narrowed for little
+  return { p, cs, full, space, plan };
+}
+
+// the full width first; when its spaces cannot be kept even, a slightly narrower measure (she
+// allowed scaling the width), the least narrowing that does it; when none gets there, the most
+// even one, each 1% of narrowing counting as a tenth of a space so that nothing is narrowed for
+// little. Several paragraphs of one block (the About bio) share one measure: judged together, by
+// the least even of them, so their edges stay in line (Quỳnh Anh, Dec 21)
+function pick(ctxs, cuts = CUTS) {
   const score = (t, cut) => t.worst + (t.lone ? 1 : 0) + cut * 10;
   let best = null;
-  let bestCut = 0;
-  for (const cut of CUTS) {
-    const tried = plan(full * (1 - cut));
-    if (tried.worst <= EVEN && !tried.lone) {
-      best = tried;
-      bestCut = cut;
-      break;
-    }
-    if (!best || score(tried, cut) < score(best, bestCut)) {
-      best = tried;
-      bestCut = cut;
-    }
+  for (const cut of cuts) {
+    const plans = ctxs.map((c) => c.plan(c.full * (1 - cut)));
+    const tried = { plans, cut, worst: Math.max(...plans.map((t) => t.worst)), lone: plans.some((t) => t.lone) };
+    if (tried.worst <= EVEN && !tried.lone) return tried;
+    if (!best || score(tried, cut) < score(best, best.cut)) best = tried;
   }
+  return best;
+}
+
+// phones: the bio's paragraphs sit apart, between rows of drawings: each is laid out on its own
+const PHONE = matchMedia('(max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none)');
+
+function layout(p) {
+  const bio = PHONE.matches ? null : p.closest('.about__bio');
+  const ctxs = (bio ? [...bio.querySelectorAll('p')] : [p]).map(prepare).filter(Boolean);
+  if (!ctxs.length) return;
+  const best = pick(ctxs);
+  ctxs.forEach((c, i) => apply(c, best.plans[i], best.cut, bio ? true : isCentred(c.p)));
+}
+
+function apply({ p, cs, full, space }, best, bestCut, centred) {
   const { lines, worst } = best;
   if (bestCut) {
     // a narrower measure keeps a centred paragraph centred (Quỳnh Anh, Dec 18: the first paragraph of
     // every project sits on the centre of the picture above it, and so do the Tet 2026 ones below
     // the pictures): the space is shared by both sides; a paragraph in a column keeps its left edge
     const cut = full * bestCut;
-    if (isCentred(p)) {
+    if (centred) {
       p.style.paddingLeft = `${parseFloat(cs.paddingLeft) + cut / 2}px`;
       p.style.paddingRight = `${parseFloat(cs.paddingRight) + cut / 2}px`;
     } else p.style.paddingRight = `${parseFloat(cs.paddingRight) + cut}px`;
