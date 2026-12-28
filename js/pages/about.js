@@ -2,7 +2,7 @@ import { bootPage, el, imageBox, swapText } from '../ui/shell.js?v=20261228b';
 import { worksUrl } from '../core/url.js';
 import { t } from '../core/i18n.js?v=20261228b';
 import { parseEmphasis, resolveImage } from '../core/model.js';
-import { renderContactSection } from './contact-section.js?v=20261228b'; // version: browsers fetch the new file
+import { renderContactSection } from './contact-section.js?v=20261228e'; // version: browsers fetch the new file
 import { glideLinks, glideTo } from '../ui/glide.js?v=20261218b';
 
 const ILLUSTRATIONS = 'assets/illustrations/';

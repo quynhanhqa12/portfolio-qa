@@ -200,7 +200,6 @@ function render(data, root) {
           renderTags(), // phones too (Dec 17), round the drawing
           PHONE ? null : renderIntro() // replaces "Take a look at my work" (Quỳnh Anh, Dec 17)
         ),
-        PHONE && LANG === 'vi' ? renderIntro() : null, // phones, Vietnamese site: above the bottom lines (Quỳnh Anh, Dec 28)
         renderTitles(site)
       )
     )
@@ -345,7 +344,7 @@ const PHONE = window.matchMedia(
 async function stackPages(data, root) {
   const [{ renderWorks }, { mountAbout }, { glideLinks }] = await Promise.all([
     import('./works.js?v=20261228b'),
-    import('./about.js?v=20261228b'),
+    import('./about.js?v=20261228e'),
     import('../ui/glide.js?v=20261218b'),
   ]);
   document.body.classList.add('is-stack');

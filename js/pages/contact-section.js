@@ -2,6 +2,11 @@ import { el, renderSocial, swapText } from '../ui/shell.js?v=20261228b';
 import { formatHanoiTime, msUntilNextMinute } from '../core/clock.js';
 import { t } from '../core/i18n.js?v=20261228b';
 
+// the phone query of contact.css
+const PHONE = window.matchMedia(
+  '(max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none)'
+).matches;
+
 const ILLUSTRATIONS = 'assets/illustrations/';
 
 // Contact section (Figma 4007:2348), shown at the end of the About page: About and Contact are one
@@ -135,7 +140,8 @@ function renderStage(site) {
         )
       : el('div', { className: 'contact__box' }, lead),
     renderPhone(site.phone),
-    el('div', { className: 'contact__art' }, ART.map(deco))
+    el('div', { className: 'contact__art' }, ART.map(deco)),
+    PHONE ? renderAvailable(site) : null
   );
 }
 
@@ -186,15 +192,15 @@ function renderFooter(site) {
     // short, like taliacollis.com (Quỳnh Anh, Dec 21): "© 2026 Quynh Anh Vu", same type as before
     el('p', { className: 'contact__copy' }, `© ${new Date().getFullYear()} Quynh Anh Vu`),
     clock,
-    site.availableForWork === true
-      ? el(
-          'p',
-          { className: 'contact__available' },
-          el('span', { 'aria-hidden': 'true' }, '●'),
-          ` ${t('available')}`
-        )
-      : el('div')
+    PHONE ? null : renderAvailable(site) || el('div')
   );
+}
+
+/** "● Available for work": the footer's right end; on phones it stands above the social links,
+ *  under the drawing (Quỳnh Anh, Dec 28). */
+function renderAvailable(site) {
+  if (site.availableForWork !== true) return null;
+  return el('p', { className: 'contact__available' }, el('span', { 'aria-hidden': 'true' }, '●'), ` ${t('available')}`);
 }
 
 /** The whole contact section; id="contact" so the menu's Contact link lands here. */
