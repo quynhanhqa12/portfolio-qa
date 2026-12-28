@@ -25,8 +25,8 @@ document.addEventListener('keydown', (event) => {
 // those two keys before the picture is taken. On a phone the page only sees the three-finger swipe
 // some Android phones use; it gets no sign of the phone's buttons, of a screen recording or of a
 // screenshot program opened with the mouse. The key release is often not reported, so the pictures
-// come back after a short time (8 s was too long), or once the screenshot tool gives the focus back.
-const BLUR_MS = 3000;
+// come back after 5 s (Quỳnh Anh; 8 s was too long), or once the screenshot tool gives the focus back.
+const BLUR_MS = 5000;
 let blurTimer = 0;
 
 const showPictures = () => {
