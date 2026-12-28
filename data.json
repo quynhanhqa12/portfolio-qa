@@ -58,8 +58,8 @@
       {
         "name": "Brand Identity",
         "name_vi": "Nhận diện thương hiệu",
-        "description": "Logos and identity systems that are\nconsistent and true to each brand.",
-        "description_phone": "Logos and complete visual identity systems,\nalways consistent and true to every brand.",
+        "description": "Logos and brand identities that are\nconsistent and true to each brand.",
+        "description_phone": "Logos and complete visual identity systems,\nconsistent and true to each and every brand.",
         "description_vi": "Logo và nhận diện luôn nhất quán,\nthể hiện đúng cá tính thương hiệu.",
         "description_phone_vi": "Logo và bộ nhận diện thương hiệu nhất quán,\nthể hiện đúng cá tính riêng của thương hiệu.",
         "icon": "assets/illustrations/service-brand-identity.svg"
@@ -67,19 +67,19 @@
       {
         "name": "Print & Creative Ads",
         "name_vi": "Thiết kế in ấn & Quảng cáo",
-        "description": "Eye-catching print and ad designs\nthat communicate a clear message.",
-        "description_phone": "Eye-catching print and creative ad designs\nthat get a clear message across to everyone.",
+        "description": "Eye-catching print and ad designs\nthat bring a clear message across.",
+        "description_phone": "Eye-catching print and creative ad designs\nthat get a clear message across to people.",
         "description_vi": "Ấn phẩm in và quảng cáo đẹp mắt,\ntruyền tải thông điệp thật rõ ràng.",
-        "description_phone_vi": "Ấn phẩm và quảng cáo sáng tạo, đẹp mắt,\ntruyền tải thông điệp thật rõ ràng và dễ nhớ.",
+        "description_phone_vi": "Ấn phẩm và quảng cáo sáng tạo, đẹp mắt,\ntruyền tải thông điệp rõ ràng và dễ ghi nhớ.",
         "icon": "assets/illustrations/service-print-creative-ads.svg"
       },
       {
         "name": "Digital & Social Design",
         "name_vi": "Thiết kế kỹ thuật số & Mạng xã hội",
-        "description": "Digital and social designs that are\nclear, engaging and easy to follow.",
+        "description": "Digital and social visuals that stay\nclear, engaging and easy to follow.",
         "description_phone": "Clear digital and social media visuals that are\nengaging and easy for every viewer to follow.",
-        "description_vi": "Hình ảnh số và mạng xã hội rõ ràng,\nthu hút người xem và dễ tiếp cận.",
-        "description_phone_vi": "Hình ảnh số và mạng xã hội rõ ràng, thu hút,\ngiúp nội dung luôn dễ hiểu và dễ tiếp cận hơn.",
+        "description_vi": "Hình ảnh số và mạng xã hội rõ ràng,\nthu hút ánh nhìn và dễ tiếp cận hơn.",
+        "description_phone_vi": "Hình ảnh số và mạng xã hội rõ ràng, thu hút,\ngiúp nội dung luôn dễ hiểu, dễ tiếp cận hơn.",
         "icon": "assets/illustrations/service-digital-social-design.svg"
       }
     ],
