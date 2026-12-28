@@ -64,7 +64,18 @@
   border-radius: 42px;
 }
 
-.about__photo > img {
+/* the picture fills the box and keeps its round corners; the tags may reach past the edge */
+.about__photo {
+  position: relative;
+}
+
+.about__photo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.about__photo-img > img {
   object-position: 50% 40%; /* short screens trim top and bottom, the face stays in view */
 }
 
@@ -1021,12 +1032,133 @@ html:lang(vi) .service__name {
   }
 }
 
-/* ---------- service texts: one line per phrase (Quỳnh Anh, Dec 28; about.js textLines) ----------
-   The type gives way a little in a very narrow card, so a line never wraps again. */
+/* ---------- service texts: two full lines, both edges straight (Quỳnh Anh, Dec 28) ----------
+   One line per phrase (data.json, about.js textLines), each written to nearly fill the column, then
+   justified: no short second line, no hole on the right. --em = the column in type sizes; the type
+   follows the column (18px at the full card, 14 on a 390px phone), so the lines fill it on every
+   screen. When a text changes: computer lines 16 to 17.5em long, phone lines 20.5 to 22.3em. */
 .service__line {
   display: block;
+  white-space: nowrap;
+  text-align: justify;
+  text-align-last: justify;
 }
 
 .about .service__text {
-  font-size: min(var(--fs-para), calc(4.6cqi * var(--cqkf)));
+  --em: 17.6;
+  max-width: calc(var(--em) * 1em);
+  font-size: calc(59cqi * var(--cqkf) / var(--em)); /* the text column is 59% of a card */
+}
+
+/* tablets: the text under the drawing, the card less 24px + border on each side */
+@media (max-width: 1279px) and (hover: none), (max-width: 1279px) and (pointer: coarse) {
+  .about .service__text {
+    font-size: min(20px, (calc(100cqi * var(--cqkf)) - 49px) / var(--em));
+  }
+}
+
+/* phones: the card less 20px + border on each side */
+@media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
+  .about .service__text {
+    --em: 22.4;
+    font-size: calc((calc(100cqi * var(--cqkf)) - 41px) / var(--em));
+  }
+}
+
+/* ---------- the four tags round the photo, on hover (Quỳnh Anh, Dec 28) ----------
+   Two on each side, all the same width, centred on the photo's edge: two straight rows and two
+   straight columns, clear of the face. All four pop in together and float as one, so the rows stay
+   level; the float (translate) runs all the time, so nothing jumps when they appear. */
+.ptag {
+  --c: var(--color-accent);
+  position: absolute;
+  z-index: 1;
+  width: 104px;
+  padding: 8px 0;
+  border: 1.5px solid var(--c);
+  border-radius: 999px;
+  background: #fffbf5;
+  color: var(--c);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -10px rgba(60, 30, 10, 0.28);
+  opacity: 0;
+  scale: 0.82;
+  pointer-events: none;
+  transition: opacity 0.3s ease, scale 0.35s ease;
+  animation: ptag-float 4.4s ease-in-out infinite;
+  will-change: translate, scale, opacity;
+}
+
+.about__photo:hover .ptag {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto; /* the pointer can move onto a tag without losing the hover */
+  transition: opacity 0.45s ease, scale 0.65s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.ptag--branding,
+.ptag--social {
+  left: -8px;
+}
+
+.ptag--print,
+.ptag--illustration {
+  right: -8px;
+}
+
+.ptag--branding,
+.ptag--print {
+  top: 18%;
+}
+
+.ptag--social,
+.ptag--illustration {
+  top: 66%;
+}
+
+.ptag--social,
+.ptag--print {
+  --c: #fb7898;
+}
+
+@keyframes ptag-float {
+  0%,
+  100% {
+    translate: 0 3px;
+  }
+
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+/* computer: larger, half outside the photo, in the free space before the drawings */
+@media (min-width: 1280px), (hover: hover) and (pointer: fine) {
+  .ptag {
+    width: 164px;
+    padding: 13px 0;
+    border-width: 2px;
+    font-size: 19px;
+  }
+
+  .ptag--branding,
+  .ptag--social {
+    left: -82px;
+  }
+
+  .ptag--print,
+  .ptag--illustration {
+    right: -82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptag {
+    animation: none;
+    scale: 1;
+  }
 }
