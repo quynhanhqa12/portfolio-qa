@@ -850,6 +850,13 @@ img,
   -webkit-touch-callout: none;
 }
 
+/* Blurred: while a screenshot shortcut is pressed (js/ui/protect.js) and in a copy of the page
+   saved to a computer (the small script in the head of each page). No transition: at once. */
+html:is(.is-captured, .is-saved-copy) :is(.pblock--img, .project img, .card img) {
+  filter: blur(22px) !important;
+  transition: none !important;
+}
+
 @media print {
   .pblock--img,
   .project img,
