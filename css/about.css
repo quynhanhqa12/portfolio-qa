@@ -1068,23 +1068,27 @@ html:lang(vi) .service__name {
 /* ---------- the four tags round the photo, on hover (Quỳnh Anh, Dec 28) ----------
    Two on each side, all the same width, centred on the photo's edge: two straight rows and two
    straight columns, clear of the face. All four pop in together and float as one, so the rows stay
-   level; the float (translate) runs all the time, so nothing jumps when they appear. */
+   level; the float (translate) runs all the time, so nothing jumps when they appear.
+   The look is that of the "SCROLL." note on Home (.home__chaser): no border, soft cream, dark text, a
+   faint shadow; here the photo shows through, blurred. */
 .ptag {
-  --c: var(--color-accent);
   position: absolute;
   z-index: 1;
   width: 104px;
   padding: 8px 0;
-  border: 1.5px solid var(--c);
   border-radius: 999px;
-  background: #fffbf5;
-  color: var(--c);
+  /* clear glass; at 0.55 the dark text keeps a contrast of 5:1 even over black */
+  background: rgba(255, 251, 245, 0.55);
+  -webkit-backdrop-filter: blur(9px) saturate(1.5);
+  backdrop-filter: blur(9px) saturate(1.5);
+  color: #1c1a17;
   font-size: 13px;
-  font-weight: var(--fw-bold);
+  font-weight: 500;
   line-height: 1.2;
+  letter-spacing: 0.02em;
   text-align: center;
   white-space: nowrap;
-  box-shadow: 0 10px 24px -10px rgba(60, 30, 10, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 6px 24px rgba(28, 26, 23, 0.12);
   opacity: 0;
   scale: 0.82;
   pointer-events: none;
@@ -1120,11 +1124,6 @@ html:lang(vi) .service__name {
   top: 66%;
 }
 
-.ptag--social,
-.ptag--print {
-  --c: #fb7898;
-}
-
 @keyframes ptag-float {
   0%,
   100% {
@@ -1141,8 +1140,14 @@ html:lang(vi) .service__name {
   .ptag {
     width: 164px;
     padding: 13px 0;
-    border-width: 2px;
     font-size: 19px;
+  }
+
+  /* the whole first screen shows them: the photo, the six drawings and the space round them */
+  .about__stage:hover .ptag {
+    opacity: 1;
+    scale: 1;
+    transition: opacity 0.45s ease, scale 0.65s cubic-bezier(0.34, 1.45, 0.64, 1);
   }
 
   .ptag--branding,
