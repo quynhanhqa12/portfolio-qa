@@ -49,29 +49,37 @@
       {
         "name": "Digital Illustration",
         "name_vi": "Minh họa kỹ thuật số",
-        "description": "Illustrations with colors\nand patterns in a signature style.",
-        "description_vi": "Minh họa với màu sắc và họa tiết\nmang dấu ấn riêng.",
+        "description": "Illustrations with expressive colors\nand patterns in my signature style.",
+        "description_phone": "Illustrations full of vivid colors and patterns,\neach one drawn in a distinct signature style.",
+        "description_vi": "Minh họa bằng màu sắc và họa tiết\nmang đậm dấu ấn và cá tính riêng.",
+        "description_phone_vi": "Minh họa với màu sắc và họa tiết sinh động,\nmang dấu ấn cá nhân và phong cách riêng.",
         "icon": "assets/illustrations/service-digital-illustration.svg"
       },
       {
         "name": "Brand Identity",
         "name_vi": "Nhận diện thương hiệu",
-        "description": "Logos and identity systems,\nconsistent and true to each brand.",
-        "description_vi": "Logo và bộ nhận diện nhất quán,\nđúng cá tính thương hiệu.",
+        "description": "Logos and identity systems that are\nconsistent and true to each brand.",
+        "description_phone": "Logos and complete visual identity systems,\nalways consistent and true to every brand.",
+        "description_vi": "Logo và nhận diện luôn nhất quán,\nthể hiện đúng cá tính thương hiệu.",
+        "description_phone_vi": "Logo và bộ nhận diện thương hiệu nhất quán,\nthể hiện đúng cá tính riêng của thương hiệu.",
         "icon": "assets/illustrations/service-brand-identity.svg"
       },
       {
         "name": "Print & Creative Ads",
         "name_vi": "Thiết kế in ấn & Quảng cáo",
-        "description": "Eye-catching print and ads\nwith a clear message.",
-        "description_vi": "Ấn phẩm và quảng cáo đẹp mắt,\nrõ thông điệp.",
+        "description": "Eye-catching print and ad designs\nthat communicate a clear message.",
+        "description_phone": "Eye-catching print and creative ad designs\nthat get a clear message across to everyone.",
+        "description_vi": "Ấn phẩm in và quảng cáo đẹp mắt,\ntruyền tải thông điệp thật rõ ràng.",
+        "description_phone_vi": "Ấn phẩm và quảng cáo sáng tạo, đẹp mắt,\ntruyền tải thông điệp thật rõ ràng và dễ nhớ.",
         "icon": "assets/illustrations/service-print-creative-ads.svg"
       },
       {
         "name": "Digital & Social Design",
         "name_vi": "Thiết kế kỹ thuật số & Mạng xã hội",
-        "description": "Digital and social visuals that are\nclear, engaging and easy to follow.",
-        "description_vi": "Hình ảnh số và mạng xã hội rõ ràng,\nthu hút, dễ tiếp cận.",
+        "description": "Digital and social designs that are\nclear, engaging and easy to follow.",
+        "description_phone": "Clear digital and social media visuals that are\nengaging and easy for every viewer to follow.",
+        "description_vi": "Hình ảnh số và mạng xã hội rõ ràng,\nthu hút người xem và dễ tiếp cận.",
+        "description_phone_vi": "Hình ảnh số và mạng xã hội rõ ràng, thu hút,\ngiúp nội dung luôn dễ hiểu và dễ tiếp cận hơn.",
         "icon": "assets/illustrations/service-digital-social-design.svg"
       }
     ],
