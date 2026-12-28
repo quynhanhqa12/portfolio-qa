@@ -200,6 +200,7 @@ function render(data, root) {
           renderTags(), // phones too (Dec 17), round the drawing
           PHONE ? null : renderIntro() // replaces "Take a look at my work" (Quỳnh Anh, Dec 17)
         ),
+        PHONE && LANG === 'vi' ? renderIntro() : null, // phones, Vietnamese site: above the bottom lines (Quỳnh Anh, Dec 28)
         renderTitles(site)
       )
     )
