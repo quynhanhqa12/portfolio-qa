@@ -920,6 +920,13 @@
    arrow included. Computer: the same 18px type; Thiết kế truyền thông stays clear of the intro
    text, so In ấn & Quảng cáo moves right. */
 @container home (min-aspect-ratio: 11 / 10) {
+  /* the intro: letters closer than in English (3%), so the accented words read as whole words */
+  html[lang='vi'] .home__intro {
+    line-height: calc(28 * var(--u));
+    letter-spacing: 0.005em;
+    word-spacing: normal;
+  }
+
   html[lang='vi'] .tag--print {
     left: calc(1590 * var(--u)); /* 36px clear of Thiết kế truyền thông with its arrow out */
   }
