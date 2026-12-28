@@ -127,6 +127,32 @@ function renderMailButton(site) {
   return el('a', { className: 'about__mail', href: `mailto:${site.email}` }, site.email);
 }
 
+// The four tags round the photo, shown while the pointer is over it (Quỳnh Anh, Dec 28): all at the
+// same moment, a soft pop, then a light float. Placed in css/about.css (.ptag--<key>). They repeat
+// what the bio says, so screen readers skip them.
+const PHOTO_TAGS = [
+  { key: 'branding', text: 'Branding', text_vi: 'Thương hiệu' },
+  { key: 'social', text: 'Social', text_vi: 'Mạng xã hội' },
+  { key: 'print', text: 'Print', text_vi: 'In ấn' },
+  { key: 'illustration', text: 'Illustration', text_vi: 'Minh họa' },
+];
+
+function renderPhoto(about, site) {
+  const vi = document.documentElement.lang === 'vi';
+  const photo = el(
+    'div',
+    { className: 'about__photo' },
+    imageBox(about.photo, site.name ? `${t('photoOf')} ${site.name}` : '', { className: 'about__photo-img' }),
+    el(
+      'div',
+      { className: 'about__ptags', 'aria-hidden': 'true' },
+      PHOTO_TAGS.map((tag) => el('span', { className: `ptag ptag--${tag.key}` }, vi ? tag.text_vi : tag.text))
+    )
+  );
+  photo.addEventListener('click', () => {}); // touch screens: a tap on the photo counts as hover (iOS)
+  return photo;
+}
+
 /** A name like
  "Nhận diện thương hiệu (Brand Identity)" puts the English part in brackets on its own, smaller line. */
 function renderServiceName(name) {
@@ -151,6 +177,8 @@ function textLines(text) {
 }
 
 function renderService(service) {
+  // the phone's column is wider than the computer's (in type sizes): it has its own, longer lines
+  const text = (PHONE_CARDS.matches && service.description_phone) || service.description;
   return el(
     'li',
     { className: 'service' },
@@ -159,7 +187,7 @@ function renderService(service) {
       'div',
       { className: 'service__body' },
       renderServiceName(service.name),
-      service.description ? el('p', { className: 'service__text' }, textLines(service.description)) : null
+      text ? el('p', { className: 'service__text' }, textLines(text)) : null
     )
   );
 }
@@ -223,7 +251,7 @@ function render(data, root, embedded = false) {
         // evenly (bio_phone, Quỳnh Anh, Dec 21); Vietnamese and the computer use the bio
         renderBio(PHONE_CARDS.matches && document.documentElement.lang !== 'vi' && about.bio_phone ? about.bio_phone : about.bio),
         renderResumeButton(site),
-        imageBox(about.photo, site.name ? `${t('photoOf')} ${site.name}` : '', { className: 'about__photo' }),
+        renderPhoto(about, site),
         renderMailButton(site),
         el('a', {
           className: 'about__down',
