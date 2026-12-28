@@ -848,6 +848,8 @@
 
   .home__tags .tag {
     pointer-events: auto;
+    height: calc(60 * var(--u)); /* slimmer than the web's, so they cover less of the drawing (Dec 28) */
+    padding: 0 calc(22 * var(--u));
   }
 
   /* no hover on a phone: a tag only fills with its colour (tap, or the hint after the intro), no
@@ -886,8 +888,8 @@
 
   .tag--illus {
     --c: #fb7898;
-    left: calc(115 * var(--q));
-    top: calc(10.5 * var(--q));
+    left: calc(140 * var(--q)); /* beside her hair, not over it (Dec 28) */
+    top: calc(4 * var(--q));
     --delay: -1.6s; /* phones: float and fill crosswise, orange top + pink bottom, then pink top + orange bottom (Dec 17) */
   }
 
@@ -932,74 +934,37 @@
   }
 }
 
-/* phones: 11px type instead of 10 so the Vietnamese accents read well; the top pair side by side,
-   Thiết kế truyền thông up on the girl's shoulder, In ấn & Quảng cáo below on the right (two long
-   pills do not fit side by side on a 375px screen; the English pair stays side by side) */
+/* phones: 10.5px type, a little larger than the English 10 so the accents read well */
 @media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
   html[lang='vi'] .home__comp .home__tags {
-    --u: max(calc(var(--q) * 0.6111), calc(0.1333cqw * var(--cqk))); /* 18 * 0.6111 = 11px type; never under 9px on a 375px screen */
+    --u: max(calc(var(--q) * 0.5833), calc(0.1333cqw * var(--cqk))); /* 18 * 0.5833 = 10.5px type, 35px pills; never under 9px type on a 375px screen */
     --uf: var(--u);
   }
 
+  /* Around the drawing, only just touching it (Quỳnh Anh, Dec 28): a pair above her head, a pair
+     along the bottom edge. The top pair hangs from its lower edge, so a pill that is
+     taller next to a small drawing grows away from her face. */
   html[lang='vi'] .tag--brand {
-    left: calc(-50 * var(--q));
-    top: calc(-28 * var(--q));
+    left: calc(-54 * var(--q));
+    top: auto;
+    bottom: calc(100% - 10 * var(--q));
   }
 
   html[lang='vi'] .tag--illus {
-    left: calc(172 * var(--q));
-    top: calc(10.5 * var(--q));
+    left: calc(164 * var(--q));
+    top: auto;
+    bottom: calc(100% - 46 * var(--q));
   }
 
   html[lang='vi'] .tag--social {
-    left: calc(-40 * var(--q));
-    top: calc(114 * var(--q)); /* up on the girl's shoulder (Dec 18), clear of In ấn & Quảng cáo on short screens (Dec 28) */
+    left: auto;
+    right: calc(100% - 112 * var(--q));
+    top: calc(188 * var(--q));
   }
 
   html[lang='vi'] .tag--print {
-    left: calc(124 * var(--q));
-    top: calc(182 * var(--q));
-  }
-
-  /* the intro in its three lines, between the drawing and the two lines at the bottom (Dec 28). To
-     make room for it on every phone the title and the drawing follow the screen's height a little
-     more closely than in English, and the block is no longer nudged up under the header. */
-  html[lang='vi'] .home__stage {
-    --fs-hero: min(calc((calc(100cqw * var(--cqk)) - 2 * var(--gutter)) / 8.2), calc(5.6cqh * var(--cqk)));
-  }
-
-  html[lang='vi'] .home__comp {
-    row-gap: calc(2.5cqh * var(--cqk));
-    translate: none;
-  }
-
-  html[lang='vi'] .home__comp .home__art {
-    width: min(66%, calc(30cqh * var(--cqk)));
-  }
-
-  html[lang='vi'] .home__comp .home__tags {
-    --aw: min(calc((100cqw * var(--cqk) - 2 * var(--gutter)) * 0.66), calc(30cqh * var(--cqk)));
-  }
-
-  html[lang='vi'] .page-home.is-stack .home {
-    min-height: calc(150 * var(--vw)); /* very short screens: Home grows past the fold, nothing overlaps */
-  }
-
-  .home__stage > .home__intro {
-    display: block;
-    flex: none;
-    margin: calc(3.6cqh * var(--cqk)) 0 calc(2.6cqh * var(--cqk)); /* above: clear of the lowest tag */
-    font-family: var(--font-body);
-    font-size: min(14px, calc(3.75cqw * var(--cqk)), calc(2.25cqh * var(--cqk)));
-    font-weight: 500;
-    line-height: 1.55;
-    text-align: center;
-    white-space: nowrap;
-    color: #1c1a17;
-  }
-
-  .home__stage > .home__intro .home__intro-line {
-    display: block;
+    left: calc(121 * var(--q));
+    top: calc(196 * var(--q));
   }
 }
 
