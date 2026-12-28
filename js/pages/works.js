@@ -1,6 +1,6 @@
-import { t, LANG } from '../core/i18n.js?v=20261221a';
-import { bootPage, el } from '../ui/shell.js?v=20261221a';
-import { renderCard, renderArrows, scrollSidewaysOnWheel } from '../ui/cards.js?v=20261221a';
+import { t, LANG } from '../core/i18n.js?v=20261228b';
+import { bootPage, el } from '../ui/shell.js?v=20261228b';
+import { renderCard, renderArrows, scrollSidewaysOnWheel } from '../ui/cards.js?v=20261228b';
 import { filterProjects, normalizeCategory, worksOrder, projectCategories } from '../core/model.js';
 import { getParam, worksUrl } from '../core/url.js';
 
