@@ -253,6 +253,27 @@
   background: var(--color-placeholder);
 }
 
+/* ---------- credits: the last lines of a project (Client, Concept & Design, Illustration) ---------- */
+.project__credits {
+  width: 1920px; /* the Figma page, as .project */
+  margin: 80px auto;
+  padding-left: calc(var(--x) * 1px); /* the left edge of the last picture */
+  font-size: var(--fs-para);
+  line-height: 1.7;
+}
+
+.project__credits p {
+  margin: 0;
+}
+
+.project__credits-phone {
+  display: none;
+}
+
+.project__credits strong {
+  font-weight: var(--fw-bold);
+}
+
 /* ---------- More work (end of every project page) ----------
    Quỳnh Anh's request: the other projects as the Works cards (css/cards.css), from the next one
    on. Title in the site's title style ("M" script + "ORE WORK"), at the left margin like the
@@ -391,6 +412,12 @@
 
   .project--flow .project__head {
     position: static;
+  }
+
+  .project__credits {
+    width: auto;
+    margin: 0 0 64px;
+    padding-inline: var(--gutter);
   }
 
   .pflow {
@@ -566,6 +593,22 @@
     display: none;
   }
 
+
+  .project__credits {
+    margin: -16px 0 32px; /* 24px under the last picture or "Full Project here" */
+    font-size: min(13px, 3.9vw); /* one line per credit, down to the narrowest phones */
+    line-height: 1.6;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .project__credits--short .project__credits-full {
+    display: none;
+  }
+
+  .project__credits-phone {
+    display: block;
+  }
 
   .more-work__row {
     --gap: 16px;

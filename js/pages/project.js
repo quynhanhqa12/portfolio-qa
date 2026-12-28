@@ -351,6 +351,30 @@ function renderHead(project, categories) {
   );
 }
 
+/** "credits": the lines at the very end of a project, after its last picture ("Client: Viettel"...;
+ *  Quỳnh Anh, Dec 28: every Viettel project), under the left edge of that picture. The part before the colon is regular,
+ *  the name bold. */
+function renderCredits({ credits, credits_phone: short, blocks }) {
+  const lines = (list) =>
+    (Array.isArray(list) ? list : [])
+      .filter((line) => typeof line === 'string' && line.trim())
+      .map((line) => {
+        const cut = line.indexOf(':') + 1;
+        return el('p', null, line.slice(0, cut), el('strong', null, line.slice(cut)));
+      });
+  const full = lines(credits);
+  if (!full.length) return null;
+  const phone = lines(short); // "credits_phone": a shorter version for phones
+  const pictures = (Array.isArray(blocks) ? blocks : []).filter((b) => b.img);
+  const last = pictures.sort((a, b) => b.y + b.h - (a.y + a.h) || a.x - b.x)[0];
+  return el(
+    'div',
+    { className: `project__credits${phone.length ? ' project__credits--short' : ''}`, style: vars({ x: last ? last.x : 200 }) },
+    el('div', { className: 'project__credits-full' }, full),
+    phone.length ? el('div', { className: 'project__credits-phone' }, phone) : null
+  );
+}
+
 /** Quỳnh Anh's request: under each project a "More work" list, the same cards as on Works, with
  *  the projects that come next (list order, wrapping round to the start). A sideways row with the
  *  Works arrows; the mouse wheel keeps scrolling the page here (it scrolls up and down). */
@@ -394,11 +418,16 @@ function render(data, root) {
   document.title = `${project.project} | ${site.name || 'Portfolio'}`;
 
   const counter = { n: 0 };
+  const credits = renderCredits(project);
   const exact = Array.isArray(project.blocks) && project.blocks.length > 0;
   const article = exact
     ? el(
         'article',
-        { className: `project${project.phoneJustify ? ' project--justify' : ''}`, style: vars({ ph: (project.height || 0) - HEADER_H }) },
+        {
+          className: `project${project.phoneJustify ? ' project--justify' : ''}`,
+          // with credits the page ends right at its last picture: the credits bring their own space
+          style: vars({ ph: (credits ? Math.max(...project.blocks.map((b) => b.y + b.h)) : project.height || 0) - HEADER_H }),
+        },
         renderWorksTitle(),
         renderHead(project, data.categories || []),
         groupBands(project.blocks).map((band) => renderBand(band, project.project, counter))
@@ -414,7 +443,7 @@ function render(data, root) {
           (Array.isArray(project.content) ? project.content : []).map((item) => renderContentItem(item, project.project, counter))
         )
       );
-  root.replaceChildren(article, renderMoreWork(projectsAfter(projects, project.id)) || '');
+  root.replaceChildren(article, credits || '', renderMoreWork(projectsAfter(projects, project.id)) || '');
 }
 
 bootPage('project', render, { projects: true });

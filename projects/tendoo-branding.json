@@ -3,6 +3,15 @@
  "title": "TENDOO",
  "year": 2026,
  "company": "Viettel Telecom",
+ "credits": [
+  "Client: Viettel",
+  "Concept & Design: Quynh Anh Vu",
+  "Illustration: Quynh Anh Vu"
+ ],
+ "credits_phone": [
+  "Client: Viettel",
+  "Concept, Design & Illustration: Quynh Anh Vu"
+ ],
  "categories": [
   "brand-identity",
   "visual-design"
