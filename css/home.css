@@ -937,28 +937,69 @@
    pills do not fit side by side on a 375px screen; the English pair stays side by side) */
 @media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
   html[lang='vi'] .home__comp .home__tags {
-    --u: calc(var(--q) * 0.6111); /* 18 * 0.6111 = 11px type, 43.5px pills */
+    --u: max(calc(var(--q) * 0.6111), calc(0.1333cqw * var(--cqk))); /* 18 * 0.6111 = 11px type; never under 9px on a 375px screen */
     --uf: var(--u);
   }
 
   html[lang='vi'] .tag--brand {
-    left: calc(-35 * var(--q));
+    left: calc(-50 * var(--q));
     top: calc(-28 * var(--q));
   }
 
   html[lang='vi'] .tag--illus {
-    left: calc(155 * var(--q));
+    left: calc(172 * var(--q));
     top: calc(10.5 * var(--q));
   }
 
   html[lang='vi'] .tag--social {
     left: calc(-40 * var(--q));
-    top: calc(130 * var(--q)); /* up on the girl's shoulder (Dec 18) */
+    top: calc(114 * var(--q)); /* up on the girl's shoulder (Dec 18), clear of In ấn & Quảng cáo on short screens (Dec 28) */
   }
 
   html[lang='vi'] .tag--print {
     left: calc(124 * var(--q));
-    top: calc(192.5 * var(--q)); /* the same line as the English bottom pair */
+    top: calc(182 * var(--q));
+  }
+
+  /* the intro in its three lines, between the drawing and the two lines at the bottom (Dec 28). To
+     make room for it on every phone the title and the drawing follow the screen's height a little
+     more closely than in English, and the block is no longer nudged up under the header. */
+  html[lang='vi'] .home__stage {
+    --fs-hero: min(calc((calc(100cqw * var(--cqk)) - 2 * var(--gutter)) / 8.2), calc(5.6cqh * var(--cqk)));
+  }
+
+  html[lang='vi'] .home__comp {
+    row-gap: calc(2.5cqh * var(--cqk));
+    translate: none;
+  }
+
+  html[lang='vi'] .home__comp .home__art {
+    width: min(66%, calc(30cqh * var(--cqk)));
+  }
+
+  html[lang='vi'] .home__comp .home__tags {
+    --aw: min(calc((100cqw * var(--cqk) - 2 * var(--gutter)) * 0.66), calc(30cqh * var(--cqk)));
+  }
+
+  html[lang='vi'] .page-home.is-stack .home {
+    min-height: calc(150 * var(--vw)); /* very short screens: Home grows past the fold, nothing overlaps */
+  }
+
+  .home__stage > .home__intro {
+    display: block;
+    flex: none;
+    margin: calc(3.6cqh * var(--cqk)) 0 calc(2.6cqh * var(--cqk)); /* above: clear of the lowest tag */
+    font-family: var(--font-body);
+    font-size: min(14px, calc(3.75cqw * var(--cqk)), calc(2.25cqh * var(--cqk)));
+    font-weight: 500;
+    line-height: 1.55;
+    text-align: center;
+    white-space: nowrap;
+    color: #1c1a17;
+  }
+
+  .home__stage > .home__intro .home__intro-line {
+    display: block;
   }
 }
 

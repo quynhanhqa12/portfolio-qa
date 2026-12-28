@@ -540,10 +540,31 @@
     margin: 0 0 20px;
   }
 
-  /* the three footer lines at one size, 2.5px under the copyright's 13px (Dec 16) */
+  /* the three footer texts at one size, 2.5px under the copyright's 13px (Dec 16). Place and time
+     centred; under them the copyright on the left, "Available for work" on the right (Dec 28) */
   .contact__footer {
-    gap: 4px;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 6px 12px;
     padding-bottom: 24px;
+  }
+
+  .contact__footer .contact__clock {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .contact__footer .contact__copy {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .contact__footer .contact__available {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
   }
 
   .contact__clock,
