@@ -22,16 +22,22 @@ document.addEventListener('keydown', (event) => {
 
 // Screenshot shortcuts blur the pictures (Quỳnh Anh, Dec 28: "ảnh chụp về sẽ vỡ và mờ"). Every one
 // on a computer starts with Cmd+Shift (Mac: 3, 4, 5) or Win+Shift (Windows: S), and the page sees
-// those two keys before the picture is taken. The page gets no sign of a phone's buttons, a screen
-// recording or a screenshot program opened with the mouse. The key release is often not reported,
-// so the pictures come back after a fixed time, long enough to draw a selection.
-const BLUR_MS = 8000;
+// those two keys before the picture is taken. On a phone the page only sees the three-finger swipe
+// some Android phones use; it gets no sign of the phone's buttons, of a screen recording or of a
+// screenshot program opened with the mouse. The key release is often not reported, so the pictures
+// come back after a short time (8 s was too long), or once the screenshot tool gives the focus back.
+const BLUR_MS = 3000;
 let blurTimer = 0;
+
+const showPictures = () => {
+  if (document.hasFocus()) document.documentElement.classList.remove('is-captured');
+  else blurTimer = setTimeout(showPictures, 500);
+};
 
 const blurPictures = () => {
   document.documentElement.classList.add('is-captured');
   clearTimeout(blurTimer);
-  blurTimer = setTimeout(() => document.documentElement.classList.remove('is-captured'), BLUR_MS);
+  blurTimer = setTimeout(showPictures, BLUR_MS);
 };
 
 const onKey = (event) => {
@@ -39,3 +45,4 @@ const onKey = (event) => {
 };
 window.addEventListener('keydown', onKey, true);
 window.addEventListener('keyup', onKey, true); // Windows reports PrintScreen only on release
+window.addEventListener('touchstart', (event) => event.touches.length > 2 && blurPictures(), { capture: true, passive: true });
