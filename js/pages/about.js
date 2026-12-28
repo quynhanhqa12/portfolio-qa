@@ -128,7 +128,7 @@ function renderMailButton(site) {
 }
 
 // The four tags round the photo, shown while the pointer is over it (Quỳnh Anh, Dec 28): all at the
-// same moment, a soft pop, then a light float. Placed in css/about.css (.ptag--<key>). They repeat
+// same moment, a short fade and slide, always in the same places. Placed in css/about.css (.ptag--<key>). They repeat
 // what the bio says, so screen readers skip them.
 const PHOTO_TAGS = [
   { key: 'branding', text: 'Branding', text_vi: 'Thương hiệu' },
@@ -149,7 +149,13 @@ function renderPhoto(about, site) {
       PHOTO_TAGS.map((tag) => el('span', { className: `ptag ptag--${tag.key}` }, vi ? tag.text_vi : tag.text))
     )
   );
-  photo.addEventListener('click', () => {}); // touch screens: a tap on the photo counts as hover (iOS)
+  // the whole photo is a link (hand cursor; no written note, Quỳnh Anh, Dec 28). Computer: a click
+  // goes down to the service cards. Touch screens: a tap shows the tags.
+  const hint = el('a', { className: 'about__hint', href: '#about-more', 'aria-label': vi ? 'Khám phá kỹ năng' : 'Explore my skills' });
+  hint.addEventListener('click', (event) => {
+    if (PHONE_CARDS.matches || matchMedia('(hover: none)').matches) event.preventDefault();
+  });
+  photo.append(hint);
   return photo;
 }
 
