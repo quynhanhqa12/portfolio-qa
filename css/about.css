@@ -1020,3 +1020,13 @@ html:lang(vi) .service__name {
     display: none;
   }
 }
+
+/* ---------- service texts: one line per phrase (Quỳnh Anh, Dec 28; about.js textLines) ----------
+   The type gives way a little in a very narrow card, so a line never wraps again. */
+.service__line {
+  display: block;
+}
+
+.about .service__text {
+  font-size: min(var(--fs-para), calc(4.6cqi * var(--cqkf)));
+}

@@ -828,11 +828,12 @@
 
   /* The tags lie over the drawing, in the same grid cell and the same box (width, ratio and nudge
      of .home__art). --q is one px at the 375px reference screen (drawing 251.25px wide); the pills
-     are 10px type there, a little larger than the web's scale so they stay readable. */
+     are 11.5px type there, a little larger than the web's scale so they stay readable. */
   .home__comp .home__tags {
     --aw: min(calc((100cqw * var(--cqk) - 2 * var(--gutter)) * 0.75), calc(36cqh * var(--cqk)));
     --q: calc(var(--aw) / 251.25);
-    --u: calc(var(--q) * 0.5556); /* 18 * 0.5556 = 10px type, 39.6px pills */
+    --cw: calc(1cqw * var(--cqk));
+    --u: calc(var(--cw) * 0.1706); /* 18 * 0.1706 = 11.5px type on a 375px screen (Dec 28) */
     --uf: var(--u);
     display: block;
     position: relative;
@@ -848,8 +849,8 @@
 
   .home__tags .tag {
     pointer-events: auto;
-    height: calc(60 * var(--u)); /* slimmer than the web's, so they cover less of the drawing (Dec 28) */
-    padding: 0 calc(22 * var(--u));
+    height: min(44px, calc(7.6cqh * var(--cqk))); /* a thumb's height (Quỳnh Anh, Dec 28) */
+    padding: 0 calc(20 * var(--u));
   }
 
   /* no hover on a phone: a tag only fills with its colour (tap, or the hint after the intro), no
@@ -878,31 +879,37 @@
     top: 3.2em;
   }
 
-  /* between the name and the girl's head / either side of her hands, clear of each other with the
-     arrow out */
-  .tag--brand {
-    left: calc(-11 * var(--q));
-    top: calc(-28 * var(--q));
+  /* A pair above her head, a pair along the drawing's lower edge, only just touching it (Quỳnh
+     Anh, Dec 28). Across, they are placed from the girl's centre line (46.2% of the box, the middle
+     of the screen) in screen widths, like their type, so they never meet; the top pair hangs from
+     its lower edge and grows away from her face. */
+  .home__tags .tag--brand {
+    left: calc(46.2% - 39.2 * var(--cw));
+    top: auto;
+    bottom: calc(100% - 6 * var(--q));
     --delay: 0s;
   }
 
-  .tag--illus {
+  .home__tags .tag--illus {
     --c: #fb7898;
-    left: calc(140 * var(--q)); /* beside her hair, not over it (Dec 28) */
-    top: calc(4 * var(--q));
+    left: auto;
+    right: calc(53.8% - 44.5 * var(--cw));
+    top: auto;
+    bottom: calc(100% - 22 * var(--q));
     --delay: -1.6s; /* phones: float and fill crosswise, orange top + pink bottom, then pink top + orange bottom (Dec 17) */
   }
 
-  .tag--social {
+  .home__tags .tag--social {
     --c: #fb7898;
-    left: calc(-22 * var(--q));
-    top: calc(192.5 * var(--q));
+    left: auto;
+    right: calc(53.8% + 7 * var(--cw));
+    top: calc(190 * var(--q));
     --delay: 0s;
   }
 
-  .tag--print {
-    left: calc(105 * var(--q));
-    top: calc(192.5 * var(--q));
+  .home__tags .tag--print {
+    left: calc(46.2% - 4.8 * var(--cw));
+    top: calc(190 * var(--q));
     --delay: -1.6s;
   }
 
@@ -934,37 +941,23 @@
   }
 }
 
-/* phones: 10.5px type, a little larger than the English 10 so the accents read well */
+/* phones: the longer Vietnamese words, the same two pairs (Dec 28) */
 @media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
-  html[lang='vi'] .home__comp .home__tags {
-    --u: max(calc(var(--q) * 0.5833), calc(0.1333cqw * var(--cqk))); /* 18 * 0.5833 = 10.5px type, 35px pills; never under 9px type on a 375px screen */
-    --uf: var(--u);
-  }
-
-  /* Around the drawing, only just touching it (Quỳnh Anh, Dec 28): a pair above her head, a pair
-     along the bottom edge. The top pair hangs from its lower edge, so a pill that is
-     taller next to a small drawing grows away from her face. */
-  html[lang='vi'] .tag--brand {
-    left: calc(-54 * var(--q));
-    top: auto;
+  html[lang='vi'] .home__tags .tag--brand {
+    left: calc(46.2% - 44.3 * var(--cw));
     bottom: calc(100% - 10 * var(--q));
   }
 
-  html[lang='vi'] .tag--illus {
-    left: calc(164 * var(--q));
-    top: auto;
-    bottom: calc(100% - 46 * var(--q));
+  html[lang='vi'] .home__tags .tag--illus {
+    bottom: calc(100% - 48 * var(--q));
   }
 
-  html[lang='vi'] .tag--social {
-    left: auto;
-    right: calc(100% - 112 * var(--q));
-    top: calc(188 * var(--q));
+  html[lang='vi'] .home__tags .tag--social {
+    right: calc(53.8% - 2.9 * var(--cw));
   }
 
-  html[lang='vi'] .tag--print {
-    left: calc(121 * var(--q));
-    top: calc(196 * var(--q));
+  html[lang='vi'] .home__tags .tag--print {
+    left: calc(46.2% + 5.1 * var(--cw));
   }
 }
 
