@@ -142,11 +142,18 @@ const WORKS_ARROW =
 const TAG_ARROW = WORKS_ARROW.replace('stroke-width="1.5"', 'stroke-width="2.2"');
 
 // Figma 5570-4259 (Dec 17): three centred lines under the name, computer only; the line breaks
-// are the design's own. English on the Vietnamese site too (Quỳnh Anh, Dec 17), like the title.
+// are the design's own. The Vietnamese site has its own text (Quỳnh Anh, Dec 28), each line broken
+// where a phrase ends.
 const INTRO_LINES = ['I create distinctive brand', 'by blending strategic thinking with', 'bold visuals, playful illustrations and patterns'];
+const INTRO_LINES_VI = [
+  'Mình tạo dấu ấn riêng cho các thương hiệu',
+  'từ định hướng sáng tạo kết hợp',
+  'với hình ảnh và họa tiết sinh động.',
+];
 
 function renderIntro() {
-  return el('p', { className: 'home__intro', lang: 'en' }, INTRO_LINES.map((line) => el('span', { className: 'home__intro-line' }, line)));
+  const lines = LANG === 'vi' ? INTRO_LINES_VI : INTRO_LINES;
+  return el('p', { className: 'home__intro', lang: LANG }, lines.map((line) => el('span', { className: 'home__intro-line' }, line)));
 }
 
 // Figma Ellipse 2 / 4 / 3: soft orange and pink glows behind the page (css/home.css .glow--*)
