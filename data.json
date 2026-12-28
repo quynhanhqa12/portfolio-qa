@@ -49,29 +49,29 @@
       {
         "name": "Digital Illustration",
         "name_vi": "Minh họa kỹ thuật số",
-        "description": "Illustrations with colors and patterns in a signature style.",
-        "description_vi": "Minh họa với màu sắc và họa tiết mang dấu ấn riêng.",
+        "description": "Illustrations with colors\nand patterns in a signature style.",
+        "description_vi": "Minh họa với màu sắc và họa tiết\nmang dấu ấn riêng.",
         "icon": "assets/illustrations/service-digital-illustration.svg"
       },
       {
         "name": "Brand Identity",
         "name_vi": "Nhận diện thương hiệu",
-        "description": "Logos and identity systems, consistent and true to each brand.",
-        "description_vi": "Logo và bộ nhận diện nhất quán, đúng cá tính thương hiệu.",
+        "description": "Logos and identity systems,\nconsistent and true to each brand.",
+        "description_vi": "Logo và bộ nhận diện nhất quán,\nđúng cá tính thương hiệu.",
         "icon": "assets/illustrations/service-brand-identity.svg"
       },
       {
         "name": "Print & Creative Ads",
         "name_vi": "Thiết kế in ấn & Quảng cáo",
-        "description": "Eye-catching print and ads with a clear message.",
-        "description_vi": "Ấn phẩm và quảng cáo đẹp mắt, rõ thông điệp.",
+        "description": "Eye-catching print and ads\nwith a clear message.",
+        "description_vi": "Ấn phẩm và quảng cáo đẹp mắt,\nrõ thông điệp.",
         "icon": "assets/illustrations/service-print-creative-ads.svg"
       },
       {
         "name": "Digital & Social Design",
         "name_vi": "Thiết kế kỹ thuật số & Mạng xã hội",
-        "description": "Digital and social visuals that are clear, engaging and easy to follow.",
-        "description_vi": "Hình ảnh số và mạng xã hội rõ ràng, thu hút, dễ tiếp cận.",
+        "description": "Digital and social visuals that are\nclear, engaging and easy to follow.",
+        "description_vi": "Hình ảnh số và mạng xã hội rõ ràng,\nthu hút, dễ tiếp cận.",
         "icon": "assets/illustrations/service-digital-social-design.svg"
       }
     ],
