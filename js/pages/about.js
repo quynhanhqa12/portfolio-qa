@@ -89,7 +89,8 @@ function glueTail(text) {
 // Vietnamese words of two syllables (and phrases) a service name never breaks inside, on phones.
 const NAME_PHRASES = ['kỹ thuật số', 'mạng xã hội', 'thiết kế', 'in ấn', 'quảng cáo', 'thương hiệu', 'nhận diện', 'minh họa'];
 function glueName(text) {
-  if (!PHONE_CARDS.matches || !text) return text;
+  // computer: the Vietnamese names wrap too, the English ones stay on one line
+  if (!text || (!PHONE_CARDS.matches && document.documentElement.lang !== 'vi')) return text;
   let out = String(text);
   for (const p of NAME_PHRASES) {
     out = out.replace(new RegExp(p, 'gi'), (m) => m.replace(/ /g, ' '));
@@ -141,6 +142,14 @@ function renderServiceName(name) {
 
 /** Service card (Figma 4010:2688): line icon on the left, name + description on the right.
  *  Hover: a very light float, no colour change (Quỳnh Anh's note). */
+/** A service text, one block per line: each "\n" in data.json is where a phrase ends, so no phrase is
+ *  cut in two on any screen (Quỳnh Anh, Dec 28). Without a "\n" the browser wraps it. */
+function textLines(text) {
+  const lines = String(text).split('\n');
+  if (lines.length < 2) return glueTail(text);
+  return lines.map((line, i) => el('span', { className: 'service__line' }, i < lines.length - 1 ? `${line} ` : line));
+}
+
 function renderService(service) {
   return el(
     'li',
@@ -150,7 +159,7 @@ function renderService(service) {
       'div',
       { className: 'service__body' },
       renderServiceName(service.name),
-      service.description ? el('p', { className: 'service__text' }, glueTail(service.description)) : null
+      service.description ? el('p', { className: 'service__text' }, textLines(service.description)) : null
     )
   );
 }
