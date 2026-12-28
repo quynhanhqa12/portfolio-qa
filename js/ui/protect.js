@@ -1,7 +1,7 @@
 // The pictures can't be saved with the browser's own means (Quỳnh Anh, Dec 28: "chặn download all
 // ảnh dự án"): no right-click menu on a picture, no dragging it out, no press-and-hold menu on a
 // phone (css/base.css), no Cmd/Ctrl+S. Links and texts keep their normal menu. This only stops
-// ordinary saving: a screenshot can't be prevented by a web page.
+// ordinary saving. A screenshot can't be prevented by a web page, see the end of this file.
 const hasPicture = (event) =>
   event.target instanceof Element &&
   (event.target.closest('img') ||
@@ -19,3 +19,23 @@ document.addEventListener('dragstart', (event) => {
 document.addEventListener('keydown', (event) => {
   if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 's') event.preventDefault();
 });
+
+// Screenshot shortcuts blur the pictures (Quỳnh Anh, Dec 28: "ảnh chụp về sẽ vỡ và mờ"). Every one
+// on a computer starts with Cmd+Shift (Mac: 3, 4, 5) or Win+Shift (Windows: S), and the page sees
+// those two keys before the picture is taken. The page gets no sign of a phone's buttons, a screen
+// recording or a screenshot program opened with the mouse. The key release is often not reported,
+// so the pictures come back after a fixed time, long enough to draw a selection.
+const BLUR_MS = 8000;
+let blurTimer = 0;
+
+const blurPictures = () => {
+  document.documentElement.classList.add('is-captured');
+  clearTimeout(blurTimer);
+  blurTimer = setTimeout(() => document.documentElement.classList.remove('is-captured'), BLUR_MS);
+};
+
+const onKey = (event) => {
+  if ((event.metaKey && event.shiftKey) || event.key === 'PrintScreen') blurPictures();
+};
+window.addEventListener('keydown', onKey, true);
+window.addEventListener('keyup', onKey, true); // Windows reports PrintScreen only on release
