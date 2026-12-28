@@ -836,3 +836,24 @@ html body :is(.about__bio p, .about__bio, .service__text, .works__intro, .pband_
 html body :is(.about__bio p, .works__intro, .pband__text--para, .pflow__text, .pm__text--para) {
   text-wrap: wrap !important;
 }
+
+/* Pictures can't be saved by dragging, selecting or pressing and holding (js/ui/protect.js does
+   the rest), and they are left out when the page is printed or saved as a PDF. */
+img {
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img,
+.card {
+  -webkit-touch-callout: none;
+}
+
+@media print {
+  .pblock--img,
+  .project img,
+  .card img {
+    visibility: hidden;
+  }
+}
