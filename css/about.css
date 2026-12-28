@@ -1033,10 +1033,11 @@ html:lang(vi) .service__name {
 }
 
 /* ---------- service texts: two full lines, both edges straight (Quỳnh Anh, Dec 28) ----------
-   One line per phrase (data.json, about.js textLines), each written to nearly fill the column, then
-   justified: no short second line, no hole on the right. --em = the column in type sizes; the type
+   One line per phrase (data.json, about.js textLines). The two lines of a text are written almost
+   equally long and the text is only as wide as the longer one, so justifying the other adds next to
+   nothing to its spaces (never stretched to the card's edge: that left the words too far apart). --em = the column in type sizes; the type
    follows the column (18px at the full card, 14 on a 390px phone), so the lines fill it on every
-   screen. When a text changes: computer lines 16 to 17.5em long, phone lines 20.5 to 22.3em. */
+   screen. When a text changes: computer lines 16.4 to 17.3em long, phone lines 20.5 to 22.2em, the two of a text within 0.6em. */
 .service__line {
   display: block;
   white-space: nowrap;
@@ -1045,8 +1046,8 @@ html:lang(vi) .service__name {
 }
 
 .about .service__text {
-  --em: 17.6;
-  max-width: calc(var(--em) * 1em);
+  --em: 17.4;
+  width: max-content;
   font-size: calc(59cqi * var(--cqkf) / var(--em)); /* the text column is 59% of a card */
 }
 
@@ -1060,7 +1061,7 @@ html:lang(vi) .service__name {
 /* phones: the card less 20px + border on each side */
 @media (max-width: 480px) and (hover: none), (max-width: 480px) and (pointer: coarse), (max-width: 480px) and (pointer: none) {
   .about .service__text {
-    --em: 22.4;
+    --em: 22.3;
     font-size: calc((calc(100cqi * var(--cqkf)) - 41px) / var(--em));
   }
 }
